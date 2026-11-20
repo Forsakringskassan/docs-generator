@@ -30,7 +30,7 @@ export function vendorProcessor(
     vendor: VendorDefinition[],
 ): Processor {
     return {
-        stage: "assets",
+        after: ["assets"],
         name: "vendor-processor",
         async handler(context) {
             const assets = await generateVendorAssets(assetFolder, vendor);

@@ -104,7 +104,7 @@ export function fileReaderProcessor(
     options: FileReaderOptions,
 ): Processor {
     return {
-        stage: "generate-docs",
+        after: ["generate-docs"],
         name: "file-reader-processor",
         async handler(context) {
             const result = await getAllDocuments(context, sourceFiles, options);

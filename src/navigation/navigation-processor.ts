@@ -5,7 +5,7 @@ import { sortNavigationTree } from "./sort-navigation-tree";
 
 export function navigationProcessor(): Processor {
     return {
-        stage: "generate-nav",
+        after: ["generate-nav"],
         name: "navigation-processor",
         handler(context) {
             const pages = context.docs.filter(isDocumentPage);
