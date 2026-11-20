@@ -8,6 +8,9 @@ const context = {
     exampleFileMatcher(filename: string): string {
         return filename;
     },
+    getDependencies(): ReadonlySet<string> {
+        return new Set();
+    },
 };
 
 function createDocument(options: {

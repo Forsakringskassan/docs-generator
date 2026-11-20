@@ -195,11 +195,13 @@ async function runProcessors(
 /* eslint-enable no-console */
 
 function createContext(options: {
+    cwd: string;
     outputFolder: string;
     exampleFileMatcher: FileMatcher;
     templateLoader: TemplateLoader;
 }): Omit<ProcessorContext, "log" | "error"> {
-    const { outputFolder, exampleFileMatcher, templateLoader } = options;
+    const dependencies = new Map<string, Set<string>>();
+    const { cwd, outputFolder, exampleFileMatcher, templateLoader } = options;
     let docs: Document[] = [];
     let vendors: VendorAsset[] = [];
     const resources: ResourceTask[] = [];
@@ -259,6 +261,27 @@ function createContext(options: {
                 from: src.replaceAll("\\", "/"),
                 to: dst,
             });
+        },
+        addDependencies(filePath, files) {
+            const key = path.relative(cwd, filePath);
+            let set = dependencies.get(key);
+            if (!set) {
+                set = new Set();
+                dependencies.set(key, set);
+            }
+
+            for (const file of files) {
+                if (!path.isAbsolute(file)) {
+                    throw new Error(
+                        `Expected an absolute path in addDependencies(), got: "${file}"`,
+                    );
+                }
+                const relativePath = path.relative(cwd, file);
+                set.add(relativePath);
+            }
+        },
+        getDependencies(filePath) {
+            return dependencies.get(filePath) ?? new Set();
         },
 
         addTemplateBlock(container, id, renderer, options = {}): void {
@@ -560,6 +583,7 @@ export class Generator {
         });
         const templateLoader = createTemplateLoader([]);
         const context = createContext({
+            cwd: this.cwd,
             outputFolder: "",
             exampleFileMatcher,
             templateLoader,
@@ -571,7 +595,7 @@ export class Generator {
 
         const docs = context.docs.filter(isDocumentPage).filter(haveOutput);
         const pages = docs.map((doc) => {
-            return manifestPageFromDocument({ exampleFileMatcher }, doc);
+            return manifestPageFromDocument(context, doc);
         });
         return { pages };
     }
@@ -665,6 +689,7 @@ export class Generator {
         });
         const templateLoader = createTemplateLoader(templateFolders);
         const context = createContext({
+            cwd: this.cwd,
             outputFolder,
             exampleFileMatcher,
             templateLoader,
