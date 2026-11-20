@@ -19,7 +19,7 @@ export function nunjucksProcessor(
     >,
 ): Processor {
     return {
-        stage: "render",
+        after: ["render"],
         name: "nunjucks-renderer",
         async handler(context) {
             function renderDocument(doc: DocumentPage): Promise<string | null> {

@@ -112,7 +112,7 @@ export function extractExamplesProcessor(
     }
 
     return {
-        stage: "render",
+        after: ["render"],
         name: "extract-examples-processor",
         async handler(context) {
             if (!enabled) {
