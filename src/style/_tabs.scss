@@ -64,12 +64,10 @@
 }
 
 .docs-tabs-more-icon {
-    width: 1rem;
-    height: 1rem;
-
     &--right {
         transform: rotate(-90deg);
     }
+
     &--left {
         transform: rotate(90deg);
     }
