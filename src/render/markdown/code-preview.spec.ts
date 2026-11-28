@@ -82,7 +82,7 @@ it("should render html", async () => {
                   aria-expanded="false"
                   onclick="toggleMarkup(this)"
               >
-                  <svg focusable="false" class="docs-icon" aria-hidden="true">
+                  <svg class="docs-icon" focusable="false" aria-hidden="true">
                       <use href="#docs-icon-code"></use>
                   </svg>
                   Visa kod
@@ -114,7 +114,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg focusable="false" class="docs-icon" aria-hidden="true">
+                      <svg class="docs-icon" focusable="false" aria-hidden="true">
                           <use href="#docs-icon-code"></use>
                       </svg>
                       Visa kod
@@ -166,7 +166,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg focusable="false" class="docs-icon" aria-hidden="true">
+                      <svg class="docs-icon" focusable="false" aria-hidden="true">
                           <use href="#docs-icon-code"></use>
                       </svg>
                       Visa kod
@@ -238,7 +238,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg focusable="false" class="docs-icon" aria-hidden="true">
+                      <svg class="docs-icon" focusable="false" aria-hidden="true">
                           <use href="#docs-icon-code"></use>
                       </svg>
                       Visa kod
