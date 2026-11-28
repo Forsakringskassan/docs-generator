@@ -132,6 +132,7 @@ function createOverflowArrowButton(
 
     const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.classList.add(
+        "docs-icon",
         "docs-tabs-more-icon",
         `docs-tabs-more-icon--${direction}`,
     );
