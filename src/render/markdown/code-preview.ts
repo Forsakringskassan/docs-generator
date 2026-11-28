@@ -272,7 +272,7 @@ export function codePreview(
                 aria-expanded="false"
                 onclick="toggleMarkup(this)"
             >
-                <svg focusable="false" class="docs-icon" aria-hidden="true">
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
                     <use href="#docs-icon-code"></use>
                 </svg>
                 Visa kod
@@ -286,8 +286,8 @@ export function codePreview(
                       class="code-preview__button code-preview__fullscreen"
                   >
                       <svg
-                          focusable="false"
                           class="docs-icon"
+                          focusable="false"
                           aria-hidden="true"
                       >
                           <use href="#docs-icon-fullscreen"></use>
