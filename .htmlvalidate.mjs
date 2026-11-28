@@ -44,5 +44,9 @@ export default defineConfig({
 
         /* generated examples does not have sri (yet) */
         "require-sri": "off",
+
+        /* only allow known elements and attributes */
+        "no-unknown-elements": "error",
+        "no-unknown-attributes": "error",
     },
 });
