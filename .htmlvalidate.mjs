@@ -1,11 +1,19 @@
-export default {
+import { defineConfig, defineMetadata } from "html-validate";
+
+const components = defineMetadata({
+    style: {
+        flow: true,
+    },
+});
+
+export default defineConfig({
     root: true,
     extends: [
         "html-validate:recommended",
         "html-validate:document",
         "html-validate:prettier",
     ],
-    elements: ["html5", { style: { flow: true } }],
+    elements: ["html5", components],
     rules: {
         /* disallow absolute urls */
         "allowed-links": [
@@ -37,4 +45,4 @@ export default {
         /* generated examples does not have sri (yet) */
         "require-sri": "off",
     },
-};
+});
