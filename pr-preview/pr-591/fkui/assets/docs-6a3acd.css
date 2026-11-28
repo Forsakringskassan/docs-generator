@@ -8234,16 +8234,11 @@ main {
   background-color: var(--docs-tab-hover-border-color);
 }
 
-.docs-tabs-more-icon {
-  width: 1rem;
-  height: 1rem;
-}
-
-.docs-tabs-more-icon--right {
+.docs-tabs__more-icon--right {
   transform: rotate(-90deg);
 }
 
-.docs-tabs-more-icon--left {
+.docs-tabs__more-icon--left {
   transform: rotate(90deg);
 }
 

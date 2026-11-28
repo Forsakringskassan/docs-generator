@@ -302424,8 +302424,9 @@ function createOverflowArrowButton(direction2) {
   button.tabIndex = -1;
   const icon2 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon2.classList.add(
-    "docs-tabs-more-icon",
-    `docs-tabs-more-icon--${direction2}`
+    "docs-icon",
+    "docs-tabs__more-icon",
+    `docs-tabs__more-icon--${direction2}`
   );
   const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
   use.setAttribute("href", "#docs-icon-arrow-down");
