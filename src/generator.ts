@@ -440,6 +440,7 @@ export class Generator {
     public compileScript(
         name: string,
         src: string | URL,
+        /* eslint-disable-next-line unicorn/prefer-options-parameter -- technical debt */
         options?: Partial<CompileOptions>,
         buildOptions?: {
             format?: "iife" | "cjs" | "esm";
