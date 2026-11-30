@@ -1535,9 +1535,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/5966d2c22c9f3babf88932af46aa382afbf5d681">5966d2c</a>)<br />
+        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/3c7593a3d0bca3d86bde705f0e8bc12a6ad5d5c7">3c7593a</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/594">PR 594</a><br />
-       <span class="version-text-block">2026-11-30 14:50</span>
+       <span class="version-text-block">2026-11-30 17:49</span>
     </span>
 </div>
 </div>
@@ -1845,15 +1845,16 @@ If the link cannot be resolved unambiguously it is undefined which document will
 <li>an unambiguous document name</li>
 <li>an unambiguous document alias</li>
 <li>a target resolved by a <a href="../processors#link_resolver">link resolver</a></li>
+<li>an external URL</li>
 </ul>
 <p class="docs-paragraph">The ID may optionally contain <code>#</code> to link to a specific heading.</p>
 <p class="docs-paragraph">Title is an optional link text.
-When omitted, a title is derived from the document (typically the title).
+When omitted, a title is derived from the document (typically the title) or the href itself when using external urls.
 If the link key matches a component name of the linked document, the component name is shown as code instead.</p>
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-74780e"
+                    id="example-81c8a0"
                     class="code-preview code-preview--default"
                     
                     
@@ -1868,7 +1869,7 @@ If the link key matches a component name of the linked document, the component n
             <p class="docs-paragraph"><strong>Output:</strong></p>
 
                 <div
-                    id="example-c3f3a4"
+                    id="example-15cee5"
                     class="code-preview code-preview--borderless"
                     
                     data-tags="borderless"
@@ -1904,7 +1905,7 @@ If the link key matches a component name of the linked document, the component n
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-f76249"
+                    id="example-adc403"
                     class="code-preview code-preview--default"
                     
                     
@@ -1921,13 +1922,13 @@ If the link key matches a component name of the linked document, the component n
 </ul>
 <p class="docs-paragraph">Inserts the content of a template variable.</p>
 <p class="docs-paragraph">Variables are either predefined variables or custom variables registered by processors via <code>context.setTemplateData(key, value)</code>).
-If the variable cannot be found it will fail.
-Non-string values are serialized as JSON.</p>
+Numbers are converted to strings, other non-string values are serialized as JSON.
+If the variable cannot be found or is null, rendering will fail.</p>
 <p class="docs-paragraph">Given a custom variable <code>name</code> set to <code>&quot;World&quot;</code>:</p>
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-b884f5"
+                    id="example-bdbfbf"
                     class="code-preview code-preview--default"
                     
                     
@@ -1940,7 +1941,7 @@ Non-string values are serialized as JSON.</p>
             <p class="docs-paragraph"><strong>Output:</strong></p>
 
                 <div
-                    id="example-66e3f1"
+                    id="example-5ffcee"
                     class="code-preview code-preview--borderless"
                     
                     data-tags="borderless"
@@ -1949,7 +1950,7 @@ Non-string values are serialized as JSON.</p>
                 >
                     
                     <div class="code-preview__preview ">
-                        Hello World!
+                        <p class="docs-paragraph">Hello World!</p>
 
                     </div>
                 </div>
