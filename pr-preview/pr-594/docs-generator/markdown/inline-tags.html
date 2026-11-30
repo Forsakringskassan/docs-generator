@@ -1535,9 +1535,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/a9943a262deb9104122315257d8a04e78dcf5d91">a9943a2</a>)<br />
+        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/679f20aeaae29cb738dd0beac59d0f9ba1da3782">679f20a</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/594">PR 594</a><br />
-       <span class="version-text-block">2026-11-30 19:44</span>
+       <span class="version-text-block">2026-11-30 21:41</span>
     </span>
 </div>
 </div>
@@ -1846,11 +1846,11 @@ If the link cannot be resolved unambiguously it is undefined which document will
 <li>an unambiguous document name</li>
 <li>an unambiguous document alias</li>
 <li>a target resolved by a <a href="../processors#link_resolver">link resolver</a></li>
-<li>an external URL</li>
+<li>an external HTTP(S) URL</li>
 </ul>
 <p class="docs-paragraph">The ID may optionally contain <code>#</code> to link to a specific heading.</p>
 <p class="docs-paragraph">Title is an optional link text.
-When omitted, a title is derived from the document (typically the title) or the href itself when using external urls.
+If the title is omitted, the link text is derived from the linked document (typically its title) or, for an external URL, from the URL.
 If the link key matches a component name of the linked document, the component name is shown as code instead.</p>
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
