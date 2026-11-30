@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [3.26.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.25.1...v3.26.0) (2026-11-30)
+
+### Features
+
+* add `{@variable ...}` inline tag support (refs SFKUI-8456) ([d7022a3](https://github.com/Forsakringskassan/docs-generator/commit/d7022a32308b0ce79f239236b9d5aac3873f30c6))
+
+### Bug Fixes
+
+* **deps:** update dependency i18next to v27.2.7 ([43f2cc2](https://github.com/Forsakringskassan/docs-generator/commit/43f2cc2bd66ba3a17ceed19eb22d287ef85d12bb))
+* **deps:** update dependency i18next to v27.2.9 ([1356435](https://github.com/Forsakringskassan/docs-generator/commit/135643564d3f5220c70c2bcda61f03eb1bbf12b9))
+* examples with borderless tag should not render user background ([2972144](https://github.com/Forsakringskassan/docs-generator/commit/2972144b3a2d3205cf17cb75a425bfe0198852d6))
+* using the `borderless` tag on examples now implies the `nomarkup` tag ([57a4132](https://github.com/Forsakringskassan/docs-generator/commit/57a41323411cf9edc2986c8f21670a7c6aeb8123))
+
 ## [3.25.1](https://github.com/Forsakringskassan/docs-generator/compare/v3.25.0...v3.25.1) (2026-11-27)
 
 ### Bug Fixes
