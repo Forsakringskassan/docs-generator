@@ -1535,9 +1535,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/102eb1af15b84c64f75052c728cba8a43330207d">102eb1a</a>)<br />
+        <span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/a9943a262deb9104122315257d8a04e78dcf5d91">a9943a2</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/594">PR 594</a><br />
-       <span class="version-text-block">2026-11-30 19:16</span>
+       <span class="version-text-block">2026-11-30 19:44</span>
     </span>
 </div>
 </div>
@@ -1825,7 +1825,8 @@
                     
 
                     <div id="docs-content"><p class="docs-paragraph">Inline tags are helpers which can be used in Markdown documents.
-Tags are expanded after rendering the document so they work in any context (markdown, inline html, partials, etc) but one has to be vary of escaping the content.</p>
+Tags are expanded after rendering the document and can be used in regular markdown as well as in inline HTML.
+When using in inline HTML be vary of escaping, e.g. if inserting a variable into an HTML attribute ensure the variable does not contains quotes.</p>
 <p class="docs-paragraph">Tags use the format <code>{@TAG PARAMETERS}</code> where <code>TAG</code> is the tag identifier and <code>PARAMETERS</code> is an optional space-separated list of parameters passed to the tag helper.</p>
 <h2 id="link" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#link">Link</a></h2><ul>
 <li>Usage: <code>{@link TARGET [TITLE..]}</code></li>
@@ -1854,7 +1855,7 @@ If the link key matches a component name of the linked document, the component n
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-81c8a0"
+                    id="example-1f5e4e"
                     class="code-preview code-preview--default"
                     
                     
@@ -1869,7 +1870,7 @@ If the link key matches a component name of the linked document, the component n
             <p class="docs-paragraph"><strong>Output:</strong></p>
 
                 <div
-                    id="example-15cee5"
+                    id="example-d78a53"
                     class="code-preview code-preview--borderless"
                     
                     data-tags="borderless"
@@ -1905,7 +1906,7 @@ If the link key matches a component name of the linked document, the component n
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-adc403"
+                    id="example-bd3c5f"
                     class="code-preview code-preview--default"
                     
                     
@@ -1928,7 +1929,7 @@ If the variable cannot be found or is null, rendering will fail.</p>
 <p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-bdbfbf"
+                    id="example-ee6637"
                     class="code-preview code-preview--default"
                     
                     
@@ -1941,7 +1942,7 @@ If the variable cannot be found or is null, rendering will fail.</p>
             <p class="docs-paragraph"><strong>Output:</strong></p>
 
                 <div
-                    id="example-5ffcee"
+                    id="example-43daa0"
                     class="code-preview code-preview--borderless"
                     
                     data-tags="borderless"
