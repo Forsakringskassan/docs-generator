@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@fkui/font-default": "6.66.0",
-    "@fkui/theme-default": "6.66.0",
+    "@fkui/theme-default": "6.66.1",
     "@forsakringskassan/docs-live-example": "3.0.4",
     "vue": "3.5.46"
   },
