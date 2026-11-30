@@ -2,8 +2,9 @@ import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import pathPosix from "node:path/posix";
-import { promisify } from "node:util";
+import { promisify, styleText } from "node:util";
 import { Worker } from "node:worker_threads";
+import isCI from "is-ci";
 import nunjucks from "nunjucks";
 import { type AssetInfo } from "../assets";
 import { type Document, type DocumentPage, type FileInfo } from "../document";
@@ -354,7 +355,21 @@ export async function render(
         },
         handleSoftError(error) {
             /* rethrow error so we get hard fails on everything */
-            throw error;
+            if (isCI) {
+                throw error;
+            }
+
+            /* eslint-disable no-console -- expected to log */
+            process.stdout.write("\u{7}"); // bell
+            console.warn("");
+            console.warn(
+                styleText("yellow", `Warning ${error.code}: ${error.message}`),
+            );
+            console.warn("Filename:", doc.fileInfo.fullPath);
+            console.warn("Details:", error.details);
+            /* eslint-enable no-console */
+
+            return "";
         },
         messagebox: options.markdown.messagebox,
         linkResolvers,
