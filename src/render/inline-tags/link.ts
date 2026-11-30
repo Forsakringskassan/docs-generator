@@ -1,5 +1,9 @@
 import path from "node:path/posix";
-import { type DocumentPage, isDocumentPage } from "../../document";
+import {
+    type DocumentOutline,
+    type DocumentPage,
+    isDocumentPage,
+} from "../../document";
 import { type LinkResolver } from "../../link-resolver";
 import { findDocument, getOutputFilePath } from "../../utils";
 import { SoftError } from "../soft-error";
@@ -55,6 +59,13 @@ function renderLink(link: {
         .toArray()
         .join("");
     return `<a href="${href}"${serialized}>${title}</a>`;
+}
+
+function flattenAnchors(outline: DocumentOutline): string[] {
+    return outline.flatMap((it) => [
+        it.anchor,
+        ...flattenAnchors(it.subheadings),
+    ]);
 }
 
 export function linkTag(linkResolvers: LinkResolver[]): InlineTag {
@@ -127,6 +138,24 @@ export function linkTag(linkResolvers: LinkResolver[]): InlineTag {
                         title: normalizedTitle,
                     },
                 );
+            }
+
+            /* verify the anchor link against target document */
+            if (hash) {
+                const available = new Set(flattenAnchors(linked.outline));
+                const anchor = hash.slice(1); // remove leading `#`
+                if (!available.has(anchor)) {
+                    throw new SoftError(
+                        "ELINKANCHOR",
+                        `Failed to find linked heading "${anchor}"`,
+                        {
+                            from: doc.fileInfo.fullPath,
+                            to: linked.fileInfo.fullPath,
+                            anchor,
+                            available,
+                        },
+                    );
+                }
             }
 
             const url = getRelativeUrl(doc, linked);
