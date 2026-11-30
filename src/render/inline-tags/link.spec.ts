@@ -18,7 +18,16 @@ const rethrow = (err: SoftErrorType): never => {
     throw err;
 };
 const tags = [linkTag([])];
-const doc = createMockDocument("index", "./components/index.html");
+const doc = createMockDocument("index", "./components/index.html", {
+    outline: [
+        {
+            title: "Heading",
+            rank: 2,
+            anchor: "heading",
+            subheadings: [],
+        },
+    ],
+});
 const docs = [
     doc,
 
@@ -88,7 +97,8 @@ it("should strip index.html and link directly to folder", () => {
 it("should handle linking to index.html in its own folder", () => {
     expect.assertions(1);
     const text = "{@link index}";
-    const result = processInlineTags(tags, doc, docs, text, rethrow);
+    const foo = docs[1]; // any document that is not the index page
+    const result = processInlineTags(tags, foo, docs, text, rethrow);
     expect(result).toMatchInlineSnapshot(`<a href="./">index</a>`);
 });
 
@@ -169,6 +179,20 @@ it("should handle hash and title", () => {
     );
 });
 
+it("should handle linking to self anchor", () => {
+    expect.assertions(1);
+    const text = "{@link #heading}";
+    const result = processInlineTags(tags, doc, docs, text, rethrow);
+    expect(result).toMatchInlineSnapshot(`<a href="#heading">index</a>`);
+});
+
+it("should handle linking to self anchor with explicit title", () => {
+    expect.assertions(1);
+    const text = "{@link #heading Title}";
+    const result = processInlineTags(tags, doc, docs, text, rethrow);
+    expect(result).toMatchInlineSnapshot(`<a href="#heading">Title</a>`);
+});
+
 it("should handle absolute url (http)", () => {
     expect.assertions(1);
     /* eslint-disable-next-line unicorn/prefer-https -- intentional for test */
@@ -226,6 +250,14 @@ it("should throw error if linking to non-existing document", () => {
 it("should throw error if linking to non-existing heading", () => {
     expect.assertions(1);
     const text = "{@link foo#missing}";
+    expect(() => processInlineTags(tags, doc, docs, text, rethrow)).toThrow(
+        'Failed to find linked heading "missing"',
+    );
+});
+
+it("should throw error if linking to non-existing heading in own document", () => {
+    expect.assertions(1);
+    const text = "{@link #missing}";
     expect(() => processInlineTags(tags, doc, docs, text, rethrow)).toThrow(
         'Failed to find linked heading "missing"',
     );
