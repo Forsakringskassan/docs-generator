@@ -7,6 +7,17 @@ export interface SoftErrorDetails {
         hash: string | undefined;
         title: string | undefined;
     };
+    /** thrown when a document links to a heading/anchor which was not found in the target document */
+    ELINKANCHOR: {
+        /** link source (source filename) */
+        from: string;
+        /** link target (source filename) */
+        to: string;
+        /** link anchor (excludes leading `#`) */
+        anchor: string;
+        /** available headings */
+        available: Set<string>;
+    };
     ELINKFORMAT: undefined;
     ELINKPARTIAL: {
         key: string;

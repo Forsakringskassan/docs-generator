@@ -196,6 +196,12 @@ export interface SoftErrorDetails {
     EINCLUDETARGET: {
         id: string;
     };
+    ELINKANCHOR: {
+        from: string;
+        to: string;
+        anchor: string;
+        available: Set<string>;
+    };
     // (undocumented)
     ELINKFORMAT: undefined;
     // (undocumented)

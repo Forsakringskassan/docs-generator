@@ -23,7 +23,23 @@ const docs = [
     doc,
 
     /* path related documents */
-    createMockDocument("foo", "./components/foo.html"),
+    createMockDocument("foo", "./components/foo.html", {
+        outline: [
+            {
+                title: "Heading",
+                rank: 2,
+                anchor: "heading",
+                subheadings: [
+                    {
+                        title: "Subheading",
+                        rank: 3,
+                        anchor: "subheading",
+                        subheadings: [],
+                    },
+                ],
+            },
+        ],
+    }),
     createMockDocument("bar", "./other/bar.html"),
     createMockDocument("baz", "./other/index.html"),
 
@@ -126,19 +142,30 @@ it("should trim pipe from explicit title (tsdoc compatibility)", () => {
     `);
 });
 
-it("should handle hash", () => {
+it("should handle linking to heading", () => {
     expect.assertions(1);
-    const text = "{@link foo#bar}";
+    const text = "{@link foo#heading}";
     const result = processInlineTags(tags, doc, docs, text, rethrow);
-    expect(result).toMatchInlineSnapshot(`<a href="./foo.html#bar">foo</a>`);
+    expect(result).toMatchInlineSnapshot(
+        `<a href="./foo.html#heading">foo</a>`,
+    );
+});
+
+it("should handle linking to nested heading", () => {
+    expect.assertions(1);
+    const text = "{@link foo#subheading}";
+    const result = processInlineTags(tags, doc, docs, text, rethrow);
+    expect(result).toMatchInlineSnapshot(
+        `<a href="./foo.html#subheading">foo</a>`,
+    );
 });
 
 it("should handle hash and title", () => {
     expect.assertions(1);
-    const text = "{@link foo#bar Bar at foo}";
+    const text = "{@link foo#heading Heading at foo}";
     const result = processInlineTags(tags, doc, docs, text, rethrow);
     expect(result).toMatchInlineSnapshot(
-        `<a href="./foo.html#bar">Bar at foo</a>`,
+        `<a href="./foo.html#heading">Heading at foo</a>`,
     );
 });
 
@@ -180,11 +207,27 @@ it("should handle absolute url without title", () => {
     );
 });
 
+it("should throw error if target is omitted", () => {
+    expect.assertions(1);
+    const text = "{@link}";
+    expect(() => processInlineTags(tags, doc, docs, text, rethrow)).toThrow(
+        "Failed to parse link",
+    );
+});
+
 it("should throw error if linking to non-existing document", () => {
     expect.assertions(1);
     const text = "{@link missing}";
     expect(() => processInlineTags(tags, doc, docs, text, rethrow)).toThrow(
         'Failed to find linked document "missing"',
+    );
+});
+
+it("should throw error if linking to non-existing heading", () => {
+    expect.assertions(1);
+    const text = "{@link foo#missing}";
+    expect(() => processInlineTags(tags, doc, docs, text, rethrow)).toThrow(
+        'Failed to find linked heading "missing"',
     );
 });
 
@@ -195,23 +238,23 @@ describe("with link resolver", () => {
         const linkResolver2 = vi.fn();
         const linkResolver3 = vi.fn();
         const tags = [linkTag([linkResolver1, linkResolver2, linkResolver3])];
-        const text = "{@link foo#bar lorem ipsum}";
+        const text = "{@link foo#heading lorem ipsum}";
         processInlineTags(tags, doc, docs, text, rethrow);
         expect(linkResolver1).toHaveBeenCalledWith({
             key: "foo",
-            hash: "#bar",
+            hash: "#heading",
             title: "lorem ipsum",
             doc: expect.anything(),
         });
         expect(linkResolver2).toHaveBeenCalledWith({
             key: "foo",
-            hash: "#bar",
+            hash: "#heading",
             title: "lorem ipsum",
             doc: expect.anything(),
         });
         expect(linkResolver3).toHaveBeenCalledWith({
             key: "foo",
-            hash: "#bar",
+            hash: "#heading",
             title: "lorem ipsum",
             doc: expect.anything(),
         });
