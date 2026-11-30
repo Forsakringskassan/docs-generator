@@ -6,16 +6,16 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Releaseanteckningar - FK Designsystem</title><link
             rel="stylesheet"
-            href="../../assets/docs-9b4e00.css"
+            href="../../assets/docs-2b298f.css"
             crossorigin
-            integrity="sha384-UWGh0kgHJm11YJXZSNNpFi+U9Cp7J+er2vnJK8BZgDoOOdczxZDrwE0MJRKATU8D"
+            integrity="sha384-Ld4eVi/Tn+tnh4o8hWApFsuFj1ah3yBBV5gBE2zHBQ5jOGFxC50e00uwb9fJqJE/"
             
         />
         <link
             rel="stylesheet"
-            href="../../assets/docs-fkui-980af5.css"
+            href="../../assets/docs-fkui-a143f8.css"
             crossorigin
-            integrity="sha384-9jDQ0VXYiSw0W78XJ9eMhwUtX284h/KtDJrJ2xYPJU0Hy9DQLBk3szUPDUmdsA4X"
+            integrity="sha384-aVGgRojg+OImDfyVBHO0joxDD0b07mryDrvjgP57w91S2JFQSo6G+AxQODOp5kOY"
             
         />
 
@@ -24,18 +24,18 @@
   "imports": {
     "vue": "../../assets/vendor-vue-97e993.js",
     "@fkui/vue/selectors": "../../assets/vendor-fkui-vue-selectors-6d13a8.js",
-    "@fkui/logic": "../../assets/vendor-fkui-logic-61d844.js",
+    "@fkui/logic": "../../assets/vendor-fkui-logic-7866a8.js",
     "@fkui/date": "../../assets/vendor-fkui-date-e69aa3.js",
-    "@fkui/vue": "../../assets/vendor-fkui-vue-fa68df.js",
+    "@fkui/vue": "../../assets/vendor-fkui-vue-522c65.js",
     "@fkui/vue-labs": "../../assets/vendor-fkui-vue-labs-a2a6fb.js",
     "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js"
   },
   "integrity": {
     "../../assets/vendor-vue-97e993.js": "sha384-0n86uBFQ6HOo5PI5ohkqFZs6RSSBO9pWTrs0kSzWPxBbAAWBltvCTNPdnk/ap8eT",
     "../../assets/vendor-fkui-vue-selectors-6d13a8.js": "sha384-NYkO5TLAuzJjRsglb5KstXVyV90WedycBR7lUuRN9WUk3bGKGQL5zWx+L4TMtRql",
-    "../../assets/vendor-fkui-logic-61d844.js": "sha384-u+VrrunW0wzEofwwfTCUkVW/5R3NtIzcgQ1Z60e7ov5tXLYfjrUjbvH57Zgv2vnB",
+    "../../assets/vendor-fkui-logic-7866a8.js": "sha384-eXsoTVUCSvvgA62uGrKZbhHoXqCpRXd2WnxidTe6ei5+SaNSL6q3l3M9UO+UyvQs",
     "../../assets/vendor-fkui-date-e69aa3.js": "sha384-jnB2UL07zrp0tG0WvHrWGs8AwuSkGCNmCw+vyrs6LHSKH1uvPeuA1mHMcqgmKzdA",
-    "../../assets/vendor-fkui-vue-fa68df.js": "sha384-Hl+Fy/vCRcMRKZ1QbqaZiYvyi6AIxTy+vXlBJKQ9gt7rbFdyTMvgnjcZ1FTZoHF8",
+    "../../assets/vendor-fkui-vue-522c65.js": "sha384-Nr/2h94NUuPWMeHAki9b/cnOqHv3K5ubgeEafQKGhjAhSnMAorb4cuUR95eX18re",
     "../../assets/vendor-fkui-vue-labs-a2a6fb.js": "sha384-h40XX4ozhvBgz6AWNQ0/PORIMa6s3scmYMA6oJTujg2racMU/GypyFfqTvLaa6oJ",
     "../../assets/vendor-forsakringskassan-docs-live-example-397dc2.js": "sha384-tV9GNfyo7hj3EgVS5G7SAzwdunjkG1A4IfBl69A2sM1edYoEeESy2IQ3Qw/MfRnJ"
   }
@@ -95,14 +95,12 @@
     <body><template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <span class="docs-icon-stack docs-icon-stack--info">
-            <svg class="docs-icon icon--circle" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-circle"></use>
-            </svg>
-            <svg class="docs-icon icon--i" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-i"></use>
-            </svg>
-        </span>
+        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-circle"></use>
+        </svg>
+        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-i"></use>
+        </svg>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
@@ -143,7 +141,9 @@
         <div class="docs-page-header__right"><div class="docs-mobile-nav">
     <input id="mobile-toggle" type="checkbox" class="sr-only" aria-label="Öppen/stängd meny" />
     <label for="mobile-toggle" class="docs-mobile-nav-label">
-        <svg class="docs-icon"><use href="#docs-icon-menu"></use></svg>
+        <svg class="docs-icon" focusable="false" aria-hidden="true">
+            <use href="#docs-icon-menu"></use>
+        </svg>
         <span>Meny</span>
     </label>
     <nav id="nav-container" class="docs-mobile-navigation" aria-label="Mobile primär">
@@ -165,9 +165,14 @@
 
     <li class="expandable">
         <details open>
-            <summary>Kom igång <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Kom igång
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -205,9 +210,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Använda designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Använda designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -292,9 +302,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Bidra till designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Bidra till designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -441,9 +456,14 @@
 
     <li class="expandable">
         <details open>
-            <summary>Om designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Om designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -543,9 +563,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Migreringsguider <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Migreringsguider
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -629,9 +654,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Version 6 <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Version 6
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -741,9 +771,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Komponenter <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Komponenter
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -892,9 +927,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Expanderbara ytor <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Expanderbara ytor
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -964,9 +1004,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Filuppladdning <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Filuppladdning
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1021,9 +1066,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Gruppera <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Gruppera
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1093,9 +1143,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Inmatning <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Inmatning
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1292,9 +1347,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Ladda innehåll <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Ladda innehåll
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1362,9 +1422,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Länkar <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Länkar
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1432,9 +1497,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Modal <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Modal
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1530,9 +1600,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Presentationsfält <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Presentationsfält
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1587,9 +1662,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Ramverkskomponenter <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Ramverkskomponenter
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1779,9 +1859,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Sidlayout <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Sidlayout
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1939,9 +2024,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Tabell och lista <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Tabell och lista
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -1971,9 +2061,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Tabell <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Tabell
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2085,9 +2180,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Kolumntyper <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Kolumntyper
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2140,9 +2240,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Textfält <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Textfält
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2732,9 +2837,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Validering <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Validering
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2839,9 +2949,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Guider <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Guider
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2873,9 +2988,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Formatering och parsning <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Formatering och parsning
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -2930,9 +3050,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Validering och felhantering <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Validering och felhantering
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3037,9 +3162,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Funktioner <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Funktioner
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3099,9 +3229,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Cypress <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Cypress
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3125,9 +3260,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Page Object <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Page Object
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3175,9 +3315,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FBadge <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FBadge
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3249,9 +3394,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FDetailsPanel <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FDetailsPanel
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3368,9 +3518,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FFileItem <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FFileItem
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3442,9 +3597,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FProgressbar <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FProgressbar
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3557,9 +3717,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FInteractiveTablePageObject <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FInteractiveTablePageObject
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3629,9 +3794,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FLabel <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FLabel
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3746,9 +3916,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FMinimizablePanel <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FMinimizablePanel
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3899,9 +4074,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Datum <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Datum
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -3925,9 +4105,14 @@
 
     <li class="expandable">
         <details >
-            <summary>FYear <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                FYear
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -4213,9 +4398,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Funktioner <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Funktioner
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -4337,9 +4527,14 @@
 
     <li class="expandable">
         <details >
-            <summary>DOM-funktioner <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                DOM-funktioner
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -4684,9 +4879,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Modalfunktioner <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Modalfunktioner
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -4886,9 +5086,14 @@
 
     <li class="expandable">
         <details >
-            <summary>ValidationErrorMessageBuilder <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                ValidationErrorMessageBuilder
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -4978,9 +5183,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Helpers <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Helpers
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5037,9 +5247,14 @@
 
     <li class="expandable">
         <details >
-            <summary>i18next <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                i18next
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5122,9 +5337,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Labs <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Labs
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5255,9 +5475,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Plugins <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Plugins
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5357,9 +5582,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Sass <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Sass
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5414,9 +5644,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Services <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Services
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5456,9 +5691,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Testverktyg <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Testverktyg
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5591,9 +5831,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Visuellt <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Visuellt
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -5767,7 +6012,7 @@
                 <div class="toolbar"><div class="toolbar__item">
     <form id="docs-search" role="search">
         <button type="submit">
-            <svg focusable="false" class="search__icon">
+            <svg class="docs-icon docs-search__icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-search"></use>
             </svg>
             Sök <kbd>ctrl-k</kbd>
@@ -5786,13 +6031,23 @@
 
     <input id="nav-toggle" type="checkbox" class="sidenav__toggle" aria-label="Open/close navigation" />
     <label for="nav-toggle" class="sidenav__toggle-label">
-         <svg class="docs-icon icon-menu"><use href="#docs-icon-menu"></use></svg>
-         <svg class="docs-icon icon-back"><use href="#docs-icon-chevrons-left"></use></svg>
+         <svg class="docs-icon sidenav__toggle-icon-menu" focusable="false" aria-hidden="true">
+            <use href="#docs-icon-menu"></use>
+        </svg>
+         <svg class="docs-icon sidenav__toggle-icon-back" focusable="false" aria-hidden="true">
+            <use href="#docs-icon-chevrons-left"></use>
+        </svg>
     </label>
 <nav class="navigation" aria-label="Sekundär">
 <ul><li class="expandable ">
         <details >
-            <summary>Använda designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
+            <summary>
+                Använda designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
+
             
             
 <ul><li class="link ">
@@ -5845,7 +6100,13 @@
         </details>
     </li><li class="expandable ">
         <details >
-            <summary>Bidra till designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
+            <summary>
+                Bidra till designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
+
             
             
 <ul><li class="link ">
@@ -5942,7 +6203,13 @@
         </details>
     </li><li class="expandable active">
         <details open>
-            <summary>Om designsystemet <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
+            <summary>
+                Om designsystemet
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
+
             
             
 <ul><li class="link ">
@@ -6006,7 +6273,13 @@
         </a>
     </li><li class="expandable ">
         <details >
-            <summary>Migreringsguider <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
+            <summary>
+                Migreringsguider
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
+
             
             
 <ul><li class="link ">
@@ -6055,7 +6328,13 @@
         </a>
     </li><li class="expandable ">
         <details >
-            <summary>Version 6 <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
+            <summary>
+                Version 6
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
+
             
             
 <ul><li class="link ">
@@ -6135,7 +6414,7 @@
                         <details id="docs-outline">
                             <summary class="outline__heading">
                                 Innehåll
-                                <svg focusable="false" class="docs-icon" aria-hidden="true">
+                                <svg class="docs-icon" focusable="false" aria-hidden="true">
                                     <use href="#docs-icon-arrow-down"></use>
                                 </svg>
                             </summary>
@@ -6622,9 +6901,7 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
         <a class="docs-footer__anchor" href="../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><span class="version-text-block">docs/tags</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/9346a343381034f474d46d14ed01ea9e3634a300">9346a34</a>)<br />
-        <a href="https://github.com/Forsakringskassan/designsystem/pull/594">PR 594</a><br />
-       <span class="version-text-block">2026-11-29 02:24</span>
+<div class="version"><h2 class="heading--h1">FKDS version 6.66.1</h2>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -6706,7 +6983,7 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
         <h1 class="docs-modal__title" id="search-dialog-title">Sök</h1>
         <button type="button" class="docs-modal__close">
             <span>Stäng</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
+            <svg class="docs-icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-close"></use>
             </svg>
         </button>
@@ -6741,7 +7018,7 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
         <h1 class="docs-modal__title">Välj version</h1>
         <button type="button" class="docs-modal__close">
             <span>Stäng</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
+            <svg class="docs-icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-close"></use>
             </svg>
         </button>
@@ -6769,10 +7046,10 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
             integrity="sha384-MiyHuq1hbcemP/RGZgotKZC8qlPOYjlrbQ/VNcrv6ju3y4SnFHj2CvLfATECOQdA"
             
         ></script><script
-            src="../../assets/processors_selectable-version_select-version-818582.js"
+            src="../../assets/processors_selectable-version_select-version-458f10.js"
             type="module"
             crossorigin
-            integrity="sha384-wOELsk7Fv+P7YifElqGgzC/JgytXzwlwDTjTs9FyMWHCeusOOMU6tLO4yYZBBRXI"
+            integrity="sha384-bi94v0hhP69VImCY3CLNDAfGqJm1P0NeJ891CT0RU8X0SSXcyUQ97uxN8kjOTy+k"
             
         ></script><script
             src="../../assets/processors_cookie_cookie-efa23b.js"
@@ -6781,10 +7058,10 @@ Från och med det år en person fyller 100 år har personnumret plustecken istä
             integrity="sha384-tVCPgyHrw9QQDcAlHqPg4Kp0bEoCdZDJ17PfDW2CxedfOn3IvSDI/FJUCnY/WxiK"
             
         ></script><script
-            src="../../assets/runtime-e6d423.js"
+            src="../../assets/runtime-8fc984.js"
             type="module"
             crossorigin
-            integrity="sha384-aC6KlajKtljgs0xvAANERMxxY0ewVHAVwrJ2YAlcELFX4uXHAcY+bxutSltDgj6Y"
+            integrity="sha384-AarqIwuT+dAEAzxk65YBjfHgH7Nag6sf+G/lszSIQ3ZgZBvHeD2Rc6UniNQ+VhvR"
             
         ></script><script
             src="../../assets/main-6bc205.js"

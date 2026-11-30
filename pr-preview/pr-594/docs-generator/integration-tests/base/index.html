@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Integration test: base - Integration test: base</title><link
             rel="stylesheet"
-            href="./assets/main-229ea9.css"
+            href="./assets/main-68f7c9.css"
             crossorigin
-            integrity="sha384-O4qX9FWzf4xtV8BDiA6d+Rrjv6YTmTr26p1nS4IBfOL+FvZJUTZgGUh3Q3jyy6uF"
+            integrity="sha384-FWfqQ8FofY942LqcSjYhFUnNuHESVcl4uNFowc657u/qJhUQGouZprzUSX5mI7g0"
             
         />
 
@@ -56,14 +56,12 @@
 <template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <span class="docs-icon-stack docs-icon-stack--info">
-            <svg class="docs-icon icon--circle" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-circle"></use>
-            </svg>
-            <svg class="docs-icon icon--i" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-i"></use>
-            </svg>
-        </span>
+        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-circle"></use>
+        </svg>
+        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-i"></use>
+        </svg>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
@@ -73,14 +71,12 @@
     
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <span class="docs-icon-stack docs-icon-stack--info">
-            <svg class="docs-icon icon--circle" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-circle"></use>
-            </svg>
-            <svg class="docs-icon icon--i" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-i"></use>
-            </svg>
-        </span>
+        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-circle"></use>
+        </svg>
+        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
+            <use xlink:href="#docs-icon-i"></use>
+        </svg>
     </span><span class="sr-only">Informationsmeddelande</span>
     <p>Message of the day</p></div>
 </div>
@@ -98,7 +94,9 @@
         <div class="docs-page-header__right"><div class="docs-mobile-nav">
     <input id="mobile-toggle" type="checkbox" class="sr-only" aria-label="Open/close menu" />
     <label for="mobile-toggle" class="docs-mobile-nav-label">
-        <svg class="docs-icon"><use href="#docs-icon-menu"></use></svg>
+        <svg class="docs-icon" focusable="false" aria-hidden="true">
+            <use href="#docs-icon-menu"></use>
+        </svg>
         <span>Menu</span>
     </label>
     <nav id="nav-container" class="docs-mobile-navigation" aria-label="Mobile primary">
@@ -120,9 +118,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Foo <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Foo
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -164,9 +167,14 @@
 
     <li class="expandable">
         <details >
-            <summary>Mermaid <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Mermaid
+                <svg class="docs-icon" focusable="false" aria-hidden="true">
+                    <use href="#docs-icon-arrow-down"></use>
+                </svg>
+            </summary>
 
+            
 
             
                
@@ -223,7 +231,7 @@
                 <div class="toolbar"><div class="toolbar__item">
     <form id="docs-search" role="search">
         <button type="submit">
-            <svg focusable="false" class="search__icon">
+            <svg class="docs-icon docs-search__icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-search"></use>
             </svg>
             Search <kbd>ctrl-k</kbd>
@@ -232,9 +240,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">docs/tags</span>  (<a href="/commits/788030d4adfa2e82674bc91ad5b8274a82c27cd9">788030d</a>)<br />
+        <span class="version-text-block">docs/tags</span>  (<a href="/commits/38e7bfd4a8e074c8e1bbef70c9df95232ebd177f">38e7bfd</a>)<br />
         <a href="/pull/594">PR 594</a><br />
-       <span class="version-text-block">2026-11-29 02:21</span>
+       <span class="version-text-block">2026-11-30 14:43</span>
     </span>
 </div>
 </div>
@@ -359,7 +367,7 @@
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
+            <svg class="docs-icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-close"></use>
             </svg>
         </button>
@@ -394,7 +402,7 @@
         <h1 class="docs-modal__title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
+            <svg class="docs-icon" focusable="false" aria-hidden="true">
                 <use xlink:href="#docs-icon-close"></use>
             </svg>
         </button>
@@ -433,10 +441,10 @@
             integrity="sha384-poCb9MW8rEOxJPBf0qxDyDKZyEzMd8TouNIRaTVDukMcf1yhgB98IEAPGS5eG4th"
             
         ></script><script
-            src="./assets/runtime-830952.js"
+            src="./assets/runtime-296de6.js"
             type="module"
             crossorigin
-            integrity="sha384-W7dbb26QTJTJPOXk0uO0cqHM0c9q9gaEXmCJ75f2sHO/LVZXi6CXRMVXJt8vGMaY"
+            integrity="sha384-j5nRsMNjlawjtVEWnX0s7Or0+vZLQM1JZpSlhEHXjsxSKUwQzoggK08T5qMJuiqR"
             
         ></script>
     </body>
