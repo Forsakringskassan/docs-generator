@@ -115,7 +115,9 @@ export default {
             transform(doc) {
                 doc.name = "changelog";
                 doc.attributes.title = "Changelog";
-                doc.body = doc.body.replace(/^# CHANGELOG$/m, "");
+                doc.body = doc.body
+                    .replace(/^# CHANGELOG$/m, "")
+                    .replaceAll("{@", "{@@");
                 return doc;
             },
         },
