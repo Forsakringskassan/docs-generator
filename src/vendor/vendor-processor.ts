@@ -30,6 +30,7 @@ export function vendorProcessor(
     vendor: VendorDefinition[],
 ): Processor {
     return {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- tecnical debt
         stage: "assets",
         name: "vendor-processor",
         async handler(context) {

@@ -112,6 +112,7 @@ export function extractExamplesProcessor(
     }
 
     return {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- tecnical debt
         stage: "render",
         name: "extract-examples-processor",
         async handler(context) {
