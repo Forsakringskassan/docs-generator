@@ -1,4 +1,4 @@
-// node_modules/@forsakringskassan/docs-generator/dist/processors/selectable-version.mjs
+// dist/processors/selectable-version.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2186,7 +2186,7 @@ function memoize(callback) {
     return cache.get(key);
   };
 }
-var current = "v6.66.0";
+var current = "v3.26.0";
 var message = "Det finns en nyare version";
 function isOutside(rect, point) {
   if (point.y < rect.top || point.y > rect.top + rect.height) {
