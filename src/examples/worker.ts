@@ -1,8 +1,8 @@
-import { existsSync } from "node:fs";
 import { parentPort } from "node:worker_threads";
 import { version } from "vue";
 import { type Plugin, build as esbuild } from "esbuild";
 import { virtualEntryPlugin } from "../esbuild";
+import { dependencyTrackerPlugin } from "../esbuild/dependency-tracker-plugin";
 import { tsconfigPath as tsconfig } from "../tsconfig-path";
 import { type ExampleCompileTask } from "./example-task";
 import { vuePlugin as Vue3Plugin } from "plugin-vue3";
@@ -83,11 +83,13 @@ async function compileExample(
     ];
     const virtualEntries = { [virtualEntryPoint(task)]: task.sourcecode };
     const iconLib = process.env.DOCS_ICON_LIB ?? "@fkui/icon-lib-default";
-    const { metafile } = await esbuild({
+    const inputs = new Set<string>([task.sourceFile]);
+
+    await esbuild({
         entryPoints,
         outdir,
         bundle: true,
-        metafile: true,
+        preserveSymlinks: true,
         format: "esm",
         platform: "browser",
         external,
@@ -96,11 +98,12 @@ async function compileExample(
             "process.env.NODE_ENV": JSON.stringify("development"),
             "process.env.DOCS_ICON_LIB": JSON.stringify(iconLib),
         },
-        plugins: [virtualEntryPlugin(virtualEntries), VuePlugin()],
+        plugins: [
+            virtualEntryPlugin(virtualEntries),
+            VuePlugin(),
+            dependencyTrackerPlugin(inputs),
+        ],
     });
-
-    const inputs = new Set(Object.keys(metafile.inputs).filter(existsSync));
-    inputs.add(task.sourceFile);
 
     return { ...task, inputs };
 }
