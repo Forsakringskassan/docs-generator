@@ -1,5 +1,6 @@
 ---
-name: Processors
+title: Processors
+name: processors
 layout: content-with-menu
 sortorder: 1
 ---
