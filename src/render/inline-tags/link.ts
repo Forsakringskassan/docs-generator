@@ -16,6 +16,11 @@ function getRelativeUrl(from: DocumentPage, to: DocumentPage): string {
         throw new Error("Cannot create link to document with no output");
     }
 
+    /* special case when we are linking to ourself, i.e. an anchor link */
+    if (from === to) {
+        return "";
+    }
+
     const fromDir = path.dirname(fromResolved);
     const toDir = path.dirname(toResolved);
     const relative = path.relative(fromDir, toResolved);
@@ -74,7 +79,7 @@ export function linkTag(linkResolvers: LinkResolver[]): InlineTag {
         description: "Create a link to another document",
         handler(doc, docs, content) {
             /* eslint-disable-next-line regexp/no-super-linear-backtracking, regexp/no-misleading-capturing-group -- technical debt */
-            const match = /^([^\s#]+)(#\S+)?\s*(.+)?$/.exec(content);
+            const match = /^([^\s#]+|(?=#))(#\S+)?\s*(.+)?$/.exec(content);
             if (!match) {
                 throw new SoftError(
                     "ELINKFORMAT",
@@ -95,7 +100,8 @@ export function linkTag(linkResolvers: LinkResolver[]): InlineTag {
                 });
             }
 
-            const { document: linked } = findDocument(docs, key);
+            const { document: linked } =
+                key !== "" ? findDocument(docs, key) : { document: doc };
 
             /* run all link resolvers, if one resolves it use the first result */
             const linkData = {
