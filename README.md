@@ -138,28 +138,6 @@ Where `docs/src/style.scss` contains:
 
 ### Markdown
 
-#### Links `{@link ...}`
-
-To create link to a different document use `{@link ID [TITLE]}`, e.g.:
-
-```md
-See {@link MyAwesomeComponent} for details or the {@link getting-started getting started guide}.
-```
-
-will be rendered as:
-
-```html
-<p>
-    See
-    <a href="./components/my-awesome-component.html">MyAwesomeComponent</a> for
-    details or the
-    <a href="../guides/getting-started.html">getting started guide</a>.
-</p>
-```
-
-The ID can be either the document identifier, name or one of the aliases.
-The link destination will always be relative to the current document.
-
 #### Code fence
 
 For configured languages (default `html` and `vue`) code fences are run as a live example in the browser with an option to display the source code.
@@ -237,36 +215,6 @@ Default `true`.
 
 Set to `false` to not write the document to file or include as a page.
 Default `true`.
-
-### Inline tags
-
-#### `{@@link ...}`
-
-Implicit title:
-
-```md
-Use the {@@link MyAwesomeComponent} component.
-```
-
-Explicit title:
-
-```md
-Use the {@@link MyAwesomeComponent awesome component}.
-```
-
-#### `{@@optional}`
-
-Creates a tag (badge) to mark something as optional.
-
-**Input:**
-
-```md
-{@@optional}
-```
-
-**Output:**
-
-{@optional}
 
 ### Templating
 

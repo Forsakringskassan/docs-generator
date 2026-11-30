@@ -128,7 +128,7 @@ exports[`smoketest 1`] = `
           "id": "fs:docs/markdown/inline-tags.md",
           "path": "./markdown/inline-tags.html",
           "sortorder": Infinity,
-          "title": "Inline-tags",
+          "title": "Inline tags",
         },
         {
           "external": false,
