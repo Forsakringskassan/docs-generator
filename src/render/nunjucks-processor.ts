@@ -19,6 +19,7 @@ export function nunjucksProcessor(
     >,
 ): Processor {
     return {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- tecnical debt
         stage: "render",
         name: "nunjucks-renderer",
         async handler(context) {

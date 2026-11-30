@@ -104,6 +104,7 @@ export function fileReaderProcessor(
     options: FileReaderOptions,
 ): Processor {
     return {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- tecnical debt
         stage: "generate-docs",
         name: "file-reader-processor",
         async handler(context) {

@@ -1,9 +1,15 @@
-import { type Processor, type ProcessorDependency } from "./processor";
+import { type Processor } from "./processor";
 import { type ProcessorStage } from "./processor-stage";
 
+export type SortableProcessor = Pick<Processor, "name"> & {
+    before: readonly string[];
+    after: readonly string[];
+    enabled?: boolean;
+};
+
 export interface SortProcessorsOptions {
-    /** Stop after the given virtual stage (used by `Generator.manifest()`) */
-    until?: ProcessorStage;
+    /** Virtual stages to run in order (defaults to all stages) */
+    stages?: readonly ProcessorStage[];
 }
 
 interface DependencyGraph {
@@ -17,13 +23,6 @@ const VIRTUAL_STAGES: readonly ProcessorStage[] = [
     "assets",
     "render",
 ];
-
-function toArray(dep?: ProcessorDependency): string[] {
-    if (!dep) {
-        return [];
-    }
-    return Array.isArray(dep) ? dep : [dep];
-}
 
 function isVirtualStage(name: string): name is ProcessorStage {
     return (VIRTUAL_STAGES as readonly string[]).includes(name);
@@ -51,29 +50,24 @@ function addEdge(graph: DependencyGraph, from: string, to: string): void {
     graph.inDegree.set(to, (graph.inDegree.get(to) ?? 0) + 1);
 }
 
-/* eslint-disable @typescript-eslint/no-deprecated -- support legacy stage property */
 function addProcessorDependencies(
     graph: DependencyGraph,
-    proc: Processor,
+    proc: SortableProcessor,
+    activeStages: ReadonlySet<ProcessorStage>,
     knownProcessors: ReadonlySet<string>,
 ): void {
     ensureNode(graph, proc.name);
 
-    if (proc.stage && isVirtualStage(proc.stage)) {
-        addEdge(graph, `${proc.stage}:start`, proc.name);
-        addEdge(graph, proc.name, `${proc.stage}:end`);
-    }
-    /* eslint-enable @typescript-eslint/no-deprecated */
-    for (const target of toArray(proc.before)) {
-        if (isVirtualStage(target)) {
+    for (const target of proc.before) {
+        if (isVirtualStage(target) && activeStages.has(target)) {
             addEdge(graph, proc.name, `${target}:start`);
         } else if (knownProcessors.has(target)) {
             addEdge(graph, proc.name, target);
         }
     }
 
-    for (const target of toArray(proc.after)) {
-        if (isVirtualStage(target)) {
+    for (const target of proc.after) {
+        if (isVirtualStage(target) && activeStages.has(target)) {
             addEdge(graph, `${target}:end`, proc.name);
         } else if (knownProcessors.has(target)) {
             addEdge(graph, target, proc.name);
@@ -81,42 +75,29 @@ function addProcessorDependencies(
     }
 }
 
-function findExcludedNodes(
-    graph: DependencyGraph,
-    until?: ProcessorStage,
-): Set<string> {
-    const excluded = new Set<string>();
-    if (!until) {
-        return excluded;
-    }
-
-    const skipQueue = [`${until}:end`];
-    while (skipQueue.length > 0) {
-        const node = skipQueue.shift();
-        if (!node || excluded.has(node)) {
-            continue;
-        }
-        excluded.add(node);
-        const neighbors = graph.edges.get(node) ?? [];
-        for (const next of neighbors) {
-            skipQueue.push(next);
-        }
-    }
-
-    return excluded;
-}
-
 /**
- * Sort processors topologically based on `before`, `after` and `stage`.
- * Unknown processor names are ignored.
+ * Sort normalized processors topologically based on `before` and `after`.
+ * Unknown processor names and inactive virtual stages are ignored.
  *
  * @internal
  */
-export function sortProcessors(
-    processors: Processor[],
+export function sortProcessors<T extends SortableProcessor>(
+    processors: readonly T[],
     options?: SortProcessorsOptions,
-): Processor[] {
-    const enabled = processors.filter((p) => p.enabled !== false);
+): T[] {
+    const stages = options?.stages ?? VIRTUAL_STAGES;
+    const activeStages = new Set(stages);
+
+    const enabled = processors.filter((p) => {
+        if (p.enabled === false) {
+            return false;
+        }
+        const stageDeps = [...p.before, ...p.after].filter(isVirtualStage);
+        return (
+            stageDeps.length === 0 || stageDeps.some((s) => activeStages.has(s))
+        );
+    });
+
     const processorMap = new Map(enabled.map((p) => [p.name, p]));
     const knownProcessors = new Set(processorMap.keys());
 
@@ -125,26 +106,25 @@ export function sortProcessors(
         inDegree: new Map(),
     };
 
-    for (let i = 0; i < VIRTUAL_STAGES.length; i++) {
-        const current = VIRTUAL_STAGES[i];
+    for (let i = 0; i < stages.length; i++) {
+        const current = stages[i];
         addEdge(graph, `${current}:start`, `${current}:end`);
-        if (i >= VIRTUAL_STAGES.length - 1) {
+        if (i >= stages.length - 1) {
             continue;
         }
-        const next = VIRTUAL_STAGES[i + 1];
+        const next = stages[i + 1];
         addEdge(graph, `${current}:end`, `${next}:start`);
     }
 
     for (const proc of enabled) {
-        addProcessorDependencies(graph, proc, knownProcessors);
+        addProcessorDependencies(graph, proc, activeStages, knownProcessors);
     }
 
-    const excluded = findExcludedNodes(graph, options?.until);
     const queue = Array.from(graph.inDegree)
         .filter(([, degree]) => degree === 0)
         .map(([node]) => node);
 
-    const sorted: Processor[] = [];
+    const sorted: T[] = [];
     let visitedCount = 0;
 
     while (queue.length > 0) {
@@ -155,7 +135,7 @@ export function sortProcessors(
         visitedCount++;
 
         const proc = processorMap.get(current);
-        if (proc && !excluded.has(current)) {
+        if (proc) {
             sorted.push(proc);
         }
 

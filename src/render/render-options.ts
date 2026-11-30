@@ -1,5 +1,4 @@
 import { type i18n } from "i18next";
-import { type DocumentPage } from "../document";
 import { type LinkResolver } from "../link-resolver";
 import {
     type TemplateBlockData,
