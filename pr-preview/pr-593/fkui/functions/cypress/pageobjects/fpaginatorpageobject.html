@@ -7656,7 +7656,7 @@ Du kan med fördel använda <a href="../../plugins/testplugin.html"><code>v-test
 paginator.<span class="hljs-title function_">el</span>().<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.attr&quot;</span>, <span class="hljs-string">&quot;data-test&quot;</span>, <span class="hljs-string">&quot;myPaginator&quot;</span>);</code></pre>
                 </div>
             <h2 id="currentpagebutton" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#currentpagebutton">currentPageButton()</a></h2><p class="docs-paragraph">Används för att komma åt knapp för den nuvarande sidan.</p>
-<h3 id="syntax--1" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--1">Syntax</a></h3>
+<h3 id="syntax--2" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--2">Syntax</a></h3>
                 <div
                     id="example-74686a"
                     class="code-preview code-preview--default"
@@ -7669,7 +7669,7 @@ paginator.<span class="hljs-title function_">el</span>().<span class="hljs-title
 </code></pre>
                 </div>
             <h4 id="returvarde" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för den nuvarande sidan.</p>
-<h3 id="exempel--2" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--2">Exempel</a></h3>
+<h3 id="exempel--3" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--3">Exempel</a></h3>
                 <div
                     id="example-abdf92"
                     class="code-preview code-preview--default"
@@ -7682,7 +7682,7 @@ paginator.<span class="hljs-title function_">el</span>().<span class="hljs-title
 paginator.<span class="hljs-title function_">currentPageButton</span>().<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;contain.text&quot;</span>, <span class="hljs-string">&quot;1&quot;</span>);</code></pre>
                 </div>
             <h2 id="nextbutton" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#nextbutton">nextButton()</a></h2><p class="docs-paragraph">Används för att komma åt knapp för att gå till nästa sida.</p>
-<h3 id="syntax--3" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--3">Syntax</a></h3>
+<h3 id="syntax--4" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--4">Syntax</a></h3>
                 <div
                     id="example-37d5c9"
                     class="code-preview code-preview--default"
@@ -7694,8 +7694,8 @@ paginator.<span class="hljs-title function_">currentPageButton</span>().<span cl
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">nextButton</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--4" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--4">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till nästa sida.</p>
-<h3 id="exempel--5" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--5">Exempel</a></h3>
+            <h4 id="returvarde--5" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--5">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till nästa sida.</p>
+<h3 id="exempel--6" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--6">Exempel</a></h3>
                 <div
                     id="example-1602da"
                     class="code-preview code-preview--default"
@@ -7712,7 +7712,7 @@ paginator.<span class="hljs-title function_">nextButton</span>().<span class="hl
 paginator.<span class="hljs-title function_">currentPageButton</span>().<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;contain.text&quot;</span>, <span class="hljs-string">&quot;2&quot;</span>);</code></pre>
                 </div>
             <h2 id="pagebutton" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#pagebutton">pageButton()</a></h2><p class="docs-paragraph">Används för att komma åt knapp för att gå till en specifik sida eller samtliga sidknappar.</p>
-<h3 id="syntax--6" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--6">Syntax</a></h3>
+<h3 id="syntax--7" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--7">Syntax</a></h3>
                 <div
                     id="example-f3fe5c"
                     class="code-preview code-preview--default"
@@ -7724,12 +7724,12 @@ paginator.<span class="hljs-title function_">currentPageButton</span>().<span cl
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">pageButton</span>(page);
 </code></pre>
                 </div>
-            <h4 id="parametrar--7" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--7">Parametrar</a></h4><dl>
+            <h4 id="parametrar--8" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--8">Parametrar</a></h4><dl>
 <dt><code>page?: number | string</code></dt>
 <dd>Nummer för knappens index; sträng för knappens sidnummer; odefinierat för samtliga sidknappar.</dd>
 </dl>
-<h4 id="returvarde--8" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--8">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till den specifika sidan (om <code>page</code> är definerat); <code>HTMLElement[]</code> med samtliga sidknappar (om <code>page</code> är odefinerat).</p>
-<h3 id="exempel--9" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--9">Exempel</a></h3>
+<h4 id="returvarde--9" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--9">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till den specifika sidan (om <code>page</code> är definerat); <code>HTMLElement[]</code> med samtliga sidknappar (om <code>page</code> är odefinerat).</p>
+<h3 id="exempel--10" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--10">Exempel</a></h3>
                 <div
                     id="example-9029f9"
                     class="code-preview code-preview--default"
@@ -7766,7 +7766,7 @@ paginator.<span class="hljs-title function_">currentPageButton</span>().<span cl
                 </div>
             <h2 id="pagecounter" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#pagecounter">pageCounter()</a></h2><p class="docs-paragraph">Används för att komma åt element för sidräknare.
 Elementet ersätter sidknapparna i kompakt läge.</p>
-<h3 id="syntax--10" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--10">Syntax</a></h3>
+<h3 id="syntax--11" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--11">Syntax</a></h3>
                 <div
                     id="example-80666a"
                     class="code-preview code-preview--default"
@@ -7778,8 +7778,8 @@ Elementet ersätter sidknapparna i kompakt läge.</p>
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">pageCounter</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--11" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--11">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med sidräknare.</p>
-<h3 id="exempel--12" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--12">Exempel</a></h3>
+            <h4 id="returvarde--12" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--12">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med sidräknare.</p>
+<h3 id="exempel--13" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--13">Exempel</a></h3>
                 <div
                     id="example-31fc3f"
                     class="code-preview code-preview--default"
@@ -7792,7 +7792,7 @@ Elementet ersätter sidknapparna i kompakt läge.</p>
 paginator.<span class="hljs-title function_">pageCounter</span>().<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;have.text&quot;</span>, <span class="hljs-string">&quot;1 av 20&quot;</span>);</code></pre>
                 </div>
             <h2 id="previousbutton" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#previousbutton">previousButton()</a></h2><p class="docs-paragraph">Används för att komma åt knapp för att gå till föregående sida.</p>
-<h3 id="syntax--13" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--13">Syntax</a></h3>
+<h3 id="syntax--14" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--14">Syntax</a></h3>
                 <div
                     id="example-6a6251"
                     class="code-preview code-preview--default"
@@ -7804,8 +7804,8 @@ paginator.<span class="hljs-title function_">pageCounter</span>().<span class="h
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">previousButton</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--14" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--14">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till föregående sida.</p>
-<h3 id="exempel--15" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--15">Exempel</a></h3>
+            <h4 id="returvarde--15" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--15">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med knappen för att gå till föregående sida.</p>
+<h3 id="exempel--16" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--16">Exempel</a></h3>
                 <div
                     id="example-29bae3"
                     class="code-preview code-preview--default"
@@ -7890,7 +7890,9 @@ paginator.<span class="hljs-title function_">currentPageButton</span>().<span cl
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><h2 class="heading--h1">FKDS version 6.66.1</h2>
+<div class="version"><span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/9610aec778c25d8024acfa896709805d4d3b17e8">9610aec</a>)<br />
+        <a href="https://github.com/Forsakringskassan/designsystem/pull/593">PR 593</a><br />
+       <span class="version-text-block">2026-12-01 00:53</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -8043,10 +8045,10 @@ paginator.<span class="hljs-title function_">currentPageButton</span>().<span cl
             integrity="sha384-tVCPgyHrw9QQDcAlHqPg4Kp0bEoCdZDJ17PfDW2CxedfOn3IvSDI/FJUCnY/WxiK"
             
         ></script><script
-            src="../../../assets/runtime-728044.js"
+            src="../../../assets/runtime-97c972.js"
             type="module"
             crossorigin
-            integrity="sha384-m0K3vUTA6C2fYXvjjZoHz/VmTWlp+9k2Fncc+H1QnaxIbD5oqp+Xsrfwy8CVt5+O"
+            integrity="sha384-ETHUeYcIkzLAsdqETjkrVx2ObVqSChx4as7NZolRZfhKYCXKI0Q5g0dP7jAFi/5C"
             
         ></script><script
             src="../../../assets/main-6bc205.js"

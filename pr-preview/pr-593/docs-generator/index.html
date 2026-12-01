@@ -38,10 +38,10 @@
             
         ></script><link
     rel="preload"
-    href="./search-data-0bf7fc.json"
+    href="./search-data-63538e.json"
     as="fetch"
     crossorigin
-    integrity="sha384-MbNn5X4O+Vkp4No787yx1sVwaSbXOS/3k5qunhx0oVxGgNWD+0XqoZdwBEiXCbos"
+    integrity="sha384-r16SD8OQPESwPYKu1/1VDs3cjEMlCClUISLTb2qUuv6k/ekhIwhPdOcHFNvUDvvb"
     id="search-data"
 />
 
@@ -442,7 +442,7 @@
             data-path="markdown/inline-tags.html"
             
         >
-            Inline-tags
+            Inline tags
         </a>
     </li>
 
@@ -1499,9 +1499,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/03d64224ff387d8599d44a856f83c6a32d251ca7">03d6422</a>)<br />
+        <span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/8b781aaf67c14d18aa648e8cabf540de0578eaaa">8b781aa</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/593">PR 593</a><br />
-       <span class="version-text-block">2026-11-30 13:46</span>
+       <span class="version-text-block">2026-12-01 00:51</span>
     </span>
 </div>
 </div>
@@ -1694,67 +1694,7 @@ docs.<span class="hljs-title function_">compileStyle</span>(<span class="hljs-st
                     <pre class="code-preview__markup"><code class="hljs lang-scss" tabindex="0"><span class="hljs-keyword">@use</span> <span class="hljs-string">&quot;~@forsakringskassan/docs-generator/style&quot;</span>;
 </code></pre>
                 </div>
-            <h3 id="markdown" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#markdown">Markdown</a></h3><h4 id="links_link" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#links_link">Links <code>&lcub;@link ...&rcub;</code></a></h4><p class="docs-paragraph">To create link to a different document use <code>&lcub;@link ID [TITLE]&rcub;</code>, e.g.:</p>
-
-                <div
-                    id="example-40c493"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="md"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">See &lcub;@link MyAwesomeComponent&rcub; for details or the &lcub;@link getting-started getting started guide&rcub;.
-</code></pre>
-                </div>
-            <p class="docs-paragraph">will be rendered as:</p>
-
-            <div
-                id="example-9d9948"
-                class="code-preview code-preview--default"
-                
-                
-                
-                data-language="html"
-            >
-                
-                <div class="code-preview__preview user-background">
-                    <p>
-    See
-    <a href="./components/my-awesome-component.html">MyAwesomeComponent</a> for
-    details or the
-    <a href="../guides/getting-started.html">getting started guide</a>.
-</p>
-
-                </div>
-                <div>
-            <button
-                type="button"
-                class="code-preview__button code-preview__toggle-markup"
-                aria-expanded="false"
-                onclick="toggleMarkup(this)"
-            >
-                <docs-icon name="code" aria-hidden="true"></docs-icon>
-                Visa kod
-            </button>
-         </div>
-                <div
-                    class="code-preview__expand animate-expand"
-                    style="height: 0px;"
-                    hidden
-                >
-                    <pre class="code-preview__markup"><code class="hljs lang-html" tabindex="0"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
-    See
-    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;./components/my-awesome-component.html&quot;</span>&gt;</span>MyAwesomeComponent<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span> for
-    details or the
-    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../guides/getting-started.html&quot;</span>&gt;</span>getting started guide<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>.
-<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
-</code></pre>
-                </div>
-            </div>
-        <p class="docs-paragraph">The ID can be either the document identifier, name or one of the aliases.
-The link destination will always be relative to the current document.</p>
-<h4 id="code_fence" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#code_fence">Code fence</a></h4><p class="docs-paragraph">For configured languages (default <code>html</code> and <code>vue</code>) code fences are run as a live example in the browser with an option to display the source code.
+            <h3 id="markdown" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#markdown">Markdown</a></h3><h4 id="code_fence" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#code_fence">Code fence</a></h4><p class="docs-paragraph">For configured languages (default <code>html</code> and <code>vue</code>) code fences are run as a live example in the browser with an option to display the source code.
 The following tags can be used:</p>
 <ul>
 <li><code>borderless</code> - removes the border from the example.</li>
@@ -1767,7 +1707,7 @@ The following tags can be used:</p>
 <p class="docs-paragraph"><code>static</code> and <code>live</code> are used to manually set whenever the code should be run as a live example or not.</p>
 
                 <div
-                    id="example-93dbae"
+                    id="example-05fd75"
                     class="code-preview code-preview--default"
                     
                     
@@ -1781,7 +1721,7 @@ The following tags can be used:</p>
                 </div>
             
                 <div
-                    id="example-d5addd"
+                    id="example-6045f0"
                     class="code-preview code-preview--default"
                     
                     
@@ -1796,7 +1736,7 @@ alert(&quot;This is run in the browser&quot;);
             <p class="docs-paragraph">Examples can be imported using the <code>import</code> directive:</p>
 
                 <div
-                    id="example-9748a1"
+                    id="example-b503cf"
                     class="code-preview code-preview--default"
                     
                     
@@ -1813,7 +1753,7 @@ HTML-comments may be placed before or after the filename.</p>
 <p class="docs-paragraph">To import an example that uses the <a href="https://github.com/Forsakringskassan/docs-live-example">LiveExample</a> component you also need to use the <code>live-example</code> tag.</p>
 
                 <div
-                    id="example-3e72cf"
+                    id="example-c244f0"
                     class="code-preview code-preview--default"
                     
                     
@@ -1841,54 +1781,12 @@ MyAwesomeLiveExampleFile.vue
 Default <code>true</code>.</p>
 <h4 id="include" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#include"><code>include</code></a></h4><p class="docs-paragraph">Set to <code>false</code> to not write the document to file or include as a page.
 Default <code>true</code>.</p>
-<h3 id="inline_tags" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#inline_tags">Inline tags</a></h3><h4 id="link" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#link"><code>{@link ...}</code></a></h4><p class="docs-paragraph">Implicit title:</p>
-
-                <div
-                    id="example-54c074"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="md"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">Use the {@link MyAwesomeComponent} component.
-</code></pre>
-                </div>
-            <p class="docs-paragraph">Explicit title:</p>
-
-                <div
-                    id="example-86b255"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="md"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">Use the {@link MyAwesomeComponent awesome component}.
-</code></pre>
-                </div>
-            <h4 id="optional" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#optional"><code>{@optional}</code></a></h4><p class="docs-paragraph">Creates a tag (badge) to mark something as optional.</p>
-<p class="docs-paragraph"><strong>Input:</strong></p>
-
-                <div
-                    id="example-32c93a"
-                    class="code-preview code-preview--default"
-                    
-                    
-                    data-language="md"
-                >
-                    
-                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">{@optional}
-</code></pre>
-                </div>
-            <p class="docs-paragraph"><strong>Output:</strong></p>
-<p class="docs-paragraph"><span class="docs-tag docs-tag--default">Optional</span></p>
 <h3 id="templating" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#templating">Templating</a></h3><p class="docs-paragraph">The <a href="https://mozilla.github.io/nunjucks/">Nunjucks</a> templating engine is used for rendering documents to HTML.
 See <a href="https://mozilla.github.io/nunjucks/templating.html">templating documentation</a> for help.</p>
 <p class="docs-paragraph">These custom filters and tags are available:</p>
 <h4 id="container" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#container"><code>container</code></a></h4>
                 <div
-                    id="example-e99f54"
+                    id="example-af4a47"
                     class="code-preview code-preview--default"
                     
                     
@@ -1905,7 +1803,7 @@ Makes it possible to dynamically load icons and get access to icon metadata.
 The library must have been built using <code>@fkui/icon-lib-builder</code>.</p>
 
                 <div
-                    id="example-3ceee3"
+                    id="example-4f62ed"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -1921,7 +1819,7 @@ The library must have been built using <code>@fkui/icon-lib-builder</code>.</p>
                 </div>
             <h2 id="processors" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#processors">Processors</a></h2><h3 id="matomo" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#matomo">Matomo</a></h3>
                 <div
-                    id="example-9df655"
+                    id="example-ff8b12"
                     class="code-preview code-preview--default"
                     
                     
@@ -1942,7 +1840,7 @@ The library must have been built using <code>@fkui/icon-lib-builder</code>.</p>
             <p class="docs-paragraph">Optionally set <code>hostname</code> to limit which hostnames can run Matomo analytics:</p>
 
                 <div
-                    id="example-b05e4b"
+                    id="example-238247"
                     class="code-preview code-preview--default"
                     
                     
@@ -2132,10 +2030,10 @@ Multiple hostnames can be specified as an array.</p>
             integrity="sha384-usd4mQZIGvkvMUllXse0vb9guEOiSe9f99q5gCHXrQCSiadRpsHhL3RiqrkqSYWi"
             
         ></script><script
-            src="./assets/runtime-2f106d.js"
+            src="./assets/runtime-d64228.js"
             type="module"
             crossorigin
-            integrity="sha384-KzqFJxkpm05TcOwizYgQthEa3gZcTFqPKXjk9+Hx7u8zIC8k/p/1Bs58+BQCbDp8"
+            integrity="sha384-ckacu9EBmyat1ZTo9iVOYHKn9Ssx3UwMaVbS8HGYCs56oxk87whlOJ9IF3MeL6Qa"
             
         ></script>
     </body>

@@ -7694,7 +7694,7 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
 <p class="docs-paragraph">För expanderbara rader beror radnummer på om rader är expanderade eller ej.
 Om man anger rad 2 när rad 1 är kollapsad så refererar det till nästa ej expanderade rad under rad 1.
 Men om rad 1 är expanderad refererar rad 2 till den första expanderade raden under rad 1.</p>
-<h3 id="syntax--1" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--1">Syntax</a></h3>
+<h3 id="syntax--2" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--2">Syntax</a></h3>
                 <div
                     id="example-8595d1"
                     class="code-preview code-preview--default"
@@ -7706,7 +7706,7 @@ Men om rad 1 är expanderad refererar rad 2 till den första expanderade raden u
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">cell</span>(descriptor);
 </code></pre>
                 </div>
-            <h4 id="parametrar--2" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--2">Parametrar</a></h4><dl>
+            <h4 id="parametrar--3" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--3">Parametrar</a></h4><dl>
 <dt><code>descriptor</code></dt>
 <dd>
 <p class="docs-paragraph">Rad och kolumn</p>
@@ -7719,7 +7719,7 @@ Men om rad 1 är expanderad refererar rad 2 till den första expanderade raden u
 </dd>
 </dl>
 <h4 id="returvarde" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableCellElement</code> med tabellcellen beskriven av <code>descriptor</code>.</p>
-<h3 id="exempel--3" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--3">Exempel</a></h3>
+<h3 id="exempel--4" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--4">Exempel</a></h3>
                 <div
                     id="example-4a09dc"
                     class="code-preview code-preview--default"
@@ -7767,7 +7767,7 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
 table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">2</span> }).<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;contain.text&quot;</span>, <span class="hljs-string">&quot;Baz&quot;</span>);</code></pre>
                 </div>
             <h2 id="el" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#el">el()</a></h2><p class="docs-paragraph">Hämtar tabellens root-element.</p>
-<h3 id="syntax--4" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--4">Syntax</a></h3>
+<h3 id="syntax--5" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--5">Syntax</a></h3>
                 <div
                     id="example-a27128"
                     class="code-preview code-preview--default"
@@ -7779,8 +7779,8 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">el</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--5" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--5">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> för tabellen.</p>
-<h3 id="exempel--6" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--6">Exempel</a></h3>
+            <h4 id="returvarde--6" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--6">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> för tabellen.</p>
+<h3 id="exempel--7" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--7">Exempel</a></h3>
                 <div
                     id="example-7264eb"
                     class="code-preview code-preview--default"
@@ -7828,7 +7828,7 @@ table.<span class="hljs-title function_">el</span>().<span class="hljs-title fun
             <h2 id="expandbutton" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#expandbutton">expandButton()</a></h2><p class="docs-paragraph">Hämtar expanderingsknappen i en expanderbar tabell.</p>
 <p class="docs-paragraph">Radnumreringen är 1-indexerade och inkluderar expanderade rader.
 Notera att expanderade rader ej har någon expanderingsknapp och bör därför inte väljas med denna metod.</p>
-<h3 id="syntax--7" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--7">Syntax</a></h3>
+<h3 id="syntax--8" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--8">Syntax</a></h3>
                 <div
                     id="example-454282"
                     class="code-preview code-preview--default"
@@ -7840,12 +7840,12 @@ Notera att expanderade rader ej har någon expanderingsknapp och bör därför i
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">expandButton</span>(row);
 </code></pre>
                 </div>
-            <h4 id="parametrar--8" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--8">Parametrar</a></h4><dl>
+            <h4 id="parametrar--9" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--9">Parametrar</a></h4><dl>
 <dt><code>row: number</code></dt>
 <dd>Radnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--9" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--9">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLButtonElement</code> med expanderingsknappen beskriven av <code>row</code>.</p>
-<h3 id="exempel--10" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--10">Exempel</a></h3>
+<h4 id="returvarde--10" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--10">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLButtonElement</code> med expanderingsknappen beskriven av <code>row</code>.</p>
+<h3 id="exempel--11" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--11">Exempel</a></h3>
                 <div
                     id="example-99fb38"
                     class="code-preview code-preview--default"
@@ -7893,7 +7893,7 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
 table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">row</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">col</span>: <span class="hljs-number">3</span> }).<span class="hljs-title function_">should</span>(<span class="hljs-string">&quot;contain.text&quot;</span>, <span class="hljs-string">&quot;Expanded 1-2&quot;</span>);</code></pre>
                 </div>
             <h2 id="footer" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#footer">footer()</a></h2><p class="docs-paragraph">Hämtar tabellens footer.</p>
-<h3 id="syntax--11" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--11">Syntax</a></h3>
+<h3 id="syntax--12" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--12">Syntax</a></h3>
                 <div
                     id="example-224a3e"
                     class="code-preview code-preview--default"
@@ -7905,8 +7905,8 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">footer</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--12" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--12">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableSectionElement</code> för tabellens footer.</p>
-<h3 id="exempel--13" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--13">Exempel</a></h3>
+            <h4 id="returvarde--13" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--13">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableSectionElement</code> för tabellens footer.</p>
+<h3 id="exempel--14" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--14">Exempel</a></h3>
                 <div
                     id="example-c3da3b"
                     class="code-preview code-preview--default"
@@ -7955,7 +7955,7 @@ table.<span class="hljs-title function_">footer</span>().<span class="hljs-title
                 </div>
             <h2 id="header" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#header">header()</a></h2><p class="docs-paragraph">Hämtar en cell i tabellhuvudet.</p>
 <p class="docs-paragraph">Kolumnumreringen är 1-indexerad och inkluderar kolumnen för expanderingsknapparna i en expanderbar tabell och kolumnen för checkboxarna/radioknapparna i en valbar tabell.</p>
-<h3 id="syntax--14" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--14">Syntax</a></h3>
+<h3 id="syntax--15" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--15">Syntax</a></h3>
                 <div
                     id="example-57d46d"
                     class="code-preview code-preview--default"
@@ -7967,12 +7967,12 @@ table.<span class="hljs-title function_">footer</span>().<span class="hljs-title
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">header</span>(col);
 </code></pre>
                 </div>
-            <h4 id="parametrar--15" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--15">Parametrar</a></h4><dl>
+            <h4 id="parametrar--16" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--16">Parametrar</a></h4><dl>
 <dt><code>col: number</code></dt>
 <dd>Kolumnnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--16" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--16">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableCellElement</code> med en cell från tabellhuvudet beskriven av <code>col</code>.</p>
-<h3 id="exempel--17" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--17">Exempel</a></h3>
+<h4 id="returvarde--17" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--17">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableCellElement</code> med en cell från tabellhuvudet beskriven av <code>col</code>.</p>
+<h3 id="exempel--18" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--18">Exempel</a></h3>
                 <div
                     id="example-f5d109"
                     class="code-preview code-preview--default"
@@ -8020,7 +8020,7 @@ table.<span class="hljs-title function_">header</span>(<span class="hljs-number"
                 </div>
             <h2 id="headerdescription" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#headerdescription">headerDescription()</a></h2><p class="docs-paragraph">Hämtar en kolumnbeskrivning från tabellhuvudet.</p>
 <p class="docs-paragraph">Kolumnumreringen är 1-indexerad och inkluderar kolumnen för expanderingsknapparna i en expanderbar tabell och kolumnen för checkboxarna/radioknapparna i en valbar tabell.</p>
-<h3 id="syntax--18" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--18">Syntax</a></h3>
+<h3 id="syntax--19" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--19">Syntax</a></h3>
                 <div
                     id="example-46da65"
                     class="code-preview code-preview--default"
@@ -8032,12 +8032,12 @@ table.<span class="hljs-title function_">header</span>(<span class="hljs-number"
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">headerDescription</span>(col);
 </code></pre>
                 </div>
-            <h4 id="parametrar--19" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--19">Parametrar</a></h4><dl>
+            <h4 id="parametrar--20" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--20">Parametrar</a></h4><dl>
 <dt><code>col: number</code></dt>
 <dd>Kolumnnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--20" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--20">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> som innehåller kolumnbeskrivning beskriven av <code>col</code>.</p>
-<h3 id="exempel--21" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--21">Exempel</a></h3>
+<h4 id="returvarde--21" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--21">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> som innehåller kolumnbeskrivning beskriven av <code>col</code>.</p>
+<h3 id="exempel--22" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--22">Exempel</a></h3>
                 <div
                     id="example-2a6664"
                     class="code-preview code-preview--default"
@@ -8085,7 +8085,7 @@ table.<span class="hljs-title function_">headerDescription</span>(<span class="h
                 </div>
             <h2 id="headertitle" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#headertitle">headerTitle()</a></h2><p class="docs-paragraph">Hämtar en kolumntitel från tabellhuvudet.</p>
 <p class="docs-paragraph">Kolumnumreringen är 1-indexerad och inkluderar kolumnen för expanderingsknapparna i en expanderbar tabell och kolumnen för checkboxarna/radioknapparna i en valbar tabell.</p>
-<h3 id="syntax--22" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--22">Syntax</a></h3>
+<h3 id="syntax--23" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--23">Syntax</a></h3>
                 <div
                     id="example-27894c"
                     class="code-preview code-preview--default"
@@ -8097,12 +8097,12 @@ table.<span class="hljs-title function_">headerDescription</span>(<span class="h
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">headerTitle</span>(col);
 </code></pre>
                 </div>
-            <h4 id="parametrar--23" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--23">Parametrar</a></h4><dl>
+            <h4 id="parametrar--24" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--24">Parametrar</a></h4><dl>
 <dt><code>col: number</code></dt>
 <dd>Kolumnnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--24" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--24">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> som innehåller en kolumntitel beskriven av <code>col</code>.</p>
-<h3 id="exempel--25" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--25">Exempel</a></h3>
+<h4 id="returvarde--25" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--25">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> som innehåller en kolumntitel beskriven av <code>col</code>.</p>
+<h3 id="exempel--26" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--26">Exempel</a></h3>
                 <div
                     id="example-f4ec8e"
                     class="code-preview code-preview--default"
@@ -8150,7 +8150,7 @@ table.<span class="hljs-title function_">headerTitle</span>(<span class="hljs-nu
                 </div>
             <h2 id="rows" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#rows">rows()</a></h2><p class="docs-paragraph">Hämtar alla synliga rader i tabellen.</p>
 <p class="docs-paragraph">Inkluderar expanderade rader.</p>
-<h3 id="syntax--26" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--26">Syntax</a></h3>
+<h3 id="syntax--27" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--27">Syntax</a></h3>
                 <div
                     id="example-c5fc79"
                     class="code-preview code-preview--default"
@@ -8162,8 +8162,8 @@ table.<span class="hljs-title function_">headerTitle</span>(<span class="hljs-nu
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">rows</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--27" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--27">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableRowElement</code> för alla synliga rader.</p>
-<h3 id="exempel--28" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--28">Exempel</a></h3>
+            <h4 id="returvarde--28" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--28">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLTableRowElement</code> för alla synliga rader.</p>
+<h3 id="exempel--29" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--29">Exempel</a></h3>
                 <div
                     id="example-84ee5d"
                     class="code-preview code-preview--default"
@@ -8212,7 +8212,7 @@ table.<span class="hljs-title function_">rows</span>().<span class="hljs-title f
 <p class="docs-paragraph">Alternativnumreringen är 1-indexerad.</p>
 <p class="docs-paragraph">Dropplistans element teleporteras och använder därav inte <code>selector</code>.
 Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
-<h3 id="syntax--29" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--29">Syntax</a></h3>
+<h3 id="syntax--30" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--30">Syntax</a></h3>
                 <div
                     id="example-e5da91"
                     class="code-preview code-preview--default"
@@ -8224,12 +8224,12 @@ Se därför till att inte flera dropplistor är öppna samtidigt vid test.</p>
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectDropdownOption</span>(option);
 </code></pre>
                 </div>
-            <h4 id="parametrar--30" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--30">Parametrar</a></h4><dl>
+            <h4 id="parametrar--31" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--31">Parametrar</a></h4><dl>
 <dt><code>option: number</code></dt>
 <dd>Alternativnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--31" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--31">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med ett alternativ för dropplistan.</p>
-<h3 id="exempel--32" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--32">Exempel</a></h3>
+<h4 id="returvarde--32" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--32">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLElement</code> med ett alternativ för dropplistan.</p>
+<h3 id="exempel--33" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--33">Exempel</a></h3>
                 <div
                     id="example-43e658"
                     class="code-preview code-preview--default"
@@ -8282,7 +8282,7 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                 </div>
             <h2 id="selectheaderinput" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectheaderinput">selectHeaderInput()</a></h2><p class="docs-paragraph">Hämtar checkboxen för bulkoperation från kolumnhuvudet för en flervalstabell.</p>
 <p class="docs-paragraph">Notera att denna metod kan endast användas om tabellen är en flervalstabell (den använder <code>selectable=&quot;multi&quot;</code>).</p>
-<h3 id="syntax--33" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--33">Syntax</a></h3>
+<h3 id="syntax--34" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--34">Syntax</a></h3>
                 <div
                     id="example-5da472"
                     class="code-preview code-preview--default"
@@ -8294,8 +8294,8 @@ table.<span class="hljs-title function_">cell</span>({ <span class="hljs-attr">r
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectHeaderInput</span>();
 </code></pre>
                 </div>
-            <h4 id="returvarde--34" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--34">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkboxen för bulkoperation.</p>
-<h3 id="exempel--35" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--35">Exempel</a></h3>
+            <h4 id="returvarde--35" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--35">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkboxen för bulkoperation.</p>
+<h3 id="exempel--36" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--36">Exempel</a></h3>
                 <div
                     id="example-2af541"
                     class="code-preview code-preview--default"
@@ -8346,7 +8346,7 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
             <h2 id="selectinput" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selectinput">selectInput()</a></h2><p class="docs-paragraph">Hämtar inmatning för att välja en rad i en valbar tabell.</p>
 <p class="docs-paragraph">För en flervalstabell så är inmatningselementet en checkbox, annars en radioknapp.</p>
 <p class="docs-paragraph">Radnumreringen är 1-indexerad och inkluderar expanderade rader.</p>
-<h3 id="syntax--36" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--36">Syntax</a></h3>
+<h3 id="syntax--37" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#syntax--37">Syntax</a></h3>
                 <div
                     id="example-0152f4"
                     class="code-preview code-preview--default"
@@ -8358,12 +8358,12 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-title function_">selectInput</span>(row);
 </code></pre>
                 </div>
-            <h4 id="parametrar--37" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--37">Parametrar</a></h4><dl>
+            <h4 id="parametrar--38" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#parametrar--38">Parametrar</a></h4><dl>
 <dt><code>row: number</code></dt>
 <dd>Radnummer (1-indexerat).</dd>
 </dl>
-<h4 id="returvarde--38" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--38">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkbox eller radioknapp för en valbar tabell.</p>
-<h3 id="exempel--39" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--39">Exempel</a></h3>
+<h4 id="returvarde--39" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#returvarde--39">Returvärde</a></h4><p class="docs-paragraph"><code>HTMLInputElement</code> med checkbox eller radioknapp för en valbar tabell.</p>
+<h3 id="exempel--40" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#exempel--40">Exempel</a></h3>
                 <div
                     id="example-88831b"
                     class="code-preview code-preview--default"
@@ -8479,7 +8479,9 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
         <a class="docs-footer__anchor" href="../../../changelog.html"> Changelog </a>
     </li>
 </ul>
-<div class="version"><h2 class="heading--h1">FKDS version 6.66.1</h2>
+<div class="version"><span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/9610aec778c25d8024acfa896709805d4d3b17e8">9610aec</a>)<br />
+        <a href="https://github.com/Forsakringskassan/designsystem/pull/593">PR 593</a><br />
+       <span class="version-text-block">2026-12-01 00:53</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
@@ -8632,10 +8634,10 @@ table.<span class="hljs-title function_">selectInput</span>(<span class="hljs-nu
             integrity="sha384-tVCPgyHrw9QQDcAlHqPg4Kp0bEoCdZDJ17PfDW2CxedfOn3IvSDI/FJUCnY/WxiK"
             
         ></script><script
-            src="../../../assets/runtime-728044.js"
+            src="../../../assets/runtime-97c972.js"
             type="module"
             crossorigin
-            integrity="sha384-m0K3vUTA6C2fYXvjjZoHz/VmTWlp+9k2Fncc+H1QnaxIbD5oqp+Xsrfwy8CVt5+O"
+            integrity="sha384-ETHUeYcIkzLAsdqETjkrVx2ObVqSChx4as7NZolRZfhKYCXKI0Q5g0dP7jAFi/5C"
             
         ></script><script
             src="../../../assets/main-6bc205.js"

@@ -36,7 +36,7 @@
     "Definition lists",
     "Images",
     "Markdown",
-    "Inline-tags",
+    "Inline tags",
     "Mermaid",
     "Redirects",
     "Tabs",
@@ -238,7 +238,7 @@
     },
     {
       "url": "markdown/inline-tags.html",
-      "title": "Inline-tags",
+      "title": "Inline tags",
       "terms": []
     },
     {

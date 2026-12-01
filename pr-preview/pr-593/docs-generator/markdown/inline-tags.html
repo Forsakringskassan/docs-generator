@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="layout--content-with-menu loading" data-root-url="..">
+<html lang="en" class="layout--article loading" data-root-url="..">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-        <title>Inline-tags - FK Documentation generator</title><link
+        <title>Inline tags - FK Documentation generator</title><link
             rel="stylesheet"
             href="../assets/docs-77480a.css"
             crossorigin
@@ -38,10 +38,10 @@
             
         ></script><link
     rel="preload"
-    href="../search-data-0bf7fc.json"
+    href="../search-data-63538e.json"
     as="fetch"
     crossorigin
-    integrity="sha384-MbNn5X4O+Vkp4No787yx1sVwaSbXOS/3k5qunhx0oVxGgNWD+0XqoZdwBEiXCbos"
+    integrity="sha384-r16SD8OQPESwPYKu1/1VDs3cjEMlCClUISLTb2qUuv6k/ekhIwhPdOcHFNvUDvvb"
     id="search-data"
 />
 
@@ -442,7 +442,7 @@
             data-path="markdown/inline-tags.html"
             
         >
-            Inline-tags
+            Inline tags
         </a>
     </li>
 
@@ -1499,9 +1499,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/03d64224ff387d8599d44a856f83c6a32d251ca7">03d6422</a>)<br />
+        <span class="version-text-block">feature/icon-component</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/8b781aaf67c14d18aa648e8cabf540de0578eaaa">8b781aa</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/593">PR 593</a><br />
-       <span class="version-text-block">2026-11-30 13:46</span>
+       <span class="version-text-block">2026-12-01 00:51</span>
     </span>
 </div>
 </div>
@@ -1711,7 +1711,7 @@
             data-path="markdown/inline-tags.html"
             
         >
-            Inline-tags
+            Inline tags
         </a>
     </li><li class="link ">
         <a
@@ -1750,28 +1750,164 @@
 </nav>
 </div><main>
                     <!-- [html-validate-disable-next heading-level, no-unused-disable -- allowed sectioning root] -->
-                    <h1 class="docs-heading docs-heading--h1" id="docs-title">Inline-tags</h1>
+                    <h1 class="docs-heading docs-heading--h1" id="docs-title">Inline tags</h1>
 
                     
+                    <div id="docs-aside"><dl></dl>
 
-                    <div id="docs-content"><h2 id="template_variables_variable" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#template_variables_variable">Template variables (<code>{@variable ...}</code>)</a></h2><p class="docs-paragraph">You can insert template variables directly in Markdown files using the <code>{@variable &lt;name&gt;}</code> inline tag. (such as variables registered by processors via <code>context.setTemplateData(key, value)</code>) directly in Markdown files using the <code>{@variable &lt;name&gt;}</code> inline tag.</p>
-<p class="docs-paragraph">This works in regular Markdown text as well as inside HTML attributes:</p>
+
+                        
+                        <details id="docs-outline">
+                            <summary class="outline__heading">
+                                In this article
+                                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+                            </summary>
+                            <ul>
+                                
+                                <li><a href="#link">Link</a></li>
+                                
+                                <li><a href="#optional">Optional</a></li>
+                                
+                                <li><a href="#variable">Variable</a></li>
+                                
+                            </ul>
+                        </details>
+                        
+                    </div>
+                    
+
+                    <div id="docs-content"><p class="docs-paragraph">Inline tags are helpers which can be used in Markdown documents.
+Tags are expanded after rendering the document and can be used in regular markdown as well as in inline HTML.
+Tags are not escaped or quoted, you need to ensure the value is properly escaped for your context (e.g. escape quotes if inserting a value into an HTML attribute).</p>
+<p class="docs-paragraph">Tags use the format <code>{@TAG PARAMETERS}</code> where <code>TAG</code> is the tag identifier and <code>PARAMETERS</code> is an optional space-separated list of parameters passed to the tag helper.</p>
+<h2 id="link" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#link">Link</a></h2><ul>
+<li>Usage: <code>{@link TARGET [TITLE..]}</code></li>
+</ul>
+<p class="docs-paragraph">Creates a link to a different document.
+The link <code>href</code> will be determined automatically (even if the document is later moved).
+If the link cannot be resolved unambiguously it is undefined which document will be linked, try to always use a unique target.</p>
+
+            <div class="docs-messagebox docs-messagebox--info">
+                <p class="docs-messagebox__title">Tip</p>
+                <p class="docs-paragraph"><code>{@link}</code> is the recommended way to link between documents within the same site.</p>
+
+            </div>
+        <p class="docs-paragraph">TARGET can be one of:</p>
+<ul>
+<li>the unique document id</li>
+<li>an unambiguous document name</li>
+<li>an unambiguous document alias</li>
+<li>a target resolved by a <a href="../processors#link_resolver">link resolver</a></li>
+<li>an external HTTP(S) URL</li>
+</ul>
+<p class="docs-paragraph">The ID may optionally contain <code>#</code> to link to a specific heading.</p>
+<p class="docs-paragraph">Title is an optional link text.
+If the title is omitted, the link text is derived from the linked document (typically its title) or, for an external URL, from the URL.
+If the link key matches a component name of the linked document, the component name is shown as code instead.</p>
+<p class="docs-paragraph"><strong>Input:</strong></p>
 
                 <div
-                    id="example-ae6f89"
+                    id="example-1f5e4e"
                     class="code-preview code-preview--default"
                     
                     
-                    data-language="markdown"
+                    data-language="md"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-markdown" tabindex="0"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;button button--primary&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;{@variable sandboxLink}&quot;</span>&gt;</span></span>
-<span class="hljs-code">    Open playground
-&lt;/a&gt;
-</span></code></pre>
+                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0"><span class="hljs-bullet">-</span> {@link component:MyAwesomeComponent}
+<span class="hljs-bullet">-</span> {@link component:MyAwesomeComponent#api}
+<span class="hljs-bullet">-</span> {@link component:MyAwesomeComponent The Awesome Component}
+</code></pre>
                 </div>
-            <p class="docs-paragraph">If the referenced variable does not exist, rendering will fail with <code>EVARIABLETARGET</code>. Non-string values are serialized as JSON.</p>
+            <p class="docs-paragraph"><strong>Output:</strong></p>
 
+                <div
+                    id="example-d78a53"
+                    class="code-preview code-preview--borderless"
+                    
+                    data-tags="borderless"
+                    
+                    data-language="html"
+                >
+                    
+                    <div class="code-preview__preview ">
+                        <ul>
+    <li>
+        <a href="./components/my-awesome-component.html">
+            MyAwesomeComponent
+        </a>
+    </li>
+    <li>
+        <a href="./components/my-awesome-component.html#api">
+            MyAwesomeComponent
+        </a>
+    </li>
+    <li>
+        <a href="./components/my-awesome-component.html">
+            The Awesome Component
+        </a>
+    </li>
+</ul>
+
+                    </div>
+                </div>
+            <h2 id="optional" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#optional">Optional</a></h2><ul>
+<li>Usage: <code>{@optional}</code></li>
+</ul>
+<p class="docs-paragraph">Creates a badge to mark something as optional.</p>
+<p class="docs-paragraph"><strong>Input:</strong></p>
+
+                <div
+                    id="example-bd3c5f"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="md"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">{@optional}
+</code></pre>
+                </div>
+            <p class="docs-paragraph"><strong>Output:</strong></p>
+<p class="docs-paragraph"><span class="docs-tag docs-tag--default">Optional</span></p>
+<h2 id="variable" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#variable">Variable</a></h2><ul>
+<li>Usage: <code>{@variable VARIABLE}</code></li>
+</ul>
+<p class="docs-paragraph">Inserts the content of a template variable.</p>
+<p class="docs-paragraph">Variables are either predefined variables or custom variables registered by processors via <code>context.setTemplateData(key, value)</code>).
+Numbers are converted to strings, other non-string values are serialized as JSON.
+If the variable cannot be found or is null, rendering will fail.</p>
+<p class="docs-paragraph">Given a custom variable <code>name</code> set to <code>&quot;World&quot;</code>:</p>
+<p class="docs-paragraph"><strong>Input:</strong></p>
+
+                <div
+                    id="example-ee6637"
+                    class="code-preview code-preview--default"
+                    
+                    
+                    data-language="md"
+                >
+                    
+                    <pre class="code-preview__markup"><code class="hljs lang-md" tabindex="0">Hello {@variable name}!
+</code></pre>
+                </div>
+            <p class="docs-paragraph"><strong>Output:</strong></p>
+
+                <div
+                    id="example-43daa0"
+                    class="code-preview code-preview--borderless"
+                    
+                    data-tags="borderless"
+                    
+                    data-language="html"
+                >
+                    
+                    <div class="code-preview__preview ">
+                        <p class="docs-paragraph">Hello World!</p>
+
+                    </div>
+                </div>
+            
 
                     </div>
                 </main>
@@ -1940,10 +2076,10 @@
             integrity="sha384-usd4mQZIGvkvMUllXse0vb9guEOiSe9f99q5gCHXrQCSiadRpsHhL3RiqrkqSYWi"
             
         ></script><script
-            src="../assets/runtime-2f106d.js"
+            src="../assets/runtime-d64228.js"
             type="module"
             crossorigin
-            integrity="sha384-KzqFJxkpm05TcOwizYgQthEa3gZcTFqPKXjk9+Hx7u8zIC8k/p/1Bs58+BQCbDp8"
+            integrity="sha384-ckacu9EBmyat1ZTo9iVOYHKn9Ssx3UwMaVbS8HGYCs56oxk87whlOJ9IF3MeL6Qa"
             
         ></script>
     </body>
