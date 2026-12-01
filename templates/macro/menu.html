@@ -8,9 +8,7 @@
         <details {% if item.active %}open{% endif %}>
             <summary>
                 {{ item.title }}
-                <svg class="docs-icon" focusable="false" aria-hidden="true">
-                    <use href="#docs-icon-arrow-down"></use>
-                </svg>
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
             </summary>
 
             {% if item.children.length > 0 %}
@@ -49,12 +47,8 @@
 
     <input id="nav-toggle" type="checkbox" class="sidenav__toggle" aria-label="Open/close navigation" />
     <label for="nav-toggle" class="sidenav__toggle-label">
-         <svg class="docs-icon sidenav__toggle-icon-menu" focusable="false" aria-hidden="true">
-            <use href="#docs-icon-menu"></use>
-        </svg>
-         <svg class="docs-icon sidenav__toggle-icon-back" focusable="false" aria-hidden="true">
-            <use href="#docs-icon-chevrons-left"></use>
-        </svg>
+         <docs-icon name="menu" class="sidenav__toggle-icon-menu" aria-hidden="true"></docs-icon>
+         <docs-icon name="chevrons-left" class="sidenav__toggle-icon-back" aria-hidden="true"></docs-icon>
     </label>
 <nav class="navigation" aria-label="{{ label }}">{{ sidenav_item(doc, node) }}</nav>
 {% endmacro %}

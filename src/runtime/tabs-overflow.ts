@@ -130,15 +130,13 @@ function createOverflowArrowButton(
     button.setAttribute("aria-label", `More tabs ${direction}`);
     button.tabIndex = -1;
 
-    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const icon = document.createElement("docs-icon");
     icon.classList.add(
-        "docs-icon",
         "docs-tabs__more-icon",
         `docs-tabs__more-icon--${direction}`,
     );
-    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    use.setAttribute("href", "#docs-icon-arrow-down");
-    icon.append(use);
+    icon.setAttribute("name", "arrow-down");
+    icon.setAttribute("aria-hidden", "true");
     button.append(icon);
 
     return button;

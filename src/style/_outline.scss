@@ -9,7 +9,8 @@ $outline-border-duration: 300ms;
 
     summary {
         display: flex;
-        .docs-icon {
+
+        docs-icon {
             display: none;
         }
     }
@@ -34,7 +35,7 @@ $outline-border-duration: 300ms;
             width: fit-content;
             cursor: pointer;
 
-            .docs-icon {
+            docs-icon {
                 display: block;
                 transform: translateY(3px);
                 transition: all 200ms cubic-bezier(0.46, 0.03, 0.52, 0.96) 0s;
@@ -43,7 +44,7 @@ $outline-border-duration: 300ms;
         }
 
         &[open] > summary {
-            .docs-icon {
+            docs-icon {
                 transform: rotate(180deg) translateY(-5px);
             }
         }

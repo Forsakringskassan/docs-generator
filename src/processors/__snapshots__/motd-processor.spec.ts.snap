@@ -5,12 +5,8 @@ exports[`should render template with static message 1`] = `
 <template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-circle"></use>
-        </svg>
-        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-i"></use>
-        </svg>
+        <docs-icon name="circle" class="docs-motd__icon-circle" aria-hidden="true"></docs-icon>
+        <docs-icon name="i" class="docs-motd__icon-i" aria-hidden="true"></docs-icon>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
@@ -20,12 +16,8 @@ exports[`should render template with static message 1`] = `
     
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-circle"></use>
-        </svg>
-        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-i"></use>
-        </svg>
+        <docs-icon name="circle" class="docs-motd__icon-circle" aria-hidden="true"></docs-icon>
+        <docs-icon name="i" class="docs-motd__icon-i" aria-hidden="true"></docs-icon>
     </span><span class="sr-only">Informationsmeddelande</span>
     <p>lorem ipsum</p></div>
 </div>
@@ -37,12 +29,8 @@ exports[`should render template without static message 1`] = `
 <template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <svg class="docs-icon docs-motd__icon-circle" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-circle"></use>
-        </svg>
-        <svg class="docs-icon docs-motd__icon-i" focusable="false" aria-hidden="true">
-            <use xlink:href="#docs-icon-i"></use>
-        </svg>
+        <docs-icon name="circle" class="docs-motd__icon-circle" aria-hidden="true"></docs-icon>
+        <docs-icon name="i" class="docs-motd__icon-i" aria-hidden="true"></docs-icon>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
