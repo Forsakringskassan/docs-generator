@@ -20,6 +20,9 @@ export interface MarkdownEnv extends Env {
     /** Set of all heading IDs present (so far) in the markdown document */
     ids: Set<string>;
 
+    /** suffix counter for duplicated ids */
+    idDuplicateSuffix: number;
+
     /** Inventory of all named examples in this document */
     namedExamples: Map<string, MarkdownNamedExample>;
 

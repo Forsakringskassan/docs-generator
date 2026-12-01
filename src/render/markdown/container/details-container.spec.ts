@@ -25,6 +25,7 @@ const context: ContainerContext = {
     env: {
         fileInfo: {} as FileInfo,
         ids: new Set(),
+        idDuplicateSuffix: 1,
         currentHeading: 1,
         namedExamples: new Map(),
     },

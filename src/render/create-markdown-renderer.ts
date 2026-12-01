@@ -102,6 +102,7 @@ export function createMarkdownRenderer(
             outputName: false,
         },
         ids: new Set(),
+        idDuplicateSuffix: 1,
         currentHeading: 1,
         namedExamples: new Map(),
     };
@@ -167,6 +168,7 @@ export function createMarkdownRenderer(
             included.set(doc.id, doc.id);
             env.fileInfo = doc.fileInfo;
             env.ids = new Set();
+            env.idDuplicateSuffix = 1;
             const html = md.render(content, env);
             return processInlineTags(
                 inlineTags(linkResolvers ?? [], options.templateData ?? {}),

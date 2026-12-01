@@ -17,19 +17,27 @@ function findVersion(text: string): [number, number, number] | null {
  *
  * @internal
  */
-export function generateId(text: string): string {
+export function generateId(
+    text: string,
+    state: { ids: Set<string>; counter: number },
+): { id: string; deduplicated: string } {
     const version = findVersion(text);
-    if (version) {
-        return `v${version.join("-")}`;
+    const id = version
+        ? `v${version.join("-")}`
+        : text
+              .toLowerCase()
+              .trim()
+              .replaceAll(
+                  /[äåö]/g,
+                  (m) => replacements[m as keyof typeof replacements],
+              ) // åäö to aao
+              .replaceAll(/[^\da-z]+/g, "_") // non-alphanum to dashes
+              .replace(/^_+/, "") // remove leading dashes
+              .replace(/_+$/, ""); // remove trailing dashes;
+
+    if (state.ids.has(id)) {
+        return { id, deduplicated: `${id}--${++state.counter}` };
     }
-    return text
-        .toLowerCase()
-        .trim()
-        .replaceAll(
-            /[äåö]/g,
-            (m) => replacements[m as keyof typeof replacements],
-        ) // åäö to aao
-        .replaceAll(/[^\da-z]+/g, "_") // non-alphanum to dashes
-        .replace(/^_+/, "") // remove leading dashes
-        .replace(/_+$/, ""); // remove trailing dashes
+
+    return { id, deduplicated: id };
 }
