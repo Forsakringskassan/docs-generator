@@ -188,4 +188,27 @@ describe("markdown", () => {
             },
         ]);
     });
+
+    it("should handle duplicate headings", () => {
+        expect.assertions(1);
+        const markdown = `
+## foo
+## foo
+`;
+        const outline = getDocumentOutline(markdown, "markdown");
+        expect(outline).toEqual([
+            {
+                anchor: "foo",
+                rank: 2,
+                title: "foo",
+                subheadings: [],
+            },
+            {
+                anchor: "foo--2",
+                rank: 2,
+                title: "foo",
+                subheadings: [],
+            },
+        ]);
+    });
 });

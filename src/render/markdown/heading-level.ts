@@ -14,7 +14,6 @@ export function headingLevel(options: {
 }): (md: MarkdownIt) => void {
     const { initialLevel } = options;
     const offset = initialLevel - 1;
-    let counter = 1;
     return function (md: MarkdownIt): void {
         /* eslint-disable-next-line camelcase -- upstream library uses snake_case */
         md.renderer.rules.heading_open = function (
@@ -29,19 +28,22 @@ export function headingLevel(options: {
             const { ids } = env;
             const { tag } = tokens[idx];
             const title = getTokensText(tokens[idx + 1]?.children ?? []);
-            let id = generateId(title);
-
-            /* handles duplicate id's */
-            if (ids.has(id)) {
-                id += `--${String(counter++)}`;
-            }
+            const { id, deduplicated } = generateId(title, {
+                ids,
+                get counter() {
+                    return env.idDuplicateSuffix;
+                },
+                set counter(value) {
+                    env.idDuplicateSuffix = value;
+                },
+            });
 
             ids.add(id);
 
             return tag.replace(/h(\d)/, (_, n: string) => {
                 const level = Number(n) + offset;
                 env.currentHeading = level;
-                return `<h${String(level)} id="${id}" class="docs-heading docs-heading--h${n}"><a class="header-anchor" href="#${id}">`;
+                return `<h${String(level)} id="${deduplicated}" class="docs-heading docs-heading--h${n}"><a class="header-anchor" href="#${deduplicated}">`;
             });
         };
         /* eslint-disable-next-line camelcase -- upstream library uses snake_case */

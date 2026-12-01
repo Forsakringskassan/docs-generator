@@ -10,21 +10,31 @@ interface ParsedHeading {
 const matchHeading = /^(#+)([^#].*)$/gm;
 
 function getHeadings(text: string): ParsedHeading[] {
-    return Array.from(text.matchAll(matchHeading), parseHeading);
+    const state = {
+        ids: new Set<string>(),
+        counter: 1,
+    };
+    return Array.from(text.matchAll(matchHeading), (match) => {
+        return parseHeading(match, state);
+    });
 }
 
 function cleanTitle(text: string): string {
     return text.trim().replaceAll("`", "");
 }
 
-function parseHeading(match: RegExpMatchArray): ParsedHeading {
+function parseHeading(
+    match: RegExpMatchArray,
+    state: { ids: Set<string>; counter: number },
+): ParsedHeading {
     const [, prefix, text] = match;
     const rank = prefix.length; // # -> 1, ## -> 2, etc
-    const id = generateId(text);
+    const { id, deduplicated } = generateId(text, state);
+    state.ids.add(id);
     return {
         rank,
         title: cleanTitle(text),
-        anchor: id,
+        anchor: deduplicated,
     };
 }
 
