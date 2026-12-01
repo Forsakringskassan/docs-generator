@@ -83,9 +83,7 @@ it("should render html", async () => {
                   aria-expanded="false"
                   onclick="toggleMarkup(this)"
               >
-                  <svg class="docs-icon" focusable="false" aria-hidden="true">
-                      <use href="#docs-icon-code"></use>
-                  </svg>
+                  <docs-icon name="code" aria-hidden="true"></docs-icon>
                   Visa kod
               </button>
           </div>
@@ -115,9 +113,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg class="docs-icon" focusable="false" aria-hidden="true">
-                          <use href="#docs-icon-code"></use>
-                      </svg>
+                      <docs-icon name="code" aria-hidden="true"></docs-icon>
                       Visa kod
                   </button>
               </div>
@@ -167,9 +163,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg class="docs-icon" focusable="false" aria-hidden="true">
-                          <use href="#docs-icon-code"></use>
-                      </svg>
+                      <docs-icon name="code" aria-hidden="true"></docs-icon>
                       Visa kod
                   </button>
               </div>
@@ -239,9 +233,7 @@ describe("background tag", () => {
                       aria-expanded="false"
                       onclick="toggleMarkup(this)"
                   >
-                      <svg class="docs-icon" focusable="false" aria-hidden="true">
-                          <use href="#docs-icon-code"></use>
-                      </svg>
+                      <docs-icon name="code" aria-hidden="true"></docs-icon>
                       Visa kod
                   </button>
               </div>

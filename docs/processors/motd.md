@@ -8,20 +8,16 @@ layout: content-with-menu
 ```html nomarkup
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <svg
-            class="docs-icon docs-motd__icon-circle"
-            focusable="false"
+        <docs-icon
+            name="circle"
+            class="docs-motd__icon-circle"
             aria-hidden="true"
-        >
-            <use xlink:href="#docs-icon-circle"></use>
-        </svg>
-        <svg
-            class="docs-icon docs-motd__icon-i"
-            focusable="false"
+        ></docs-icon>
+        <docs-icon
+            name="i"
+            class="docs-motd__icon-i"
             aria-hidden="true"
-        >
-            <use xlink:href="#docs-icon-i"></use>
-        </svg>
+        ></docs-icon>
     </span>
     <span class="sr-only">Informationsmeddelande</span>
     <p>My awesome message of the day!</p>

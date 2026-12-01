@@ -272,9 +272,7 @@ export function codePreview(
                 aria-expanded="false"
                 onclick="toggleMarkup(this)"
             >
-                <svg class="docs-icon" focusable="false" aria-hidden="true">
-                    <use href="#docs-icon-code"></use>
-                </svg>
+                <docs-icon name="code" aria-hidden="true"></docs-icon>
                 Visa kod
             </button>
         `;
@@ -285,13 +283,10 @@ export function codePreview(
                       href="${standalonePath ?? ""}"
                       class="code-preview__button code-preview__fullscreen"
                   >
-                      <svg
-                          class="docs-icon"
-                          focusable="false"
+                      <docs-icon
+                          name="fullscreen"
                           aria-hidden="true"
-                      >
-                          <use href="#docs-icon-fullscreen"></use>
-                      </svg>
+                      ></docs-icon>
                       Helskärm
                   </a>
               `

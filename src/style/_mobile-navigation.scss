@@ -83,16 +83,18 @@
             }
         }
     }
-    .docs-icon {
+
+    docs-icon {
         transition: transform 0.2s ease-in-out;
     }
+
     details {
         &[open] > summary {
             font-weight: 700;
         }
 
         &[open] > summary {
-            .docs-icon {
+            docs-icon {
                 transform: rotate(180deg);
             }
         }

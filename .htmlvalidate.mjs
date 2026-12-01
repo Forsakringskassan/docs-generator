@@ -1,6 +1,27 @@
 import { defineConfig, defineMetadata } from "html-validate";
 
 const components = defineMetadata({
+    "docs-icon": {
+        inherit: "svg",
+        permittedContent: [],
+        textContent: "none",
+        attributes: {
+            name: {
+                required: true,
+                enum: [
+                    "arrow-down",
+                    "chevrons-left",
+                    "circle",
+                    "close",
+                    "code",
+                    "fullscreen",
+                    "i",
+                    "menu",
+                    "search",
+                ],
+            },
+        },
+    },
     style: {
         flow: true,
     },

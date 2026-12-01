@@ -20,7 +20,7 @@
         cursor: pointer;
         gap: 8px;
 
-        .docs-icon {
+        docs-icon {
             min-width: var(--docs-icon-size);
             min-height: var(--docs-icon-size);
         }
@@ -49,7 +49,7 @@
             line-height: 1;
         }
 
-        .docs-icon {
+        docs-icon {
             display: block;
         }
     }

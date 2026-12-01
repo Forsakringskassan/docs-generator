@@ -14,9 +14,7 @@
         <details {% if open %}open{% endif %}>
             <summary>
                 {{ item.title }}
-                <svg class="docs-icon" focusable="false" aria-hidden="true">
-                    <use href="#docs-icon-arrow-down"></use>
-                </svg>
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
             </summary>
 
             {% if item.children.length > 0 %}
