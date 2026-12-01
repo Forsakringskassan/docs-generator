@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [3.27.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.26.0...v3.27.0) (2026-12-01)
+
+### Features
+
+* dont fail build on soft errros for local builds (only fail on CICD builds) ([9504086](https://github.com/Forsakringskassan/docs-generator/commit/9504086dff63f16b3f51ade947f2cd847fd61d74))
+* handle linking to ownheadings with `{@link [#heading](https://github.com/Forsakringskassan/docs-generator/issues/heading)}` ([c471478](https://github.com/Forsakringskassan/docs-generator/commit/c471478f3cf564fef7cd09b87e905c0c098045b4))
+* verify anchor links ([ba85b95](https://github.com/Forsakringskassan/docs-generator/commit/ba85b95287f70f774b2adbdb030ecd9b8788e128)), closes [#60](https://github.com/Forsakringskassan/docs-generator/issues/60)
+
+### Bug Fixes
+
+* **deps:** update dependency @microsoft/api-extractor-model to v7.33.17 ([4987e22](https://github.com/Forsakringskassan/docs-generator/commit/4987e2235a974e72fd9054b5baf9db8c0dc89065))
+* **deps:** update dependency i18next to v27.2.10 ([379e256](https://github.com/Forsakringskassan/docs-generator/commit/379e25617f6cbf99b04fc2bce43be51e9b3308f3))
+* **deps:** update dependency mermaid to v12.4.0 ([dfc56ef](https://github.com/Forsakringskassan/docs-generator/commit/dfc56ef9a93ac6cf06b62336a3fc0f6bc0e31527))
+* fix stacked icon on motd (version banner) ([78f36c0](https://github.com/Forsakringskassan/docs-generator/commit/78f36c075a14cc9bd12ee06e9949169cb862f5bf))
+* fix when manifest outline when page contains duplicated headings ([f0495dc](https://github.com/Forsakringskassan/docs-generator/commit/f0495dc7be7020bf3a998a55846238936976d62c))
+* run ´replace´ on the key variable when transforming the changelog (refs SB-4982) ([c796bac](https://github.com/Forsakringskassan/docs-generator/commit/c796bac76f8270b9ec3333b797642df6fea3020d))
+
 ## [3.26.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.25.1...v3.26.0) (2026-11-30)
 
 ### Features
