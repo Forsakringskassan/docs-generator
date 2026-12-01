@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// node_modules/@forsakringskassan/docs-generator/dist/runtime-internal.mjs
+// ../../dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -18244,7 +18244,7 @@ var updateSiteConfig;
 var getSiteConfig;
 var setConfig;
 var getConfig;
-var sanitize;
+var sanitize2;
 var addDirective;
 var reset;
 var ConfigWarning;
@@ -23470,7 +23470,7 @@ var init_chunk_QDWOWVBQ = __esm({
       let cfg = assignWithDepth_default({}, siteCfg);
       let sumOfDirectives = {};
       for (const d3 of _directives) {
-        sanitize(d3);
+        sanitize2(d3);
         sumOfDirectives = assignWithDepth_default(sumOfDirectives, d3);
       }
       cfg = assignWithDepth_default(cfg, sumOfDirectives);
@@ -23523,7 +23523,7 @@ var init_chunk_QDWOWVBQ = __esm({
     getConfig = /* @__PURE__ */ __name(() => {
       return assignWithDepth_default({}, currentConfig);
     }, "getConfig");
-    sanitize = /* @__PURE__ */ __name((options2) => {
+    sanitize2 = /* @__PURE__ */ __name((options2) => {
       if (!options2) {
         return;
       }
@@ -23543,7 +23543,7 @@ var init_chunk_QDWOWVBQ = __esm({
           delete options2[key];
         }
         if (typeof options2[key] === "object") {
-          sanitize(options2[key]);
+          sanitize2(options2[key]);
         }
       });
     }, "sanitize");
@@ -217365,7 +217365,7 @@ ${elementFontStyles()}
 });
 function stripPrototypeKeys(value3) {
   const copies = /* @__PURE__ */ new WeakMap();
-  function sanitize2(value22) {
+  function sanitize3(value22) {
     if (value22 === null || typeof value22 !== "object") {
       return value22;
     }
@@ -217377,7 +217377,7 @@ function stripPrototypeKeys(value3) {
       const clean2 = new Array(value22.length);
       copies.set(value22, clean2);
       value22.forEach((entry, index2) => {
-        clean2[index2] = sanitize2(entry);
+        clean2[index2] = sanitize3(entry);
       });
       return clean2;
     }
@@ -217387,12 +217387,12 @@ function stripPrototypeKeys(value3) {
       if (key === "__proto__" || key === "constructor" || key === "prototype") {
         continue;
       }
-      clean[key] = sanitize2(value22[key]);
+      clean[key] = sanitize3(value22[key]);
     }
     return clean;
   }
-  __name(sanitize2, "sanitize");
-  return sanitize2(value3);
+  __name(sanitize3, "sanitize");
+  return sanitize3(value3);
 }
 var init_chunk_KTR4FSNJ = __esm({
   "node_modules/mermaid/dist/chunks/mermaid.core/chunk-KTR4FSNJ.mjs"() {
@@ -306763,13 +306763,13 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
     }, "getCompiledStyles");
     escapeJsonPointerPart = /* @__PURE__ */ __name((part) => part.replaceAll("~", "~0").replaceAll("/", "~1"), "escapeJsonPointerPart");
     displayJsonScalar = /* @__PURE__ */ __name((value3) => typeof value3 === "string" ? value3 : value3 === null ? "null" : String(value3), "displayJsonScalar");
-    flattenJsonRows = /* @__PURE__ */ __name((value3, propertyOrder, sanitize2 = (cell) => cell) => {
+    flattenJsonRows = /* @__PURE__ */ __name((value3, propertyOrder, sanitize3 = (cell) => cell) => {
       const rows = [];
       const append3 = /* @__PURE__ */ __name((key, accessibleKey, cellValue) => {
         rows.push({
-          key: sanitize2(key),
-          accessibleKey: sanitize2(accessibleKey),
-          value: sanitize2(cellValue)
+          key: sanitize3(key),
+          accessibleKey: sanitize3(accessibleKey),
+          value: sanitize3(cellValue)
         });
       }, "append");
       const visit = /* @__PURE__ */ __name((current, path4, pointer) => {
@@ -306884,8 +306884,8 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
         ...state4.config,
         ...globalConfig.usecase
       };
-      const sanitize2 = /* @__PURE__ */ __name((value3) => sanitizeText(value3, globalConfig), "sanitize");
-      const endpointLabel = /* @__PURE__ */ __name((id38) => sanitize2(
+      const sanitize3 = /* @__PURE__ */ __name((value3) => sanitizeText(value3, globalConfig), "sanitize");
+      const endpointLabel = /* @__PURE__ */ __name((id38) => sanitize3(
         state4.actors.get(id38)?.label ?? state4.useCases.get(id38)?.label ?? state4.jsonNodes.get(id38)?.id ?? state4.notes.get(id38)?.label ?? id38
       ), "endpointLabel");
       const nodes5 = [];
@@ -306895,7 +306895,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
       for (const actor of state4.actors.values()) {
         nodes5.push({
           id: actor.id,
-          label: sanitize2(actor.label),
+          label: sanitize3(actor.label),
           labelType: actor.labelType,
           shape: actorShape(actor),
           isGroup: false,
@@ -306914,14 +306914,14 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           actorType: actor.type,
           business: actor.business,
           ...actor.icon ? { icon: actor.icon } : {},
-          ...actor.stereotype ? { stereotype: sanitize2(actor.stereotype) } : {},
+          ...actor.stereotype ? { stereotype: sanitize3(actor.stereotype) } : {},
           ...actor.parentId ? { parentId: actor.parentId } : {}
         });
       }
       for (const useCase of state4.useCases.values()) {
         nodes5.push({
           id: useCase.id,
-          label: sanitize2(useCase.label),
+          label: sanitize3(useCase.label),
           labelType: useCase.labelType,
           shape: useCaseShape(useCase),
           isGroup: false,
@@ -306938,14 +306938,14 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssStyles: [...useCase.styles],
           cssCompiledStyles: getCompiledStyles(useCase.classes),
           business: useCase.business,
-          ...useCase.stereotype ? { stereotype: sanitize2(useCase.stereotype) } : {},
+          ...useCase.stereotype ? { stereotype: sanitize3(useCase.stereotype) } : {},
           ...useCase.parentId ? { parentId: useCase.parentId } : {}
         });
       }
       for (const note2 of state4.notes.values()) {
         nodes5.push({
           id: note2.id,
-          label: sanitize2(note2.label),
+          label: sanitize3(note2.label),
           labelType: note2.labelType,
           shape: "note",
           isGroup: false,
@@ -306955,7 +306955,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssStyles: [],
           cssCompiledStyles: getCompiledStyles([]),
           noteTarget: note2.target,
-          noteTargetLabel: sanitize2(
+          noteTargetLabel: sanitize3(
             state4.actors.get(note2.target)?.label ?? state4.useCases.get(note2.target)?.label ?? state4.jsonNodes.get(note2.target)?.id ?? note2.target
           )
         });
@@ -306963,7 +306963,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
       for (const json3 of state4.jsonNodes.values()) {
         nodes5.push({
           id: json3.id,
-          label: sanitize2(json3.id),
+          label: sanitize3(json3.id),
           labelType: "text",
           shape: "usecaseJsonTable",
           isGroup: false,
@@ -306972,13 +306972,13 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssClasses: classNames("default", "usecase-json-table", ...json3.classes),
           cssStyles: [...json3.styles],
           cssCompiledStyles: getCompiledStyles(json3.classes),
-          jsonRows: flattenJsonRows(json3.value, json3.propertyOrder, sanitize2)
+          jsonRows: flattenJsonRows(json3.value, json3.propertyOrder, sanitize3)
         });
       }
       for (const boundary of state4.systemBoundaries.values()) {
         nodes5.push({
           id: boundary.id,
-          label: sanitize2(boundary.label),
+          label: sanitize3(boundary.label),
           labelType: boundary.labelType,
           shape: "usecaseSystemBoundary",
           isGroup: true,
@@ -307010,7 +307010,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           relationshipType: relationship.type,
           internal: false,
           ...visual,
-          ...rawLabel !== void 0 ? { label: sanitize2(rawLabel) } : {},
+          ...rawLabel !== void 0 ? { label: sanitize3(rawLabel) } : {},
           labelpos: "c",
           classes: classNames(
             "default",
@@ -313499,6 +313499,9 @@ function toggleMarkup(button) {
   }
 }
 var svgNamespace = "http://www.w3.org/2000/svg";
+function sanitize(value3) {
+  return value3.replaceAll(/[^a-z-]+/g, "");
+}
 var Icon = class extends HTMLElement {
   static get observedAttributes() {
     return ["name"];
@@ -313518,7 +313521,7 @@ var Icon = class extends HTMLElement {
   updateIcon() {
     const name = this.getAttribute("name");
     if (name) {
-      this.use.setAttribute("href", `#docs-icon-${name}`);
+      this.use.setAttribute("href", `#docs-icon-${sanitize(name)}`);
     } else {
       this.use.toggleAttribute("href", false);
     }
@@ -316157,45 +316160,41 @@ export {
 };
 /*! Bundled license information:
 
-@forsakringskassan/docs-generator/dist/runtime-internal.mjs:
-  (*! Bundled license information:
-  
-  dompurify/dist/purify.es.mjs:
-    (*! @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE *)
-    (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
-  
-  lodash-es/lodash.js:
-    (**
-     * @license
-     * Lodash (Custom Build) <https://lodash.com/>
-     * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
-     * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-     * Released under MIT license <https://lodash.com/license>
-     * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
-     * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
-     *)
-  
-  cytoscape/dist/cytoscape.esm.mjs:
-    (*!
-    Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
-    Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
-    Licensed under The MIT License (http://opensource.org/licenses/MIT)
-    *)
-    (*!
-    Event object based on jQuery events, MIT license
-    
-    https://jquery.org/license/
-    https://tldrlegal.com/license/mit-license
-    https://github.com/jquery/jquery/blob/master/src/event.js
-    *)
-    (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
-     * https://github.com/gre/bezier-easing *)
-    (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
-  
-  mermaid/dist/mermaid.core.mjs:
-    (*! Check if previously processed *)
-    (*!
-     * Wait for document loaded before starting the execution
-     *)
+dompurify/dist/purify.es.mjs:
+  (*! @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE *)
+  (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
+
+lodash-es/lodash.js:
+  (**
+   * @license
+   * Lodash (Custom Build) <https://lodash.com/>
+   * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
+   * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+   * Released under MIT license <https://lodash.com/license>
+   * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
+   * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+   *)
+
+cytoscape/dist/cytoscape.esm.mjs:
+  (*!
+  Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
+  Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
+  Licensed under The MIT License (http://opensource.org/licenses/MIT)
   *)
+  (*!
+  Event object based on jQuery events, MIT license
+  
+  https://jquery.org/license/
+  https://tldrlegal.com/license/mit-license
+  https://github.com/jquery/jquery/blob/master/src/event.js
+  *)
+  (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
+   * https://github.com/gre/bezier-easing *)
+  (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
+
+mermaid/dist/mermaid.core.mjs:
+  (*! Check if previously processed *)
+  (*!
+   * Wait for document loaded before starting the execution
+   *)
 */
