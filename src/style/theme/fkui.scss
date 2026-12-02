@@ -95,11 +95,25 @@
     --docs-code-border-color: var(--fkds-color-border-weak);
     --docs-code-optional-background-color: var(--fkds-color-background-tertiary);
 
+    // Cookie banner
+    --docs-cookie-background-color: var(--fkds-color-background-secondary);
+    --docs-cookie-border-color: var(--fkds-color-border-weak);
+
+    // dialogs
+    --docs-modal-backdrop-color: var(--f-background-overlay);
+    --docs-modal-control-border-color: var(--fkds-color-border-primary);
+
     // search
-    --docs-search-border-color: var(--fkds-color-border-primary);
     --docs-search-background-color: var(--fkds-color-background-primary);
+    --docs-search-border-color: var(--fkds-color-border-primary);
     --docs-search-text-color: var(--fkds-color-text-primary);
+    --docs-search-field-background-color: var(--fkds-color-background-primary);
+    --docs-search-field-text-color: var(--fkds-color-text-primary);
     --docs-search-kbd-border-color: var(--fkds-color-border-weak);
+
+    // version
+    --docs-version-background-color: var(--fkds-color-background-primary);
+    --docs-version-text-color: var(--fkds-color-text-primary);
 
     // outline
     --docs-outline-hover-background-color: var(--fkds-color-background-tertiary);
@@ -135,6 +149,20 @@
 
 .docs-badge--success {
     --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
+}
+
+.docs-search-result__item {
+    --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
+    --docs-selection-text-color: var(--docs-search-text-color);
+
+    &--active {
+        --docs-selection-background-color: var(--fkds-color-select-background-primary-active);
+    }
+}
+
+.docs-selectable-version__item {
+    --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
+    --docs-selection-text-color: var(--docs-version-text-color);
 }
 
 .user-background {
