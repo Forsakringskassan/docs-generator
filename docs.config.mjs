@@ -68,7 +68,8 @@ async function cssVariablesFileReader(filePath) {
     });
     const mixGuide = [
         "::: details Color mixes",
-        ...Object.values(module["*"].variables)
+        ...Object.values(module)
+            .flatMap((group) => Object.values(group.variables))
             .filter((entry) => entry.mixName)
             .map((entry) => `${entry.mixName}\n: \`${entry.value}\``),
         ":::",

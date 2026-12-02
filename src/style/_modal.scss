@@ -1,3 +1,25 @@
+@mixin highlight-item {
+    background-color: var(--docs-selection-background-color);
+    color: var(--docs-selection-text-color);
+}
+
+@mixin list-item {
+    display: flex;
+    border: 2px solid var(--docs-modal-list-border-color);
+
+    &:not(:last-child) {
+        border-bottom: none;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            cursor: pointer;
+
+            @include highlight-item;
+        }
+    }
+}
+
 .docs-modal {
     &__header {
         display: flex;
@@ -6,7 +28,7 @@
     }
 
     &__title {
-        color: #1b1e23;
+        color: inherit;
         font-size: 1.5rem;
         letter-spacing: initial;
     }
@@ -15,7 +37,7 @@
         align-items: center;
         background: inherit;
         border: none;
-        color: #1b1e23;
+        color: inherit;
         cursor: pointer;
         display: flex;
         font-weight: 700;
@@ -32,7 +54,7 @@
     }
 
     &::backdrop {
-        background: rgb(0 0 0 / 75%);
+        background: var(--docs-modal-backdrop-color);
         backdrop-filter: blur(5px);
     }
 }
