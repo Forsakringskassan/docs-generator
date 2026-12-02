@@ -57,7 +57,7 @@ p:not(.code-preview p) {
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 footer a {
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--docs-link-underline-thickness, 1px);
     color: var(--docs-text-color-link);
     text-decoration-color: var(--docs-text-color-link);
     text-underline-offset: 0.15rem;
@@ -66,6 +66,7 @@ footer a {
         &:hover {
             color: var(--docs-link-hover-color, var(--docs-text-color-default));
             text-decoration-color: var(--docs-link-hover-color, var(--docs-text-color-default));
+            text-decoration-thickness: var(--docs-link-underline-thickness-hover, var(--docs-link-underline-thickness, 1px));
         }
     }
 }

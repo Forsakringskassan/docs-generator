@@ -9,6 +9,9 @@
     --docs-text-color-discrete: var(--fkds-color-text-secondary);
     --docs-text-color-link: var(--fkds-color-action-text-primary-default);
     --docs-text-color-link-hover: var(--fkds-color-action-text-primary-hover);
+    --docs-link-underline-offset: 0.25em;
+    --docs-link-underline-thickness: 1px;
+    --docs-link-underline-thickness-hover: 3px;
     --docs-info-color: var(--fkds-color-feedback-border-info);
     --docs-info-background: var(--fkds-color-feedback-background-info);
     --docs-warning-color: var(--fkds-color-feedback-border-warning);
@@ -179,6 +182,24 @@
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 :where(.user-background a[href]) {
     --docs-link-hover-color: var(--fkds-color-action-text-primary-default);
+}
+
+#docs-content a:where(:not(.code-preview a, .header-anchor)),
+.docs-footer__anchor,
+:where(.user-background a[href]) {
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: var(--docs-link-underline-thickness);
+    text-underline-offset: var(--docs-link-underline-offset);
+
+    @media (hover: hover) {
+        &:where(:hover) {
+            text-decoration-thickness: var(--docs-link-underline-thickness-hover);
+        }
+    }
+
+    &:where(:active) {
+        text-underline-offset: calc(var(--docs-link-underline-offset) + 1px);
+    }
 }
 
 :where(.user-background a[href]) {
