@@ -2754,6 +2754,7 @@ body:has(#mobile-toggle:checked) {
   --docs-error-color: var(--fkds-color-feedback-border-negative);
   --docs-error-text-color: var(--fkds-color-feedback-text-negative, var(--docs-text-color-default));
   --docs-error-background: var(--fkds-color-feedback-background-negative);
+  --docs-success-color: var(--fkds-color-feedback-border-positive);
   --docs-line-height: var(--f-line-height-large);
   --docs-font-size: var(--f-font-size-default-rem);
   --docs-font-family: var(--f-font-family);
@@ -2771,6 +2772,9 @@ body:has(#mobile-toggle:checked) {
   --docs-badge-component-color: var(--fkds-color-text-primary);
   --docs-badge-component-background: var(--fkds-color-feedback-background-neutral);
   --docs-badge-component-border: var(--fkds-color-feedback-border-neutral);
+  --docs-tags-optional-border-color: var(--fkds-color-feedback-border-neutral);
+  --docs-messagebox-details-background: var(--fkds-color-background-secondary);
+  --docs-messagebox-details-border: var(--fkds-color-border-weak);
   --docs-contextmenu-background-color: var(--fkds-color-background-primary);
   --docs-contextmenu-border-color: var(--fkds-color-border-weak);
   --docs-contextmenu-highlight-color: var(--fkds-color-select-background-secondary-active);
@@ -2786,7 +2790,7 @@ body:has(#mobile-toggle:checked) {
   --docs-footer-text-color-link: var(--fkds-color-footer-text-primary);
   --docs-footer-text-color-link-hover: var(--fkds-color-footer-text-primary);
   --docs-footer-background-color: var(--fkds-color-footer-background-primary);
-  --docs-footer-border-color: var(--docs-footer-background-color);
+  --docs-footer-border-color: var(--fkds-color-footer-background-primary);
   --docs-topnav-background-color: var(--fkds-color-background-primary);
   --docs-topnav-link-color-default: var(--fkds-color-text-primary);
   --docs-topnav-link-color-hover: var(--fkds-color-text-primary);
@@ -2809,6 +2813,7 @@ body:has(#mobile-toggle:checked) {
   --docs-navigation-hover-color: var(--fkds-color-background-tertiary);
   --docs-navigation-active-background: var(--fkds-color-background-secondary);
   --docs-navigation-highlight-color: var(--fkds-color-select-background-secondary-default);
+  --docs-table-stripe-background-color: var(--fkds-color-background-secondary);
   --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
   --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
 }
