@@ -2,6 +2,7 @@
 
 $header-border-width: 1px;
 $header-left-gap: 10px;
+$header-button-padding-inline: 0.5rem;
 
 // Small color logo from @fkui/logo-default, trimmed to the green mark.
 $brand-logo: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMC4wODM5ODQgMzAuMzUzNSAzMC4zNTM1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB4PSIwLjUiIHk9IjAuNTgzOTg0IiB3aWR0aD0iMjkuMzUzNSIgaGVpZ2h0PSIyOS4zNTM1IiByeD0iMS41IiBmaWxsPSIjMjk3OTUyIiBzdHJva2U9IiMyOTc5NTIiLz4KPHBhdGggZD0iTTIuMDUwOTYgMy4xMzQ3N0MyLjA1MDk2IDIuNTgyNDggMi40OTg2OCAyLjEzNDc3IDMuMDUwOTYgMi4xMzQ3N0gyOC4zMDI2TDIwLjU5NDEgOS43MjA5OEMyMC40MDcgOS45MDUwNyAyMC4xNTUxIDEwLjAwODIgMTkuODkyNiAxMC4wMDgySDExLjEzODRDMTAuNTg2MSAxMC4wMDgyIDEwLjEzODQgMTAuNDU2IDEwLjEzODQgMTEuMDA4MlYxOS4yMDYyQzEwLjEzODQgMTkuNDc0NiAxMC4wMzA1IDE5LjczMTcgOS44MzkgMTkuOTE5OEwyLjA1MDk2IDI3LjU2NjFWMy4xMzQ3N1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMS44OTU0IDEyLjk3OTJDMTEuODk1NCAxMi40MjcgMTIuMzQzMSAxMS45NzkyIDEyLjg5NTQgMTEuOTc5MkgxOS43MDA2QzE5Ljk1NjQgMTEuOTc5MiAyMC4yMDI2IDEyLjA3NzMgMjAuMzg4MyAxMi4yNTMzTDI3Ljk5MDQgMTkuNDU1NUMyOC4xODk4IDE5LjY0NDMgMjguMzAyNyAxOS45MDY4IDI4LjMwMjcgMjAuMTgxNFYyNy4zODY1QzI4LjMwMjcgMjcuOTM4OCAyNy44NTUgMjguMzg2NSAyNy4zMDI3IDI4LjM4NjVIMjAuNTEzMkMyMC4yNDggMjguMzg2NSAxOS45OTM3IDI4LjI4MTIgMTkuODA2MSAyOC4wOTM2TDEyLjE4ODMgMjAuNDc1OEMxMi4wMDA3IDIwLjI4ODMgMTEuODk1NCAyMC4wMzM5IDExLjg5NTQgMTkuNzY4N1YxMi45NzkyWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+");
@@ -126,6 +127,18 @@ header {
             display: inline-flex;
         }
     }
+}
+
+.docs-mobile-nav-label,
+#docs-search button {
+    align-items: center;
+    border-radius: 4px;
+    min-height: 2.5rem;
+    padding-inline: $header-button-padding-inline;
+}
+
+.docs-mobile-nav-label {
+    margin-inline: -$header-button-padding-inline;
 }
 
 @media screen and (width < #{bp.$breakpoint-md}) {
