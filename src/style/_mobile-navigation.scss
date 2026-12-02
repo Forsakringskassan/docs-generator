@@ -18,8 +18,8 @@
     position: sticky;
     top: 0;
 }
-#mobile-toggle:focus-visible ~ .docs-mobile-nav-label,
-#mobile-toggle:focus-visible ~ .docs-mobile-navigation .docs-mobile-nav-close {
+#mobile-toggle:focus-visible:not(:checked) ~ .docs-mobile-nav-label,
+#mobile-toggle:focus-visible:checked ~ .docs-mobile-navigation .docs-mobile-nav__close {
     @include focus-indicator(auto);
 }
 
