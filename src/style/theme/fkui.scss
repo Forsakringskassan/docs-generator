@@ -179,6 +179,11 @@
     color: var(--fkds-color-text-primary, var(--docs-text-color-default, CanvasText));
 }
 
+.code-preview[data-background="solid"] .user-background {
+    background-color: var(--fkds-color-background-primary, Canvas);
+    color: var(--fkds-color-text-primary, CanvasText);
+}
+
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 :where(.user-background a[href]) {
     --docs-link-hover-color: var(--fkds-color-action-text-primary-default);
