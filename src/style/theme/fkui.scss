@@ -14,10 +14,13 @@
     --docs-warning-color: var(--fkds-color-feedback-border-warning);
     --docs-warning-background: var(--fkds-color-feedback-background-warning);
     --docs-error-color: var(--fkds-color-feedback-border-negative);
+    --docs-error-text-color: var(--fkds-color-feedback-text-negative, var(--docs-text-color-default));
     --docs-error-background: var(--fkds-color-feedback-background-negative);
+    --docs-success-color: var(--fkds-color-feedback-border-positive);
     --docs-line-height: var(--f-line-height-large);
     --docs-font-size: var(--f-font-size-default-rem);
     --docs-font-family: var(--f-font-family);
+    --docs-focus-outline: 3px solid transparent; // Windows high contrast
     --docs-focus-box-shadow:
         0 0 0 2px var(--fkds-focus-indicator-color-background), 0 0 0 4px var(--fkds-focus-indicator-color),
         0 0 0 6px var(--fkds-focus-indicator-color-background);
@@ -36,6 +39,13 @@
     --docs-badge-component-background: var(--fkds-color-feedback-background-neutral);
     --docs-badge-component-border: var(--fkds-color-feedback-border-neutral);
 
+    // Tags
+    --docs-tags-optional-border-color: var(--fkds-color-feedback-border-neutral);
+
+    // Messagebox
+    --docs-messagebox-details-background: var(--fkds-color-background-secondary);
+    --docs-messagebox-details-border: var(--fkds-color-border-weak);
+
     // Context menu
     --docs-contextmenu-background-color: var(--fkds-color-background-primary);
     --docs-contextmenu-border-color: var(--fkds-color-border-weak);
@@ -51,12 +61,12 @@
     --docs-header-border-color: var(--fkds-color-border-weak);
 
     // footer
-    --docs-footer-text-color-default: var(--fkds-color-text-inverted);
-    --docs-footer-text-color-discrete: var(--fkds-color-text-inverted);
-    --docs-footer-text-color-link: var(--fkds-color-text-inverted);
-    --docs-footer-text-color-link-hover: #1b1e23;
-    --docs-footer-background-color: #35805b;
-    --docs-footer-border-color: #35805b;
+    --docs-footer-text-color-default: var(--fkds-color-footer-text-primary);
+    --docs-footer-text-color-discrete: var(--fkds-color-footer-text-primary);
+    --docs-footer-text-color-link: var(--fkds-color-footer-text-primary);
+    --docs-footer-text-color-link-hover: var(--fkds-color-footer-text-primary);
+    --docs-footer-background-color: var(--fkds-color-footer-background-primary);
+    --docs-footer-border-color: var(--fkds-color-footer-background-primary);
 
     // Top-nav
     --docs-topnav-background-color: var(--fkds-color-background-primary);
@@ -92,13 +102,26 @@
     --docs-navigation-active-background: var(--fkds-color-background-secondary);
     --docs-navigation-highlight-color: var(--fkds-color-select-background-secondary-default);
 
+    // table
+    --docs-table-stripe-background-color: var(--fkds-color-background-secondary);
+
     // tabs
     --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
     --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
 }
 
 .user-background {
-    color: var(--fkds-color-text-primary);
+    color: var(--fkds-color-text-primary, var(--docs-text-color-default, CanvasText));
+}
+
+#docs-content a:where(:not(.code-preview a, .header-anchor)),
+.docs-footer,
+:where(.user-background a[href]) {
+    --docs-link-hover-color: var(--docs-text-color-link);
+}
+
+:where(.user-background a[href]) {
+    color: var(--fkds-color-action-text-primary-default, var(--docs-text-color-link));
 }
 
 // reset overflow set from @fkui/design
