@@ -26,7 +26,6 @@ const docs = new Generator(import.meta.dirname, {
         name: "FK Documentation generator",
         lang: "en",
     },
-    bundleDefaultFont: false,
     outputFolder: "./public",
     cacheFolder: "./temp/docs",
     exampleFolders: ["./docs", "./src"],
@@ -78,10 +77,6 @@ const docs = new Generator(import.meta.dirname, {
 });
 
 docs.compileStyle("docs", "./docs/src/docs-theme.scss", {
-    appendTo: "head",
-});
-
-docs.compileStyle("fkui", "./docs/src/fkui.css", {
     appendTo: "head",
 });
 

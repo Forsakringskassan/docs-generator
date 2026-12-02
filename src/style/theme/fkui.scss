@@ -2,6 +2,10 @@
    Re map Docs variables to FKUI theme variable
    https://designsystem.forsakringskassan.se/latest/styles/colors.html
  */
+:where(:root) {
+    color-scheme: light;
+}
+
 :root {
     // Global
     --docs-background-color: var(--fkds-color-background-primary);
