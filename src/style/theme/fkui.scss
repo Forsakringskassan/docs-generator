@@ -151,6 +151,31 @@
     --docs-selection-text-color: var(--docs-version-text-color);
 }
 
+.cookie-warning .cookie-warning__button {
+    $text: var(--docs-cookie-button-text-color, var(--fkds-color-action-text-primary-default));
+
+    background-color: var(--docs-cookie-button-background-color, var(--fkds-color-action-background-secondary-default));
+    border-color: var(--docs-cookie-button-border-color, var(--fkds-color-action-border-primary-default));
+    color: $text;
+
+    &:focus-visible {
+        background-color: var(--docs-cookie-button-background-color, var(--fkds-color-action-background-secondary-focus));
+        color: var(--docs-cookie-button-text-color, var(--fkds-color-action-text-primary-focus));
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: var(--docs-cookie-button-hover-background-color, var(--fkds-color-action-background-secondary-hover));
+            color: $text;
+        }
+    }
+
+    &:active {
+        background-color: var(--docs-cookie-button-hover-background-color, var(--fkds-color-action-background-secondary-active));
+        color: $text;
+    }
+}
+
 .user-background {
     color: var(--fkds-color-text-primary, var(--docs-text-color-default, CanvasText));
 }

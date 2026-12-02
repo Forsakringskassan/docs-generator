@@ -3,7 +3,7 @@
 @mixin button-colors($background, $text, $border) {
     $button-background: var(--docs-cookie-button-background-color, $background);
     $button-text: var(--docs-cookie-button-text-color, $text);
-    $button-hover: var(--docs-cookie-button-hover-background-color, color-mix(in srgb, $button-background 92%, $button-text));
+    $button-hover: var(--docs-cookie-button-hover-background-color, color-mix(in srgb, $button-background 92.5%, $button-text));
 
     background-color: $button-background;
     border-color: var(--docs-cookie-button-border-color, $border);
@@ -58,10 +58,7 @@
             @include focus-indicator;
         }
 
-        &--primary {
-            @include button-colors(var(--docs-text-color-link, LinkText), var(--docs-background-color, Canvas), transparent);
-        }
-
+        &--primary,
         &--secondary {
             @include button-colors(ButtonFace, ButtonText, ButtonBorder);
         }
