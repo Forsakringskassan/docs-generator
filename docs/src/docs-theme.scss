@@ -62,7 +62,7 @@
     }
 
     tbody .table__row:nth-child(2n) {
-        background: #eee;
+        background: var(--docs-table-stripe-background-color);
     }
 
     code {
