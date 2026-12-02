@@ -66,6 +66,10 @@
 
     code {
         margin: 0;
+
+        &:where(:not(pre *, .code-preview *)) {
+            background-color: transparent;
+        }
     }
 }
 
@@ -81,7 +85,7 @@
 }
 
 .preview-color {
-    display: flex;
+    display: inline-flex;
 
     &::after {
         content: " ";
