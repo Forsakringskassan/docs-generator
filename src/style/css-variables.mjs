@@ -633,23 +633,60 @@ export default {
         },
     },
 
+    modal: {
+        description: "Style for modal dialogs",
+        variables: {
+            "background-color": {
+                description: "Background color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-background-color)",
+            },
+            "text-color": {
+                description: "Text color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-text-color-default)",
+            },
+            "border-color": {
+                description: "Outer border color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-border-color)",
+            },
+            "list-border-color": {
+                description: "Border and separator color for modal lists.",
+                type: "color",
+                value: "var(--docs-border-color)",
+            },
+            "backdrop-color": {
+                description: "Color of the overlay behind modal dialogs",
+                type: "color",
+                mixName: "Modal backdrop",
+                value: "color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent)",
+            },
+        },
+    },
+
     search: {
         description: "Style related to search processor",
         variables: {
             "text-color": {
                 description: "Text color in the search dialog.",
                 type: "color",
-                value: "inherit",
+                value: "var(--docs-modal-text-color)",
             },
             "background-color": {
                 description: "Background color for search dialog",
                 type: "color",
-                value: "var(--docs-background-color)",
+                value: "var(--docs-modal-background-color)",
             },
             "border-color": {
                 description: "Border color for search dialog",
                 type: "color",
-                value: "#000",
+                value: "var(--docs-modal-border-color)",
+            },
+            "field-placeholder-color": {
+                description: "Placeholder text color for the search input.",
+                type: "color",
+                value: "var(--docs-text-color-discrete)",
             },
             "kbd-border-color": {
                 description: "Border color for keyboard shortcut labels.",
@@ -668,10 +705,9 @@ export default {
         description: "Version processor",
         variables: {
             "text-color": {
-                description:
-                    "Unused by the version dialog, which uses `--docs-text-color-default`.",
+                description: "Text color for version dialog",
                 type: "color",
-                value: "var(--docs-text-color-discrete)",
+                value: "var(--docs-modal-text-color)",
             },
             "link-color": {
                 description: "Link color",
@@ -686,12 +722,12 @@ export default {
             "background-color": {
                 description: "Background color for version dialog",
                 type: "color",
-                value: "var(--docs-background-color)",
+                value: "var(--docs-modal-background-color)",
             },
             "border-color": {
                 description: "Border color for version dialog",
                 type: "color",
-                value: "#000",
+                value: "var(--docs-modal-border-color)",
             },
         },
     },
@@ -702,12 +738,36 @@ export default {
             "background-color": {
                 description: "Background color",
                 type: "color",
-                value: "#f5f6fa",
+                value: "var(--docs-secondary-surface)",
             },
             "border-color": {
                 description: "Border color",
                 type: "color",
-                value: "#4a52b6",
+                value: "var(--docs-subtle-border)",
+            },
+            "button-background-color": {
+                description:
+                    "Optional background color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-text-color": {
+                description:
+                    "Optional text color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-border-color": {
+                description:
+                    "Optional border color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-hover-background-color": {
+                description:
+                    "Optional background for hovered and pressed cookie buttons. Defaults to a mix of the button background and text.",
+                type: "color",
+                value: "initial",
             },
         },
     },
