@@ -779,7 +779,7 @@ main {
   background-color: currentcolor;
   mask: url("data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHBhdGggZD0iTTQ2Ny42NTggMTk2LjkxM0wyODMuNjU2IDM3Mi45MDdDMjc1LjkyMiAzODAuMzEzIDI2NS45NTMgMzg0IDI1NiAzODRDMjQ2LjA0NyAzODQgMjM2LjA3OCAzODAuMzEzIDIyOC4zNDQgMzcyLjkwN0w0NC4zNDIgMTk2LjkxM0MyOC4zODkgMTgxLjYzMyAyNy44MjYgMTU2LjMyMSA0My4wOTIgMTQwLjM1M0M1OC4zNzMgMTI0LjM1NCA4My42ODYgMTIzLjg1NCA5OS42NTUgMTM5LjEwM0wyNTYgMjg4LjY2TDQxMi4zNDUgMTM5LjEwM0M0MjguMzE0IDEyMy44MjIgNDUzLjYyNyAxMjQuMzg1IDQ2OC45MDggMTQwLjM1M0M0ODQuMTc0IDE1Ni4zMjEgNDgzLjYxMSAxODEuNjMzIDQ2Ny42NTggMTk2LjkxM1oiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgo8L3N2Zz4K") center/contain no-repeat;
   transform: translateY(3px);
-  transition: transform 200ms cubic-bezier(0.46, 0.03, 0.52, 0.96);
+  transition: all 200ms cubic-bezier(0.46, 0.03, 0.52, 0.96) 0s;
   width: 1rem;
   height: 1rem;
   display: inline-block;
@@ -792,7 +792,8 @@ main {
 }
 
 .docs-messagebox--details[open] > summary::before {
-  transform: translateY(3px) rotate(180deg);
+  transform: rotate(180deg) translateY(-5px);
+  transition: all 200ms cubic-bezier(0.46, 0.03, 0.52, 0.96) 0s;
 }
 
 .docs-messagebox--details summary::marker {
@@ -1402,7 +1403,7 @@ p:not(.code-preview p) {
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 footer a {
   text-decoration: underline;
-  text-decoration-thickness: var(--docs-link-underline-thickness, 1px);
+  text-decoration-thickness: 1px;
   color: var(--docs-text-color-link);
   text-decoration-color: var(--docs-text-color-link);
   text-underline-offset: 0.15rem;
@@ -1413,7 +1414,6 @@ footer a {
   footer a:hover {
     color: var(--docs-link-hover-color, var(--docs-text-color-default));
     text-decoration-color: var(--docs-link-hover-color, var(--docs-text-color-default));
-    text-decoration-thickness: var(--docs-link-underline-thickness-hover, var(--docs-link-underline-thickness, 1px));
   }
 }
 .layout-wrapper {
@@ -1891,7 +1891,7 @@ textarea {
   line-height: 1.5;
   text-decoration-line: underline;
   text-decoration-skip-ink: none;
-  text-decoration-thickness: var(--docs-link-underline-thickness, 1px);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
   margin-bottom: 0.5rem;
 }
@@ -1900,7 +1900,6 @@ textarea {
   .docs-footer__anchor:hover {
     color: var(--docs-text-color-link-hover);
     text-decoration-color: var(--docs-text-link-hover);
-    text-decoration-thickness: var(--docs-link-underline-thickness-hover, var(--docs-link-underline-thickness, 1px));
   }
 }
 .docs-footer__anchor:active {
@@ -2036,7 +2035,6 @@ textarea {
 
 .docs-motd__icon docs-icon {
   position: absolute;
-  inset: 0;
 }
 
 .docs-motd__icon-circle {
@@ -2748,7 +2746,6 @@ body:has(#mobile-toggle:checked) {
   --docs-text-color-discrete: var(--fkds-color-text-secondary);
   --docs-text-color-link: var(--fkds-color-action-text-primary-default);
   --docs-text-color-link-hover: var(--fkds-color-action-text-primary-hover);
-  --docs-link-underline-offset: 0.25em;
   --docs-info-color: var(--fkds-color-feedback-border-info);
   --docs-info-background: var(--fkds-color-feedback-background-info);
   --docs-warning-color: var(--fkds-color-feedback-border-warning);
@@ -2822,30 +2819,7 @@ body:has(#mobile-toggle:checked) {
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 .docs-footer,
 :where(.user-background a[href]) {
-  --docs-link-underline-thickness: 1px;
-  --docs-link-underline-thickness-hover: 3px;
   --docs-link-hover-color: var(--docs-text-color-link);
-}
-
-#docs-content a:where(:not(.code-preview a, .header-anchor)),
-.docs-footer__anchor,
-:where(.user-background a[href]) {
-  text-decoration-skip-ink: none;
-  text-decoration-thickness: var(--docs-link-underline-thickness);
-  text-underline-offset: var(--docs-link-underline-offset);
-}
-
-@media (hover: hover) {
-  #docs-content a:where(:not(.code-preview a, .header-anchor)):where(:hover),
-  .docs-footer__anchor:where(:hover),
-  :where(.user-background a[href]):where(:hover) {
-    text-decoration-thickness: var(--docs-link-underline-thickness-hover);
-  }
-}
-#docs-content a:where(:not(.code-preview a, .header-anchor)):where(:active),
-.docs-footer__anchor:where(:active),
-:where(.user-background a[href]):where(:active) {
-  text-underline-offset: calc(var(--docs-link-underline-offset) + 1px);
 }
 
 :where(.user-background a[href]) {
