@@ -54,13 +54,15 @@ async function cssVariablesFileReader(filePath) {
         const table = [
             `| Variable | Default value | Description |`,
             `|----------|---------------|-------------|`,
-            ...Object.entries(entry.variables).map(([variable, it]) => {
-                const prefixedName = `${prefix}${variable}`;
-                return `| \`${prefixedName}\` | ${renderVariable(
-                    it,
-                    colorReferences,
-                )} | ${it.description ?? "-"} |`;
-            }),
+            ...Object.entries(entry.variables)
+                .filter(([, it]) => it.documented !== false)
+                .map(([variable, it]) => {
+                    const prefixedName = `${prefix}${variable}`;
+                    return `| \`${prefixedName}\` | ${renderVariable(
+                        it,
+                        colorReferences,
+                    )} | ${it.description ?? "-"} |`;
+                }),
         ].join("\n");
         return [heading, description, table].join("\n\n");
     });

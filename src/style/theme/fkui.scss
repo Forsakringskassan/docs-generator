@@ -54,11 +54,16 @@
     --docs-contextmenu-link-color-hover: var(--fkds-color-text-primary);
     --docs-contextmenu-link-background-hover: var(--fkds-color-select-background-secondary-active); // Needs to be updated once navigation colors exists in FKUI
 
-    // header
+    // Header
     --docs-header-text-color-default: var(--fkds-color-text-primary);
     --docs-header-text-color-discrete: var(--fkds-color-text-secondary);
+    --docs-header-controls-font-size: var(--f-font-size-standard);
     --docs-header-background-color: var(--fkds-color-background-primary);
     --docs-header-border-color: var(--fkds-color-border-weak);
+    --docs-header-brand-text-color: light-dark(#116a3e, var(--docs-header-text-color-default));
+    --docs-header-brand-font-size: var(--f-font-size-h3);
+    --docs-header-brand-font-weight: var(--f-font-weight-medium);
+    --docs-header-button-hover-background-color: light-dark(var(--fkds-color-background-secondary), var(--fkds-color-action-background-secondary-hover));
 
     // footer
     --docs-footer-text-color-default: var(--fkds-color-footer-text-primary);
@@ -73,12 +78,17 @@
     --docs-topnav-link-color-default: var(--fkds-color-text-primary);
     --docs-topnav-link-color-hover: var(--fkds-color-text-primary);
     --docs-topnav-link-color-highlight: var(--fkds-color-text-primary);
-    --docs-topnav-border-color-hover: var(--fkds-color-select-background-secondary-hover);
-    --docs-topnav-border-color-highlight: var(--fkds-color-select-background-secondary-default);
+    --docs-topnav-border-color-hover: var(--fkds-color-navigation-border-hover);
     --docs-topnav-border-color-highlight-background-color: var(--fkds-color-background-tertiary);
 
     // menu
     --docs-menu-background-color: var(--fkds-color-background-secondary);
+
+    // mobile navigation
+    --docs-mobile-navigation-background-color: var(--docs-background-color);
+    --docs-mobile-navigation-text-color: var(--docs-text-color-default);
+    --docs-mobile-navigation-selected-text-color: var(--docs-mobile-navigation-text-color);
+    --docs-mobile-navigation-selected-border-color: initial; // Use the navigation highlight independently of the selected background.
 
     // code
     --docs-code-background-color: var(--fkds-color-background-secondary);
@@ -89,7 +99,7 @@
     --docs-search-border-color: var(--fkds-color-border-primary);
     --docs-search-background-color: var(--fkds-color-background-primary);
     --docs-search-text-color: var(--fkds-color-text-primary);
-    --docs-search-button-color-hover: var(--fkds-color-background-secondary);
+    --docs-search-kbd-border-color: var(--fkds-color-border-weak);
 
     // outline
     --docs-outline-hover-background-color: var(--fkds-color-background-tertiary);
@@ -98,11 +108,14 @@
     --docs-outline-list-border-color: var(--fkds-color-border-weak);
 
     // navigation
-    --docs-navigation-hover-color: var(--fkds-color-background-tertiary);
+    --docs-navigation-hover-color: var(--fkds-color-navigation-background-hover);
     --docs-navigation-active-background: var(--fkds-color-background-secondary);
-    --docs-navigation-highlight-color: var(--fkds-color-select-background-secondary-default);
+    --docs-navigation-active-text-color: var(--docs-navigation-text-color);
+    --docs-navigation-active-hover-background: var(--docs-navigation-hover-color);
+    --docs-navigation-highlight-color: var(--fkds-color-navigation-border-selected);
 
     // tabs
+    --docs-tab-list-border-color: var(--fkds-color-border-weak);
     --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
     --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
 }

@@ -3,7 +3,7 @@
 @use "modal";
 
 kbd {
-    border: 1px solid #bbbbbd;
+    border: 1px solid var(--docs-search-kbd-border-color);
     color: var(--docs-text-color-discrete);
     padding: 0.1rem 0.5rem;
     border-radius: 6px;
