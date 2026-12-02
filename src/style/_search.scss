@@ -13,16 +13,12 @@ kbd {
 #docs-search button {
     background: transparent;
     color: var(--docs-text-color-discrete);
-    border-radius: 4px;
     border: 0;
     box-shadow: none;
     cursor: text;
-    min-height: 2.5rem;
     width: 100%;
     display: inline-flex;
-    align-items: center;
     gap: 0.5rem;
-    padding-inline-end: 0;
 }
 
 @media (hover: hover) {
