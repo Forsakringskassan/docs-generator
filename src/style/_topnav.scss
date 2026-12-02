@@ -32,7 +32,10 @@
             color: var(--docs-topnav-link-color-highlight);
             font-weight: bold;
             :where(.docs-topnav__anchor) {
-                border-color: var(--docs-topnav-border-color-highlight);
+                border-color: var(
+                    --docs-topnav-border-color-highlight,
+                    var(--docs-navigation-highlight-color, var(--docs-selection-background-color, SelectedItem))
+                );
                 font-weight: bold;
             }
         }
@@ -56,7 +59,10 @@
         @media (hover: hover) {
             &:hover {
                 color: var(--docs-topnav-link-color-hover);
-                border-color: var(--docs-topnav-border-color-hover);
+                border-color: var(
+                    --docs-topnav-border-color-hover,
+                    var(--docs-navigation-hover-color, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)))
+                );
             }
         }
 
