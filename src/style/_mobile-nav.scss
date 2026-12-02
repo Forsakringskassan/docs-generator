@@ -43,7 +43,7 @@
         gap: 4px;
         cursor: pointer;
         font-weight: bold;
-        color: var(--docs-text-color-default);
+        color: var(--docs-mobile-navigation-text-color, var(--docs-text-color-default));
 
         &__text {
             line-height: 1;

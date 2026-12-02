@@ -6,7 +6,11 @@
     display: flex;
     flex-direction: row;
     margin-bottom: 2rem;
-    border-bottom: var(--fkds-color-border-weak) 1px solid;
+    border-bottom: 1px solid
+        var(
+            --docs-tab-list-border-color,
+            var(--docs-subtle-border, color-mix(in srgb, var(--docs-secondary-surface, color-mix(in srgb, Canvas 96%, CanvasText)) 92%, CanvasText))
+        );
 }
 
 .docs-tablist {
@@ -30,11 +34,14 @@
     }
 
     &:hover {
-        border-bottom: var(--docs-tab-hover-border-color) 3px solid;
+        border-bottom-color: var(
+            --docs-tab-hover-border-color,
+            var(--docs-navigation-hover-color, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)))
+        );
     }
 
     &[aria-selected="true"] {
-        border-bottom: var(--docs-tab-active-border-color) 3px solid;
+        border-bottom-color: var(--docs-tab-active-border-color, var(--docs-navigation-highlight-color, var(--docs-selection-background-color, SelectedItem)));
         font-weight: 600;
     }
 }

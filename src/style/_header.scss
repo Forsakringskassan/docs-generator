@@ -1,5 +1,11 @@
 @use "breakpoints" as bp;
 
+// Small color logo from @fkui/logo-default, trimmed to the green mark.
+$brand-logo: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMC4wODM5ODQgMzAuMzUzNSAzMC4zNTM1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB4PSIwLjUiIHk9IjAuNTgzOTg0IiB3aWR0aD0iMjkuMzUzNSIgaGVpZ2h0PSIyOS4zNTM1IiByeD0iMS41IiBmaWxsPSIjMjk3OTUyIiBzdHJva2U9IiMyOTc5NTIiLz4KPHBhdGggZD0iTTIuMDUwOTYgMy4xMzQ3N0MyLjA1MDk2IDIuNTgyNDggMi40OTg2OCAyLjEzNDc3IDMuMDUwOTYgMi4xMzQ3N0gyOC4zMDI2TDIwLjU5NDEgOS43MjA5OEMyMC40MDcgOS45MDUwNyAyMC4xNTUxIDEwLjAwODIgMTkuODkyNiAxMC4wMDgySDExLjEzODRDMTAuNTg2MSAxMC4wMDgyIDEwLjEzODQgMTAuNDU2IDEwLjEzODQgMTEuMDA4MlYxOS4yMDYyQzEwLjEzODQgMTkuNDc0NiAxMC4wMzA1IDE5LjczMTcgOS44MzkgMTkuOTE5OEwyLjA1MDk2IDI3LjU2NjFWMy4xMzQ3N1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMS44OTU0IDEyLjk3OTJDMTEuODk1NCAxMi40MjcgMTIuMzQzMSAxMS45NzkyIDEyLjg5NTQgMTEuOTc5MkgxOS43MDA2QzE5Ljk1NjQgMTEuOTc5MiAyMC4yMDI2IDEyLjA3NzMgMjAuMzg4MyAxMi4yNTMzTDI3Ljk5MDQgMTkuNDU1NUMyOC4xODk4IDE5LjY0NDMgMjguMzAyNyAxOS45MDY4IDI4LjMwMjcgMjAuMTgxNFYyNy4zODY1QzI4LjMwMjcgMjcuOTM4OCAyNy44NTUgMjguMzg2NSAyNy4zMDI3IDI4LjM4NjVIMjAuNTEzMkMyMC4yNDggMjguMzg2NSAxOS45OTM3IDI4LjI4MTIgMTkuODA2MSAyOC4wOTM2TDEyLjE4ODMgMjAuNDc1OEMxMi4wMDA3IDIwLjI4ODMgMTEuODk1NCAyMC4wMzM5IDExLjg5NTQgMTkuNzY4N1YxMi45NzkyWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+");
+
+// White mark from @fkui/logo-default, with a square viewport matching its outline.
+$white-brand-logo: url("data:image/svg+xml;base64,PHN2ZyBpZD0iTGFnZXJfMSIgZGF0YS1uYW1lPSJMYWdlciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0Ny40NSA0Ny40NSI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOm5vbmU7c3Ryb2tlOiNmZmY7c3Ryb2tlLXdpZHRoOjAuNTlweDt9LmNscy0ye2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IkxhZ2VyXzEtMiIgZGF0YS1uYW1lPSJMYWdlciAxIj48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00Ny4xNiw0NC44MWEyLjMzLDIuMzMsMCwwLDEtMi4zNCwyLjM1SDIuNjRBMi4zNCwyLjM0LDAsMCwxLC4zLDQ0LjgxVjIuNjRBMi4zNCwyLjM0LDAsMCwxLDIuNjQuM0g0NC44MmEyLjM0LDIuMzQsMCwwLDEsMi4zNCwyLjM0VjQ0LjgxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTE5LjcsMTlhLjc3Ljc3LDAsMCwwLS43Ny43OHYxMWEyLjA5LDIuMDksMCwwLDAsLjU1LDEuMzNMMzAuOSw0My40OWEyLjIsMi4yLDAsMCwwLDEuMzUuNTZoMTFhLjguOCwwLDAsMCwuNzktLjc4VjMyLjMzQTIuMTIsMi4xMiwwLDAsMCw0My40NSwzMUwzMiwxOS41OEEyLjE3LDIuMTcsMCwwLDAsMzAuNjgsMTlaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNC4xNSwzLjRhLjc5Ljc5LDAsMCwwLS43OC43OFY0My4yN2MwLC40NC4yNS41NC41NS4yMkwxNS4yNSwzMi4xYTIuMTcsMi4xNywwLDAsMCwuNTQtMS4zNFYxNi42N2EuNzkuNzksMCwwLDEsLjc5LS43OGgxNC4xQTIuMiwyLjIsMCwwLDAsMzIsMTUuMzRMNDMuNDQsNGMuMzEtLjMuMi0uNTQtLjIzLS41NEg0LjE1WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQ3LjE2LDQ0LjgxYTIuMzMsMi4zMywwLDAsMS0yLjM0LDIuMzVIMi42NEEyLjM0LDIuMzQsMCwwLDEsLjMsNDQuODFWMi42NEEyLjM0LDIuMzQsMCwwLDEsMi42NC4zSDQ0LjgyYTIuMzQsMi4zNCwwLDAsMSwyLjM0LDIuMzRWNDQuODFaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTkuNywxOWEuNzcuNzcsMCwwLDAtLjc3Ljc4djExYTIuMDksMi4wOSwwLDAsMCwuNTUsMS4zM0wzMC45LDQzLjQ5YTIuMiwyLjIsMCwwLDAsMS4zNS41NmgxMWEuOC44LDAsMCwwLC43OS0uNzhWMzIuMzNBMi4xMiwyLjEyLDAsMCwwLDQzLjQ1LDMxTDMyLDE5LjU4QTIuMTcsMi4xNywwLDAsMCwzMC42OCwxOVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik00LjE1LDMuNGEuNzkuNzksMCwwLDAtLjc4Ljc4VjQzLjI3YzAsLjQ0LjI1LjU0LjU1LjIyTDE1LjI1LDMyLjFhMi4xNywyLjE3LDAsMCwwLC41NC0xLjM0VjE2LjY3YS43OS43OSwwLDAsMSwuNzktLjc4aDE0LjFBMi4yLDIuMiwwLDAsMCwzMiwxNS4zNEw0My40NCw0Yy4zMS0uMy4yLS41NC0uMjMtLjU0SDQuMTVaIi8+PC9nPjwvc3ZnPg==");
+
 .loading .docs-page-header {
     visibility: hidden;
 }
@@ -22,6 +28,7 @@ header {
         &__left {
             flex-grow: 0;
             flex-basis: auto;
+            min-inline-size: 0;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -31,7 +38,7 @@ header {
             display: flex;
             align-items: center;
             white-space: nowrap;
-            font-size: var(--f-font-size-standard);
+            font-size: var(--docs-header-controls-font-size);
             min-width: 0;
             gap: 2.5rem;
             margin-left: 0;
@@ -57,17 +64,31 @@ header {
             align-items: center;
             box-sizing: border-box;
             &--pipe {
-                background: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzEiIGhlaWdodD0iMzEiIHZpZXdCb3g9IjAgMCAzMSAzMSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3QgeD0iMC41IiB5PSIwLjU4Mzk4NCIgd2lkdGg9IjI5LjM1MzUiIGhlaWdodD0iMjkuMzUzNSIgcng9IjEuNSIgZmlsbD0iIzI5Nzk1MiIgc3Ryb2tlPSIjMjk3OTUyIi8+CjxwYXRoIGQ9Ik0yLjA1MDk2IDMuMTM0NzdDMi4wNTA5NiAyLjU4MjQ4IDIuNDk4NjggMi4xMzQ3NyAzLjA1MDk2IDIuMTM0NzdIMjguMzAyNkwyMC41OTQxIDkuNzIwOThDMjAuNDA3IDkuOTA1MDcgMjAuMTU1MSAxMC4wMDgyIDE5Ljg5MjYgMTAuMDA4MkgxMS4xMzg0QzEwLjU4NjEgMTAuMDA4MiAxMC4xMzg0IDEwLjQ1NiAxMC4xMzg0IDExLjAwODJWMTkuMjA2MkMxMC4xMzg0IDE5LjQ3NDYgMTAuMDMwNSAxOS43MzE3IDkuODM5IDE5LjkxOThMMi4wNTA5NiAyNy41NjYxVjMuMTM0NzdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTEuODk1NCAxMi45NzkyQzExLjg5NTQgMTIuNDI3IDEyLjM0MzEgMTEuOTc5MiAxMi44OTU0IDExLjk3OTJIMTkuNzAwNkMxOS45NTY0IDExLjk3OTIgMjAuMjAyNiAxMi4wNzczIDIwLjM4ODMgMTIuMjUzM0wyNy45OTA0IDE5LjQ1NTVDMjguMTg5OCAxOS42NDQzIDI4LjMwMjcgMTkuOTA2OCAyOC4zMDI3IDIwLjE4MTRWMjcuMzg2NUMyOC4zMDI3IDI3LjkzODggMjcuODU1IDI4LjM4NjUgMjcuMzAyNyAyOC4zODY1SDIwLjUxMzJDMjAuMjQ4IDI4LjM4NjUgMTkuOTkzNyAyOC4yODEyIDE5LjgwNjEgMjguMDkzNkwxMi4xODgzIDIwLjQ3NThDMTIuMDAwNyAyMC4yODgzIDExLjg5NTQgMjAuMDMzOSAxMS44OTU0IDE5Ljc2ODdWMTIuOTc5MloiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPg==");
-                background-repeat: no-repeat;
-                background-position: center;
-                background-size: contain;
                 display: inline-block;
                 padding: 0.8rem;
+                position: relative;
+
+                &::before,
+                &::after {
+                    content: "";
+                    inset: 0;
+                    position: absolute;
+                }
+
+                &::before {
+                    background-color: light-dark(transparent, var(--docs-header-text-color-default));
+                    mask: $white-brand-logo center / 100% 100% no-repeat;
+                }
+
+                &::after {
+                    background: $brand-logo center / 100% 100% no-repeat;
+                    mask-image: linear-gradient(light-dark(black, transparent), light-dark(black, transparent));
+                }
             }
         }
 
         &__logo::after {
-            background-color: #116a3e;
+            background-color: var(--docs-header-brand-text-color);
             content: " ";
             height: 1.38rem;
             padding: 0.5px;
@@ -75,11 +96,11 @@ header {
         }
 
         &__app-name {
-            color: #116a3e;
+            color: var(--docs-header-brand-text-color);
             width: auto;
             margin: 0;
-            font-size: var(--f-font-size-h3);
-            font-weight: var(--f-font-weight-medium);
+            font-size: var(--docs-header-brand-font-size);
+            font-weight: var(--docs-header-brand-font-weight);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
