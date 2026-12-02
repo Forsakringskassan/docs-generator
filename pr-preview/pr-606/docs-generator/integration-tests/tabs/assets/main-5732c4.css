@@ -1466,6 +1466,7 @@ pre.mermaid:not([data-processed])::after {
   --docs-navigation-hover-color: #ddd;
   --docs-tab-hover-border: var(--docs-tab-hover-border-color);
   --docs-tab-border-color: var(--docs-tab-active-border-color);
+  --docs-table-stripe-background-color: color-mix(in srgb, Canvas 96%, CanvasText);
 }
 
 *,
