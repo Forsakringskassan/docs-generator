@@ -82,7 +82,9 @@ main {
 
     #docs-title,
     #docs-content {
-        padding: 0 1rem;
+        --docs-content-padding-inline: 1rem;
+
+        padding: 0 var(--docs-content-padding-inline);
     }
 
     #docs-aside {
