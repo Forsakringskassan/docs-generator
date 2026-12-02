@@ -80,7 +80,7 @@ export function generateCode(options: ExampleOptions): ExampleResult {
         const lines = errors.map((it) => `  ${it.message}`);
         const escaped = lines.map(escapeHtml);
         return {
-            markup: `<strong style="color: red">Vue compiler error</strong>:<br><pre>${escaped.join("\n")}</pre>`,
+            markup: `<div class="code-preview__error"><strong>Vue compiler error</strong>:<br><pre>${escaped.join("\n")}</pre></div>`,
             sourcecode: `Vue compiler error:\n${lines.join("\n")}`,
             output: false,
         };

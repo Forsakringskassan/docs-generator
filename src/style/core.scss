@@ -166,6 +166,11 @@ main #docs-aside dd {
     flex: 1 1 auto;
 }
 
+.code-preview__error {
+    border-inline-start: 2px solid var(--docs-error-color, currentColor);
+    padding-inline-start: 0.75rem;
+}
+
 .code-preview__markup {
     margin: 0;
     overflow-x: auto;
