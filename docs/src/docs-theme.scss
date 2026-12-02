@@ -7,6 +7,13 @@
 @use "@forsakringskassan/docs-generator/theme/fkui";
 @use "@forsakringskassan/docs-live-example/dist/main.css";
 
+// Keep solid previews in the user's color scheme even when the site uses FKUI light.
+@media (prefers-color-scheme: dark) {
+    .code-preview[data-background="solid"] .user-background {
+        @include theme-default.dark;
+    }
+}
+
 .mermaid p {
     margin-bottom: 0;
 }
