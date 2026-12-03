@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Writing a file reader - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-77480a.css"
+            href="../assets/docs-ac42e9.css"
             crossorigin
-            integrity="sha384-HeoLnhjEM5ZP1KLPNTL72LnaowfZmAn5XNV7NSo8Qz8SFb2ewHfVbrR7zm/mVltc"
+            integrity="sha384-bO7++J3gxX6lotOnBLaCCTR6W98z61vTL5Tja3Aaj6tsKVLmyUyFMyBYhQgrBzuM"
             
         />
         <link
@@ -1514,9 +1514,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/37eeb1f6c8a6cb1f1b5e4365819240119d410b55">37eeb1f</a>)<br />
+        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/3d685d423da6b96bd9dc7402718ff28f639fdbb5">3d685d4</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/604">PR 604</a><br />
-       <span class="version-text-block">2026-12-02 16:42</span>
+       <span class="version-text-block">2026-12-03 11:15</span>
     </span>
 </div>
 </div>
@@ -1612,33 +1612,35 @@ It receives the matched <code>filePath</code> and the optional <code>basePath</c
 A reader can return zero, one, or several documents for each file.</p>
 <h2 id="implement_a_reader" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#implement_a_reader">Implement a reader</a></h2>
                 <div
-                    id="example-b6fd74"
+                    id="example-bffaba"
                     class="code-preview code-preview--default"
                     
                     
                     data-language="typescript"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">FileReaderOptions</span> {}
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { <span class="hljs-keyword">type</span> <span class="hljs-title class_">Document</span> } <span class="hljs-keyword">from</span> <span class="hljs-meta">@forsakringskassan</span>/docs-generator<span class="hljs-string">&quot;;
 
-<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">FileReader</span> = <span class="hljs-function">(<span class="hljs-params">
-    <span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span>,
-    <span class="hljs-attr">basePath</span>?: <span class="hljs-built_in">string</span>,
-</span>) =&gt;</span>
-    <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Document</span>[]&gt; | (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">options</span>: <span class="hljs-title class_">FileReaderOptions</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Document</span>[]&gt;);
-</code></pre>
+export interface FileReaderOptions {}
+
+export type FileReader = (
+    filePath: string,
+    basePath?: string,
+) =&gt;
+    Promise&lt;Document[]&gt; | ((options: FileReaderOptions) =&gt; Promise&lt;Document[]&gt;);
+</span></code></pre>
                 </div>
             <p class="docs-paragraph">The <code>FileReader</code> type supports two return values:</p>
 <ul>
-<li><code>Promise&lt;Document[]&gt;</code> for readers that do not need generator options.</li>
-<li><code>(options) =&gt; Promise&lt;Document[]&gt;</code> for readers that need to read options before reading the file.</li>
+<li><code>Promise&lt;Document[]&gt;</code> for readers that do not need file reader options.</li>
+<li><code>(options) =&gt; Promise&lt;Document[]&gt;</code> for readers that need to read file reader options before reading the file.</li>
 </ul>
 <p class="docs-paragraph">A factory is a function accepting <code>FileReaderOptions</code> and returning a promise of documents.
 The generator calls the reader with <code>(filePath, basePath)</code>, then invokes the returned factory with options.</p>
 <p class="docs-paragraph">The following reader treats <code>.txt</code> files as Markdown and returns a page for each file:</p>
 
                 <div
-                    id="example-03eec4"
+                    id="example-862b2c"
                     class="code-preview code-preview--default"
                     
                     
@@ -1691,7 +1693,7 @@ Let read and parse errors propagate so generation fails rather than silently omi
 <h2 id="register_the_reader" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#register_the_reader">Register the reader</a></h2><p class="docs-paragraph">Assign the reader function to <code>sourceFiles[].fileReader</code>; do not invoke it in the configuration:</p>
 
                 <div
-                    id="example-76d851"
+                    id="example-d2f175"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -1722,7 +1724,7 @@ Files may be read concurrently, so keep per-file data local to each invocation.
 For changes that only modify an already parsed document, a source <code>transform</code> can be used instead of a custom reader.</p>
 
                 <div
-                    id="example-dbe12f"
+                    id="example-7fd163"
                     class="code-preview code-preview--default"
                     
                     
