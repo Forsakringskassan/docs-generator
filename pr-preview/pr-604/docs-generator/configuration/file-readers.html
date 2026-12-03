@@ -1514,9 +1514,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/66a6b17d41146672d5fb91f02865bef209361b2b">66a6b17</a>)<br />
+        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/cec62c23a3d7320a1ba4120a41ef6de46bc07e47">cec62c2</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/604">PR 604</a><br />
-       <span class="version-text-block">2026-12-03 11:21</span>
+       <span class="version-text-block">2026-12-03 11:27</span>
     </span>
 </div>
 </div>
@@ -1612,23 +1612,23 @@ It receives the matched <code>filePath</code> and the optional <code>basePath</c
 A reader can return zero, one, or several documents for each file.</p>
 <h2 id="implement_a_reader" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#implement_a_reader">Implement a reader</a></h2>
                 <div
-                    id="example-bffaba"
+                    id="example-f137e8"
                     class="code-preview code-preview--default"
                     
                     
                     data-language="typescript"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { <span class="hljs-keyword">type</span> <span class="hljs-title class_">Document</span> } <span class="hljs-keyword">from</span> <span class="hljs-meta">@forsakringskassan</span>/docs-generator<span class="hljs-string">&quot;;
+                    <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { <span class="hljs-keyword">type</span> <span class="hljs-title class_">Document</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@forsakringskassan/docs-generator&quot;</span>;
 
-export interface FileReaderOptions {}
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">interface</span> <span class="hljs-title class_">FileReaderOptions</span> {}
 
-export type FileReader = (
-    filePath: string,
-    basePath?: string,
-) =&gt;
-    Promise&lt;Document[]&gt; | ((options: FileReaderOptions) =&gt; Promise&lt;Document[]&gt;);
-</span></code></pre>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">FileReader</span> = <span class="hljs-function">(<span class="hljs-params">
+    <span class="hljs-attr">filePath</span>: <span class="hljs-built_in">string</span>,
+    <span class="hljs-attr">basePath</span>?: <span class="hljs-built_in">string</span>,
+</span>) =&gt;</span>
+    <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Document</span>[]&gt; | (<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">options</span>: <span class="hljs-title class_">FileReaderOptions</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Document</span>[]&gt;);
+</code></pre>
                 </div>
             <p class="docs-paragraph">The <code>FileReader</code> type supports two return values:</p>
 <ul>
