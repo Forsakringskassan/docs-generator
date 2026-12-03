@@ -5,6 +5,8 @@ interface Elements {
     expand: HTMLElement;
 }
 
+const animationTimers = new WeakMap<HTMLElement, number>();
+
 function getElements(element: HTMLElement): Elements {
     /* eslint-disable @typescript-eslint/no-non-null-assertion -- code matches markup, rather have it crash if it doesn't */
     const root = element.closest(".code-preview")!;
@@ -22,32 +24,44 @@ function getElements(element: HTMLElement): Elements {
 
 export function toggleMarkup(button: HTMLElement): void {
     const { expand, markup } = getElements(button);
-    const isOpen = !expand.classList.contains("animate-expand");
+    const expanded = button.getAttribute("aria-expanded");
+    const isOpen =
+        expanded === null
+            ? !expand.classList.contains("animate-expand")
+            : expanded === "true";
+    window.clearTimeout(animationTimers.get(expand));
+    button.setAttribute("aria-expanded", String(!isOpen));
+    const label = button.lastChild; // The label follows the code icon.
+    if (label instanceof Text) {
+        label.data = isOpen ? "Visa kod" : "Dölj kod";
+    }
 
     expand.hidden = false;
     const rect = markup.getBoundingClientRect();
+    expand.style.height = `${String(rect.height)}px`;
+    expand.classList.add("animate-expand", "animate-expand--expanded");
 
     if (isOpen) {
-        button.setAttribute("aria-expanded", "false");
-        expand.style.height = `${String(rect.height)}px`;
-        expand.classList.add("animate-expand");
-        expand.classList.add("animate-expand--expanded");
         queueMicrotask(() => {
+            if (button.getAttribute("aria-expanded") !== "false") {
+                return;
+            }
             expand.classList.remove("animate-expand--expanded");
             expand.style.height = "0px";
         });
-        setTimeout(() => {
-            expand.hidden = true;
-        }, 500);
-    } else {
-        button.setAttribute("aria-expanded", "true");
-        expand.style.height = `${String(rect.height)}px`;
-        expand.classList.add("animate-expand");
-        expand.classList.add("animate-expand--expanded");
-        setTimeout(() => {
-            expand.classList.remove("animate-expand");
-            expand.classList.remove("animate-expand--expanded");
-            expand.style.height = "";
-        }, 500);
     }
+
+    const timer = window.setTimeout(() => {
+        animationTimers.delete(expand);
+        if (isOpen) {
+            expand.hidden = true;
+        } else {
+            expand.classList.remove(
+                "animate-expand",
+                "animate-expand--expanded",
+            );
+            expand.style.height = "";
+        }
+    }, 500);
+    animationTimers.set(expand, timer);
 }
