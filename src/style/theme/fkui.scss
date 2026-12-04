@@ -105,3 +105,9 @@
 :root {
     overflow-y: initial;
 }
+
+// use fkui font variable setting inside examples
+.code-preview,
+.user-theme {
+    font-family: var(--f-font-family);
+}
