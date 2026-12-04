@@ -80,6 +80,7 @@
 
         &:where(:not(pre *, .code-preview *)) {
             background-color: transparent;
+            color: var(--docs-table-code-text-color);
         }
     }
 }

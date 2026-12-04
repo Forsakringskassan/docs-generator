@@ -14,16 +14,21 @@ import { defineConfig, rollup } from "rollup";
 import esbuildPlugin from "rollup-plugin-esbuild";
 import { visualizer } from "rollup-plugin-visualizer";
 import * as sass from "sass";
+import { syntaxHighlighting } from "./src/style/syntax-highlighting.mjs";
 
 const { externalDependencies, peerDependencies } = JSON.parse(
     await fs.readFile("package.json", "utf8"),
 );
 
 const rootDir = import.meta.dirname;
+const syntaxHighlightingUrl = new URL("docs:syntax-highlighting");
 
 /** @type {import("sass").Importer<"async">} */
 const sassCSSVariableImporter = {
     canonicalize(url, context) {
+        if (url === "syntax-highlighting") {
+            return syntaxHighlightingUrl;
+        }
         const canonicalUrl = new URL(`${url}.mjs`, context.containingUrl);
         const filePath = fileURLToPath(canonicalUrl);
         if (existsSync(filePath)) {
@@ -32,6 +37,9 @@ const sassCSSVariableImporter = {
         return null;
     },
     async load(canonicalUrl) {
+        if (canonicalUrl.href === syntaxHighlightingUrl.href) {
+            return { contents: syntaxHighlighting, syntax: "css" };
+        }
         const { default: module } = await import(canonicalUrl);
         const variables = Object.entries(module).flatMap(([key, entry]) => {
             const prefix = key === "*" ? "--docs-" : `--docs-${key}-`;
