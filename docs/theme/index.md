@@ -9,5 +9,8 @@ When using the included CSS files `@forsakringskassan/docs-generator/style` or `
 
 See {@link content-width} for optional maximum widths for content, text and live examples.
 
+Tables and color swatches show base theme defaults.
+
 :::api
 css-variables:src/style/css-variables.mjs
+:::
