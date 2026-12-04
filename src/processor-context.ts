@@ -1,5 +1,5 @@
 import { type ResourceTask } from "./assets";
-import { type Document } from "./document";
+import { type Document, type DocumentPage } from "./document";
 import { type NavigationSection } from "./navigation";
 import { type StateMap } from "./state-map";
 import { type FileMatcher } from "./utils";
