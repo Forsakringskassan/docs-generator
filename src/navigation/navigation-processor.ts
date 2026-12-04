@@ -5,6 +5,7 @@ import { sortNavigationTree } from "./sort-navigation-tree";
 
 export function navigationProcessor(): Processor {
     return {
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- tecnical debt
         stage: "generate-nav",
         name: "navigation-processor",
         handler(context) {

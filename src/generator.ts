@@ -24,6 +24,7 @@ import { type LinkResolver } from "./link-resolver";
 import { manifestPageFromDocument } from "./manifest";
 import { type Manifest } from "./manifest";
 import { type NavigationSection, navigationProcessor } from "./navigation";
+import { normalizeProcessors } from "./normalize-processors";
 import { type Processor } from "./processor";
 import {
     type ProcessorContext,
@@ -135,94 +136,17 @@ function toArray<T>(value: T | T[]): T[] {
     return Array.isArray(value) ? value : [value];
 }
 
-// function filterProcessors(
-//     stage: ProcessorStage,
-//     processors: Processor[],
-// ): Processor[] {
-//     const before: Processor[] = [];
-//     const during: Processor[] = [];
-//     const after: Processor[] = [];
-//     for (const processor of processors) {
-//         if (processor.enabled === false) {
-//             continue;
-//         }
-//         if (processor.before === stage) {
-//             before.push(processor);
-//         }
-//         if (processor.stage === stage) {
-//             during.push(processor);
-//         }
-//         if (processor.after === stage) {
-//             after.push(processor);
-//         }
-//     }
-//     return [...before, ...during, ...after];
-// }
-
-// async function stage(
-//     stage: ProcessorStage,
-//     context: Omit<ProcessorContext, "log" | "error">,
-//     processors: Processor[],
-//     options?: { verbose: boolean },
-// ): Promise<string[]> {
-//     const { verbose = true } = options ?? {};
-//     if (verbose) {
-//         console.log(`stage:${stage}`);
-//     }
-//     let generatedFiles: string[] = [];
-//     const filteredProcessors = filterProcessors(stage, processors);
-//     for (let i = 0; i < filteredProcessors.length; i++) {
-//         const processor = filteredProcessors[i];
-//         const isLast = i === filteredProcessors.length - 1;
-//         if (verbose) {
-//             console.log(isLast ? "  └─" : "  ├─", processor.name);
-//         }
-//         if (!processor.handler) {
-//             continue;
-//         }
-//         try {
-//             const prefix = (() => {
-//                 if (verbose) {
-//                     return isLast ? " ".repeat(6) : "  │   ";
-//                 }
-//                 return "";
-//             })();
-//             const result = await processor.handler({
-//                 ...context,
-//                 log(...args: unknown[]) {
-//                     if (verbose) {
-//                         console.log(prefix, ...args);
-//                     }
-//                 },
-//                 error(...args: unknown[]) {
-//                     process.exitCode = 1;
-//                     console.error(
-//                         prefix,
-//                         ...args.map((it) =>
-//                             typeof it === "string" ? styleText("red", it) : it,
-//                         ),
-//                     );
-//                 },
-//             });
-//             if (result) {
-//                 generatedFiles = [...generatedFiles, ...result];
-//             }
-//         } catch (err) {
-//             console.error(`When running processor "${processor.name}":`);
-//             throw err;
-//         }
-//     }
-//     return generatedFiles;
-// }
-
 /* eslint-disable no-console -- expected to log */
 async function runProcessors(
     context: Omit<ProcessorContext, "log" | "error">,
     processors: Processor[],
-    options?: { verbose?: boolean; until?: ProcessorStage },
+    options?: { verbose?: boolean; stages?: readonly ProcessorStage[] },
 ): Promise<string[]> {
-    const { verbose = true, until } = options ?? {};
-    const sortedProcessors = sortProcessors(processors, { until });
+    const { verbose = true, stages } = options ?? {};
+    const normalizedProcessors = normalizeProcessors(processors);
+    const sortedProcessors = sortProcessors(normalizedProcessors, {
+        stages,
+    });
     let generatedFiles: string[] = [];
 
     for (let i = 0; i < sortedProcessors.length; i++) {
@@ -658,7 +582,7 @@ export class Generator {
         });
         await runProcessors(context, processors, {
             verbose: false,
-            until: "generate-docs",
+            stages: ["generate-docs"],
         });
 
         const docs = context.docs.filter(isDocumentPage).filter(haveOutput);
