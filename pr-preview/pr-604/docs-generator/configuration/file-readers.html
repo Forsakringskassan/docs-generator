@@ -1514,9 +1514,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/c3b7b017a6feb5fdcb95e559fffd46bbfa0a70af">c3b7b01</a>)<br />
+        <span class="version-text-block">feature/file-reader-factory</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/135445ea916b5ab3714e3cc9f5079d0f2c0bde98">135445e</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/604">PR 604</a><br />
-       <span class="version-text-block">2026-12-04 10:00</span>
+       <span class="version-text-block">2026-12-04 10:38</span>
     </span>
 </div>
 </div>
@@ -1693,7 +1693,7 @@ Let read and parse errors propagate so generation fails rather than silently omi
 <h2 id="register_the_reader" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#register_the_reader">Register the reader</a></h2><p class="docs-paragraph">Assign the reader function to <code>sourceFiles[].fileReader</code>; do not invoke it in the configuration:</p>
 
                 <div
-                    id="example-52b03f"
+                    id="example-d2f175"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile"
@@ -1701,7 +1701,7 @@ Let read and parse errors propagate so generation fails rather than silently omi
                 >
                     
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Generator</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;@forsakringskassan/docs-generator&quot;</span>;
-<span class="hljs-keyword">import</span> { customFileReader } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./custom-file-reader.mts&quot;</span>;
+<span class="hljs-keyword">import</span> { customFileReader } <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./custom-file-reader&quot;</span>;
 
 <span class="hljs-keyword">const</span> generator = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Generator</span>(<span class="hljs-keyword">import</span>.<span class="hljs-property">meta</span>.<span class="hljs-property">dirname</span>, {
     <span class="hljs-attr">site</span>: {
