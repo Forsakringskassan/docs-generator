@@ -1,48 +1,130 @@
-const primaryTextColor = "CanvasText";
-const primarySurfaceColor = "Canvas";
-const subtleSurfaceColor = "color-mix(in srgb, Canvas 98%, CanvasText)";
-const secondarySurfaceColor = "color-mix(in srgb, Canvas 96%, CanvasText)";
-const tertiarySurfaceColor = "color-mix(in srgb, Canvas 92%, CanvasText)";
-const selectionBackgroundColor = "SelectedItem";
-
-const secondaryTextColor = "color-mix(in srgb, CanvasText 64%, Canvas)";
-
-const subtleBorderColor = `color-mix(in srgb, ${secondarySurfaceColor} 92%, CanvasText)`;
-const borderColor = "color-mix(in srgb, Canvas 84%, CanvasText)";
-const warningBaseColor = "#ffbe10";
-const warningBorderColor = `light-dark(${warningBaseColor}, color-mix(in srgb, ${warningBaseColor} 75%, Canvas))`;
-const dangerBorderBaseColor = "#e53935";
-const dangerBorderColor = `light-dark(${dangerBorderBaseColor}, color-mix(in srgb, ${dangerBorderBaseColor} 90%, CanvasText))`;
-const dangerTextColor = `light-dark(color-mix(in srgb, ${dangerBorderBaseColor} 80%, CanvasText), color-mix(in srgb, ${dangerBorderBaseColor} 75%, CanvasText))`;
-const successBaseColor = "#008d57";
-const successColor = `light-dark(${successBaseColor}, color-mix(in srgb, ${successBaseColor} 75%, CanvasText))`;
-
-export const colorMixNames = new Map([
-    [subtleSurfaceColor, "Subtle surface"],
-    [secondarySurfaceColor, "Secondary surface"],
-    [tertiarySurfaceColor, "Tertiary surface"],
-    [secondaryTextColor, "Secondary text"],
-    [subtleBorderColor, "Subtle border"],
-    [borderColor, "Standard border"],
-    [warningBorderColor, "Warning border"],
-    [dangerBorderColor, "Error border"],
-    [dangerTextColor, "Error text"],
-    [successColor, "Success border"],
-]);
-
-export const coreColorMixes = {
-    "tertiary-surface": tertiarySurfaceColor,
-};
-
 export default {
     "*": {
         description: "Global styling, e.g. default values.",
         variables: {
+            // Surfaces and borders
             "background-color": {
-                description: "Default background color",
+                description: "Default background color.",
                 type: "color",
-                value: primarySurfaceColor,
+                value: "Canvas",
             },
+            "subtle-surface": {
+                description: "Shared surface color for feedback backgrounds.",
+                type: "color",
+                mixName: "Subtle surface",
+                value: "color-mix(in srgb, Canvas 98%, CanvasText)",
+            },
+            "secondary-surface": {
+                description:
+                    "Shared surface color for status badges and details.",
+                type: "color",
+                mixName: "Secondary surface",
+                value: "color-mix(in srgb, Canvas 96%, CanvasText)",
+            },
+            "tertiary-surface": {
+                description:
+                    "Shared surface color for component badges, the footer and checkerboard examples.",
+                type: "color",
+                mixName: "Tertiary surface",
+                value: "color-mix(in srgb, Canvas 92%, CanvasText)",
+            },
+            "subtle-border": {
+                description: "Subtle border color.",
+                type: "color",
+                mixName: "Subtle border",
+                value: "color-mix(in srgb, var(--docs-secondary-surface) 92%, CanvasText)",
+            },
+            "border-color": {
+                description: "Standard border color.",
+                type: "color",
+                mixName: "Standard border",
+                value: "color-mix(in srgb, Canvas 84%, CanvasText)",
+            },
+
+            // Text and links
+            "text-color-default": {
+                description: "Default text color for regular text.",
+                type: "color",
+                value: "CanvasText",
+            },
+            "text-color-discrete": {
+                description: "Default color for secondary text.",
+                type: "color",
+                mixName: "Secondary text",
+                value: "color-mix(in srgb, CanvasText 64%, Canvas)",
+            },
+            "text-color-link": {
+                description: "Link text color.",
+                type: "color",
+                value: "LinkText",
+            },
+            "text-color-link-hover": {
+                description: "Link text color on hover.",
+                type: "color",
+                value: "var(--docs-text-color-default)",
+            },
+
+            // Status colors
+            "info-color": {
+                description: "Default info color.",
+                type: "color",
+                value: "AccentColor",
+            },
+            "info-background": {
+                description: "Default info background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "warning-base-color": {
+                description: "Base color for warning feedback.",
+                type: "color",
+                value: "#ffbe10",
+            },
+            "warning-color": {
+                description: "Default warning border color.",
+                type: "color",
+                mixName: "Warning border",
+                value: "light-dark(var(--docs-warning-base-color), color-mix(in srgb, var(--docs-warning-base-color) 75%, Canvas))",
+            },
+            "warning-background": {
+                description: "Default warning background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "error-base-color": {
+                description: "Base color for error feedback.",
+                type: "color",
+                value: "#e53935",
+            },
+            "error-color": {
+                description: "Default error border color.",
+                type: "color",
+                mixName: "Error border",
+                value: "light-dark(var(--docs-error-base-color), color-mix(in srgb, var(--docs-error-base-color) 90%, CanvasText))",
+            },
+            "error-text-color": {
+                description: "Default error text color.",
+                type: "color",
+                mixName: "Error text",
+                value: "light-dark(color-mix(in srgb, var(--docs-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--docs-error-base-color) 75%, CanvasText))",
+            },
+            "error-background": {
+                description: "Default error background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "success-base-color": {
+                description: "Base color for success feedback.",
+                type: "color",
+                value: "#008d57",
+            },
+            "success-color": {
+                description: "Default success border color.",
+                type: "color",
+                mixName: "Success border",
+                value: "light-dark(var(--docs-success-base-color), color-mix(in srgb, var(--docs-success-base-color) 75%, CanvasText))",
+            },
+
             "font-family": {
                 description: "Default `font-family`.",
                 type: "font",
@@ -66,65 +148,21 @@ export default {
                 description: "Default `font-weight`.",
                 value: "normal",
             },
-            "text-color-default": {
-                description: "Default text color for regular text.",
+        },
+    },
+
+    selection: {
+        description: "Shared colors for selected items.",
+        variables: {
+            "background-color": {
+                description: "Background color for selected items.",
                 type: "color",
-                value: primaryTextColor,
+                value: "SelectedItem",
             },
-            "text-color-discrete": {
-                description: "Default color for secondary text.",
+            "text-color": {
+                description: "Text color on the selected background.",
                 type: "color",
-                value: secondaryTextColor,
-            },
-            "text-color-link": {
-                description: "Link text color.",
-                type: "color",
-                value: "LinkText",
-            },
-            "text-color-link-hover": {
-                description: "Link text color.",
-                type: "color",
-                value: "var(--docs-text-color-default)",
-            },
-            "info-color": {
-                description: "Default info color.",
-                type: "color",
-                value: "AccentColor",
-            },
-            "info-background": {
-                description: "Default info background.",
-                type: "color",
-                value: subtleSurfaceColor,
-            },
-            "warning-color": {
-                description: "Default warning color.",
-                type: "color",
-                value: warningBorderColor,
-            },
-            "warning-background": {
-                description: "Default warning background.",
-                type: "color",
-                value: subtleSurfaceColor,
-            },
-            "error-color": {
-                description: "Default error border color.",
-                type: "color",
-                value: dangerBorderColor,
-            },
-            "error-text-color": {
-                description: "Default error text color.",
-                type: "color",
-                value: dangerTextColor,
-            },
-            "error-background": {
-                description: "Default error background.",
-                type: "color",
-                value: subtleSurfaceColor,
-            },
-            "success-color": {
-                description: "Default success color.",
-                type: "color",
-                value: successColor,
+                value: "SelectedItemText",
             },
         },
     },
@@ -140,17 +178,17 @@ export default {
             "component-background": {
                 description: "Component badge background color",
                 type: "color",
-                value: tertiarySurfaceColor,
+                value: "var(--docs-tertiary-surface)",
             },
             "component-border": {
                 description: "Component badge border color",
                 type: "color",
-                value: tertiarySurfaceColor,
+                value: "var(--docs-tertiary-surface)",
             },
             "status-background": {
                 description: "Status badge background color",
                 type: "color",
-                value: secondarySurfaceColor,
+                value: "var(--docs-secondary-surface)",
             },
         },
     },
@@ -330,12 +368,12 @@ export default {
             },
             "background-color": {
                 type: "color",
-                value: tertiarySurfaceColor,
+                value: "var(--docs-tertiary-surface)",
                 description: "Background color for page footer.",
             },
             "border-color": {
                 type: "color",
-                value: tertiarySurfaceColor,
+                value: "var(--docs-tertiary-surface)",
                 description: "Border color for page footer.",
             },
         },
@@ -362,12 +400,12 @@ export default {
             "details-border": {
                 description: "Border color for details variant",
                 type: "color",
-                value: subtleBorderColor,
+                value: "var(--docs-subtle-border)",
             },
             "details-background": {
                 description: "Background color for details variant",
                 type: "color",
-                value: secondarySurfaceColor,
+                value: "var(--docs-secondary-surface)",
             },
             "info-border": {
                 description: "Border color for info variant",
@@ -470,7 +508,7 @@ export default {
             "optional-border-color": {
                 description: "Optional tag border color",
                 type: "color",
-                value: borderColor,
+                value: "var(--docs-border-color)",
             },
             "optional-text-color": {
                 description: "Optional tag text color",
@@ -527,22 +565,6 @@ export default {
                 description: "Border highlight color",
                 type: "color",
                 value: "#116a3e",
-            },
-        },
-    },
-
-    selection: {
-        description: "Shared colors for selected items.",
-        variables: {
-            "background-color": {
-                description: "Background color for selected items.",
-                type: "color",
-                value: selectionBackgroundColor,
-            },
-            "text-color": {
-                description: "Text color on the selected background.",
-                type: "color",
-                value: "SelectedItemText",
             },
         },
     },

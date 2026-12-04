@@ -1,7 +1,6 @@
 @use "api";
 @use "badges";
 @use "breakpoints" as bp;
-@use "color-mixes";
 @use "focus" as *;
 @use "typography";
 @use "layout";
@@ -92,7 +91,8 @@ main #docs-aside dd {
 .user-background {
     color-scheme: light dark;
     color: CanvasText;
-    background: repeating-conic-gradient(Canvas 0 90deg, color-mixes.$tertiary-surface 0 180deg) 0 0 / 20px 20px round;
+    background: repeating-conic-gradient(Canvas 0 90deg, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)) 0 180deg) 0 0 / 20px 20px
+        round;
 }
 
 .code-preview[data-background="solid"] .user-background {
