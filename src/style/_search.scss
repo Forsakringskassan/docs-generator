@@ -68,6 +68,7 @@ kbd {
 
         &::placeholder {
             color: var(--docs-search-field-placeholder-color, revert);
+            opacity: 1;
         }
 
         .docs-modal__body.is-touch & {
