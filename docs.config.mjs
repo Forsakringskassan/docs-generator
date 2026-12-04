@@ -3,21 +3,26 @@ import {
     navigationFileReader,
     vueFileReader,
 } from "./dist/index.mjs";
+import { colorMixNames } from "./src/style/css-variables.mjs";
 
 /**
- * @param {string} name - Prefixed name of css variable.
  * @param {{description: string, value: string, type?: string }} entry
+ * @param {Set<string>} colorReferences
  * @returns {string}
  */
-function renderVariable(name, entry) {
-    switch (entry.type) {
-        case "color":
-            return `<code class="preview-color" style="--current-value: var(${name})">${entry.value}</code>`;
-        case "font":
-            return `\`${entry.value}\``;
-        default:
-            return `\`${entry.value}\``;
+function renderVariable(entry, colorReferences) {
+    const reference = /^var\((--[\w-]+)\)$/.exec(entry.value)?.[1];
+    const label = colorMixNames.get(entry.value) ?? reference ?? entry.value;
+    if (
+        entry.type === "color" &&
+        entry.value !== "inherit" &&
+        entry.value !== "initial" &&
+        (!reference || colorReferences.has(reference))
+    ) {
+        const color = entry.value.replaceAll("--docs-", "--preview-");
+        return `<code class="preview-color" style="--current-value: ${color}">${label}</code>`;
     }
+    return `\`${label}\``;
 }
 
 /**
@@ -30,6 +35,18 @@ function capitalize(value) {
 
 async function cssVariablesFileReader(filePath) {
     const { default: module } = await import(`./${filePath}`);
+    // Give swatches their own base-theme variables so CSS resolves references and fallbacks.
+    const colorDefaults = Object.entries(module).flatMap(([group, entry]) => {
+        const prefix = group === "*" ? "--docs-" : `--docs-${group}-`;
+        return Object.entries(entry.variables)
+            .filter(([, it]) => it.type === "color")
+            .map(([name, it]) => [`${prefix}${name}`, it.value]);
+    });
+    const colorReferences = new Set(colorDefaults.map(([name]) => name));
+    const swatchStyle = colorDefaults
+        .map(([name, value]) => `${name}: ${value}`)
+        .join("; ")
+        .replaceAll("--docs-", "--preview-");
     const groups = Object.entries(module).map(([key, entry]) => {
         const name = key === "*" ? "Global" : capitalize(key);
         const prefix = key === "*" ? "--docs-" : `--docs-${key}-`;
@@ -41,19 +58,29 @@ async function cssVariablesFileReader(filePath) {
             ...Object.entries(entry.variables).map(([variable, it]) => {
                 const prefixedName = `${prefix}${variable}`;
                 return `| \`${prefixedName}\` | ${renderVariable(
-                    prefixedName,
                     it,
+                    colorReferences,
                 )} | ${it.description ?? "-"} |`;
             }),
         ].join("\n");
         return [heading, description, table].join("\n\n");
     });
+    const mixGuide = [
+        "::: details Color mixes",
+        ...Array.from(colorMixNames, ([css, name]) => `${name}\n: \`${css}\``),
+        ":::",
+    ].join("\n\n");
     const doc = {
         kind: "partial",
         id: `fs:${filePath.replaceAll("\\", "/")}`,
         name: `css-variables:${filePath.replaceAll("\\", "/")}`,
         alias: [],
-        body: groups.join("\n\n"),
+        body: [
+            mixGuide,
+            `<div class="theme-variables" style="${swatchStyle}">`,
+            ...groups,
+            "</div>",
+        ].join("\n\n"),
         format: "markdown",
         tags: [],
         fileInfo: {

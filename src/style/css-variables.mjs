@@ -17,6 +17,19 @@ const dangerTextColor = `light-dark(color-mix(in srgb, ${dangerBorderBaseColor} 
 const successBaseColor = "#008d57";
 const successColor = `light-dark(${successBaseColor}, color-mix(in srgb, ${successBaseColor} 75%, CanvasText))`;
 
+export const colorMixNames = new Map([
+    [subtleSurfaceColor, "Subtle surface"],
+    [secondarySurfaceColor, "Secondary surface"],
+    [tertiarySurfaceColor, "Tertiary surface"],
+    [secondaryTextColor, "Secondary text"],
+    [subtleBorderColor, "Subtle border"],
+    [borderColor, "Standard border"],
+    [warningBorderColor, "Warning border"],
+    [dangerBorderColor, "Error border"],
+    [dangerTextColor, "Error text"],
+    [successColor, "Success border"],
+]);
+
 export const coreColorMixes = {
     "tertiary-surface": tertiarySurfaceColor,
 };
@@ -258,14 +271,12 @@ export default {
         description: "Style related to page header",
         variables: {
             "text-color-default": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Default text color in the page header.",
                 type: "color",
                 value: "#1b1e23",
             },
             "text-color-discrete": {
-                description:
-                    "`--docs-text-color-discrete` is overridden with this value.",
+                description: "Secondary text color in the page header.",
                 type: "color",
                 value: "#5f6165",
             },
@@ -298,14 +309,12 @@ export default {
         description: "Style related to page footer",
         variables: {
             "text-color-default": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Default text color in the page footer.",
                 type: "color",
                 value: "var(--docs-text-color-default)",
             },
             "text-color-discrete": {
-                description:
-                    "`--docs-text-color-discrete` is overridden with this value.",
+                description: "Secondary text color in the page footer.",
                 type: "color",
                 value: "var(--docs-text-color-discrete)",
             },
@@ -542,8 +551,7 @@ export default {
         description: "Style related to search processor",
         variables: {
             "text-color": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Text color in the search dialog.",
                 type: "color",
                 value: "inherit",
             },
@@ -570,7 +578,7 @@ export default {
         variables: {
             "text-color": {
                 description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                    "Unused by the version dialog, which uses `--docs-text-color-default`.",
                 type: "color",
                 value: "var(--docs-text-color-discrete)",
             },
