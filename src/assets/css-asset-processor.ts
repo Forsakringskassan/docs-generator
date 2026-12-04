@@ -1,7 +1,7 @@
 import { type Processor } from "../processor";
 import { formatSize, serializeAttrs } from "../utils";
 import { type CompileOptions } from "./compile-options";
-import { compileStyle } from "./compile-style";
+import { type BundledFonts, compileStyle } from "./compile-style";
 
 /**
  * @internal
@@ -25,6 +25,7 @@ function byPriority(
 export function cssAssetProcessor(
     assetFolder: string,
     assets: CSSAsset[],
+    fonts: BundledFonts,
 ): Processor {
     return {
         name: "css-asset-processor",
@@ -38,6 +39,7 @@ export function cssAssetProcessor(
                     assetFolder,
                     asset.name,
                     asset.src,
+                    fonts,
                 );
                 const attrs = serializeAttrs(asset.options.attributes);
                 const inject = { ...info, attrs: Array.from(attrs).join(" ") };

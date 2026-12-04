@@ -136,6 +136,7 @@ export default {
                 description: "Default `font-family`.",
                 type: "font",
                 value: `"Inter Variable", sans-serif`,
+                fallback: "sans-serif",
             },
             "line-height": {
                 description: "Default `line-height`.",
@@ -765,6 +766,18 @@ export default {
     code: {
         description: "Code mark-up",
         variables: {
+            "font-family": {
+                description:
+                    "Font family for inline code and source code blocks.",
+                value: '"JetBrains Mono Variable", Consolas, "Liberation Mono", Courier, monospace',
+                fallback: 'Consolas, "Liberation Mono", Courier, monospace',
+            },
+            "font-size": {
+                description:
+                    "Font size for inline code and source code blocks.",
+                type: "length",
+                value: "0.875rem",
+            },
             "background-color": {
                 description: "Default code background.",
                 type: "color",
