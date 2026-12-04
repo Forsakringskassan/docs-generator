@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [3.28.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.27.0...v3.28.0) (2026-12-04)
+
+### Features
+
+* support file reader factories ([108ccc6](https://github.com/Forsakringskassan/docs-generator/commit/108ccc64d4e8c203e579040b28f9f737751994e5))
+
 ## [3.27.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.26.0...v3.27.0) (2026-12-01)
 
 ### Features
