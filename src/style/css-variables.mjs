@@ -678,16 +678,4 @@ export default {
             },
         },
     },
-
-    table: {
-        description: "Style for documentation tables.",
-        variables: {
-            "stripe-background-color": {
-                description:
-                    "Background color for alternating documentation table rows.",
-                type: "color",
-                value: secondarySurfaceColor,
-            },
-        },
-    },
 };
