@@ -132,7 +132,7 @@ export default {
             "component-border": {
                 description: "Component badge border color",
                 type: "color",
-                value: "var(--docs-badge-component-background)",
+                value: tertiarySurfaceColor,
             },
             "status-background": {
                 description: "Status badge background color",
@@ -326,7 +326,7 @@ export default {
             },
             "border-color": {
                 type: "color",
-                value: "var(--docs-footer-background-color)",
+                value: tertiarySurfaceColor,
                 description: "Border color for page footer.",
             },
         },
