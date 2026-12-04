@@ -2186,7 +2186,7 @@ function memoize(callback) {
     return cache.get(key);
   };
 }
-var current = "v3.27.0";
+var current = "v3.28.0";
 var message = "Det finns en nyare version";
 function isOutside(rect, point) {
   if (point.y < rect.top || point.y > rect.top + rect.height) {

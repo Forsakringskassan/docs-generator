@@ -1214,7 +1214,7 @@ main #docs-aside dd {
 .user-background {
   color-scheme: light dark;
   color: var(--docs-text-color-default, CanvasText);
-  background: repeating-conic-gradient(Canvas 0 90deg, color-mix(in srgb, Canvas 92%, CanvasText) 0 180deg) 0 0/20px 20px round;
+  background: repeating-conic-gradient(Canvas 0 90deg, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)) 0 180deg) 0 0/20px 20px round;
 }
 
 .code-preview[data-background=solid] .user-background {
@@ -1357,27 +1357,37 @@ pre.mermaid:not([data-processed])::after {
 
 :root {
   --docs-background-color: Canvas;
-  --docs-font-family: "Inter Variable", sans-serif;
-  --docs-line-height: 1.5;
-  --docs-font-line-height: var(--docs-line-height);
-  --docs-font-size: 16px;
-  --docs-font-weight: normal;
+  --docs-subtle-surface: color-mix(in srgb, Canvas 98%, CanvasText);
+  --docs-secondary-surface: color-mix(in srgb, Canvas 96%, CanvasText);
+  --docs-tertiary-surface: color-mix(in srgb, Canvas 92%, CanvasText);
+  --docs-subtle-border: color-mix(in srgb, var(--docs-secondary-surface) 92%, CanvasText);
+  --docs-border-color: color-mix(in srgb, Canvas 84%, CanvasText);
   --docs-text-color-default: CanvasText;
   --docs-text-color-discrete: color-mix(in srgb, CanvasText 64%, Canvas);
   --docs-text-color-link: LinkText;
   --docs-text-color-link-hover: var(--docs-text-color-default);
   --docs-info-color: AccentColor;
-  --docs-info-background: color-mix(in srgb, Canvas 98%, CanvasText);
-  --docs-warning-color: light-dark(#ffbe10, color-mix(in srgb, #ffbe10 75%, Canvas));
-  --docs-warning-background: color-mix(in srgb, Canvas 98%, CanvasText);
-  --docs-error-color: light-dark(#e53935, color-mix(in srgb, #e53935 90%, CanvasText));
-  --docs-error-text-color: light-dark(color-mix(in srgb, #e53935 80%, CanvasText), color-mix(in srgb, #e53935 75%, CanvasText));
-  --docs-error-background: color-mix(in srgb, Canvas 98%, CanvasText);
-  --docs-success-color: light-dark(#008d57, color-mix(in srgb, #008d57 75%, CanvasText));
+  --docs-info-background: var(--docs-subtle-surface);
+  --docs-warning-base-color: #ffbe10;
+  --docs-warning-color: light-dark(var(--docs-warning-base-color), color-mix(in srgb, var(--docs-warning-base-color) 75%, Canvas));
+  --docs-warning-background: var(--docs-subtle-surface);
+  --docs-error-base-color: #e53935;
+  --docs-error-color: light-dark(var(--docs-error-base-color), color-mix(in srgb, var(--docs-error-base-color) 90%, CanvasText));
+  --docs-error-text-color: light-dark(color-mix(in srgb, var(--docs-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--docs-error-base-color) 75%, CanvasText));
+  --docs-error-background: var(--docs-subtle-surface);
+  --docs-success-base-color: #008d57;
+  --docs-success-color: light-dark(var(--docs-success-base-color), color-mix(in srgb, var(--docs-success-base-color) 75%, CanvasText));
+  --docs-font-family: "Inter Variable", sans-serif;
+  --docs-line-height: 1.5;
+  --docs-font-line-height: var(--docs-line-height);
+  --docs-font-size: 16px;
+  --docs-font-weight: normal;
+  --docs-selection-background-color: SelectedItem;
+  --docs-selection-text-color: SelectedItemText;
   --docs-badge-component-color: var(--docs-text-color-default);
-  --docs-badge-component-background: color-mix(in srgb, Canvas 92%, CanvasText);
-  --docs-badge-component-border: var(--docs-badge-component-background);
-  --docs-badge-status-background: color-mix(in srgb, Canvas 96%, CanvasText);
+  --docs-badge-component-background: var(--docs-tertiary-surface);
+  --docs-badge-component-border: var(--docs-tertiary-surface);
+  --docs-badge-status-background: var(--docs-secondary-surface);
   --docs-contextmenu-background-color: #ffffff;
   --docs-contextmenu-border-color: #ddddde;
   --docs-contextmenu-highlight-color: #e7f0e9;
@@ -1412,12 +1422,12 @@ pre.mermaid:not([data-processed])::after {
   --docs-footer-text-color-discrete: var(--docs-text-color-discrete);
   --docs-footer-text-color-link: var(--docs-text-color-link);
   --docs-footer-text-color-link-hover: CanvasText;
-  --docs-footer-background-color: color-mix(in srgb, Canvas 92%, CanvasText);
-  --docs-footer-border-color: var(--docs-footer-background-color);
+  --docs-footer-background-color: var(--docs-tertiary-surface);
+  --docs-footer-border-color: var(--docs-tertiary-surface);
   --docs-menu-background-color: transparent;
   --docs-menu-width-expanded: 230px;
-  --docs-messagebox-details-border: color-mix(in srgb, color-mix(in srgb, Canvas 96%, CanvasText) 92%, CanvasText);
-  --docs-messagebox-details-background: color-mix(in srgb, Canvas 96%, CanvasText);
+  --docs-messagebox-details-border: var(--docs-subtle-border);
+  --docs-messagebox-details-background: var(--docs-secondary-surface);
   --docs-messagebox-info-border: var(--docs-info-color);
   --docs-messagebox-info-background: var(--docs-info-background);
   --docs-messagebox-warning-border: var(--docs-warning-color);
@@ -1434,7 +1444,7 @@ pre.mermaid:not([data-processed])::after {
   --docs-outline-active-border-color: #116a3e;
   --docs-outline-hover-background-color: #ddddde;
   --docs-tags-optional-background-color: transparent;
-  --docs-tags-optional-border-color: color-mix(in srgb, Canvas 84%, CanvasText);
+  --docs-tags-optional-border-color: var(--docs-border-color);
   --docs-tags-optional-text-color: var(--docs-text-color-discrete);
   --docs-tags-deprecated-background-color: var(--docs-error-background);
   --docs-tags-deprecated-border-color: var(--docs-error-color);
@@ -1445,8 +1455,6 @@ pre.mermaid:not([data-processed])::after {
   --docs-topnav-link-color-highlight: var(--docs-text-color-link-hover);
   --docs-topnav-border-color-hover: #afcfb5;
   --docs-topnav-border-color-highlight: #116a3e;
-  --docs-selection-background-color: SelectedItem;
-  --docs-selection-text-color: SelectedItemText;
   --docs-search-text-color: inherit;
   --docs-search-background-color: var(--docs-background-color);
   --docs-search-border-color: #000;
@@ -1466,7 +1474,6 @@ pre.mermaid:not([data-processed])::after {
   --docs-navigation-hover-color: #ddd;
   --docs-tab-hover-border: var(--docs-tab-hover-border-color);
   --docs-tab-border-color: var(--docs-tab-active-border-color);
-  --docs-table-stripe-background-color: color-mix(in srgb, Canvas 96%, CanvasText);
 }
 
 *,

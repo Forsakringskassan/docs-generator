@@ -58,6 +58,7 @@
     "Footer",
     "Header",
     "Custom layout",
+    "Writing a file reader",
     "Configuration",
     "Scripts",
     "Workers",
@@ -347,6 +348,11 @@
       "terms": []
     },
     {
+      "url": "configuration/file-readers.html",
+      "title": "Writing a file reader",
+      "terms": []
+    },
+    {
       "url": "configuration/index.html",
       "title": "Configuration",
       "terms": []
@@ -441,6 +447,7 @@
     "60": 57,
     "61": 58,
     "62": 59,
-    "63": 60
+    "63": 60,
+    "64": 61
   }
 }
