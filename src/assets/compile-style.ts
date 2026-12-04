@@ -5,6 +5,11 @@ import { compileSassString } from "../sass";
 import { getFingerprint, getIntegrity } from "../utils";
 import { type AssetInfo } from "./asset-info";
 
+export interface BundledFonts {
+    inter: boolean;
+    jetbrainsMono: boolean;
+}
+
 /**
  * @internal
  */
@@ -12,13 +17,25 @@ export async function compileStyle(
     assetFolder: string,
     name: string,
     src: string | URL,
+    fonts: BundledFonts,
 ): Promise<AssetInfo> {
     try {
         const outfile = path.join("temp", `asset-${name}.css`);
         const filePath = typeof src === "string" ? src : fileURLToPath(src);
 
         await compileSassString(outfile, filePath);
-        const content = await fs.readFile(outfile, "utf8");
+        const compiled = await fs.readFile(outfile, "utf8");
+        const content = compiled.replaceAll(
+            /\/\*! docs-generator-font:(inter|jetbrains-mono):start \*\/[\s\S]*?\/\*! docs-generator-font:\1:end \*\//gu,
+            (block, name: string) => {
+                const enabled =
+                    name === "inter" ? fonts.inter : fonts.jetbrainsMono;
+                return enabled ? block : "";
+            },
+        );
+        if (content !== compiled) {
+            await fs.writeFile(outfile, content, "utf8");
+        }
         const fingerprint = getFingerprint(content);
         const integrity = getIntegrity(content);
         const filename = `${name}-${fingerprint}.css`;
