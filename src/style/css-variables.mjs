@@ -1,3 +1,5 @@
+import { highlightTextColor } from "./syntax-highlighting.mjs";
+
 export default {
     "*": {
         description: "Global styling, e.g. default values.",
@@ -780,19 +782,25 @@ export default {
                 value: "0.875rem",
             },
             "background-color": {
-                description: "Default code background.",
+                description:
+                    "Background for inline code and the area around code examples.",
                 type: "color",
-                value: "#f4f4f4",
+                value: "light-dark(var(--docs-secondary-surface), var(--docs-tertiary-surface))",
+            },
+            "block-background-color": {
+                description: "Background for source code blocks.",
+                type: "color",
+                value: "light-dark(var(--docs-subtle-surface), var(--docs-secondary-surface))",
             },
             "border-color": {
                 description: "Default code border.",
                 type: "color",
-                value: "#ddddde",
+                value: "color-mix(in srgb, var(--docs-code-block-background-color) 92%, CanvasText)",
             },
             "optional-background-color": {
                 description: "darker code background.",
                 type: "color",
-                value: "#e5e5e5",
+                value: "color-mix(in srgb, var(--docs-code-background-color) 96%, CanvasText)",
             },
         },
     },
@@ -861,6 +869,18 @@ export default {
                 documented: false,
                 type: "color",
                 value: "var(--docs-tab-active-border-color)",
+            },
+        },
+    },
+
+    table: {
+        description: "Style for documentation tables.",
+        variables: {
+            "code-text-color": {
+                description:
+                    "Text color for inline code in documentation tables.",
+                type: "color",
+                value: highlightTextColor,
             },
         },
     },
