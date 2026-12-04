@@ -3,16 +3,15 @@ import {
     navigationFileReader,
     vueFileReader,
 } from "./dist/index.mjs";
-import { colorMixNames } from "./src/style/css-variables.mjs";
 
 /**
- * @param {{description: string, value: string, type?: string }} entry
+ * @param {{description: string, value: string, type?: string, mixName?: string }} entry
  * @param {Set<string>} colorReferences
  * @returns {string}
  */
 function renderVariable(entry, colorReferences) {
     const reference = /^var\((--[\w-]+)\)$/.exec(entry.value)?.[1];
-    const label = colorMixNames.get(entry.value) ?? reference ?? entry.value;
+    const label = entry.mixName ?? reference ?? entry.value;
     if (
         entry.type === "color" &&
         entry.value !== "inherit" &&
@@ -67,7 +66,9 @@ async function cssVariablesFileReader(filePath) {
     });
     const mixGuide = [
         "::: details Color mixes",
-        ...Array.from(colorMixNames, ([css, name]) => `${name}\n: \`${css}\``),
+        ...Object.values(module["*"].variables)
+            .filter((entry) => entry.mixName)
+            .map((entry) => `${entry.mixName}\n: \`${entry.value}\``),
         ":::",
     ].join("\n\n");
     const doc = {

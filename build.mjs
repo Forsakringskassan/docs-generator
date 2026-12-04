@@ -14,21 +14,16 @@ import { defineConfig, rollup } from "rollup";
 import esbuildPlugin from "rollup-plugin-esbuild";
 import { visualizer } from "rollup-plugin-visualizer";
 import * as sass from "sass";
-import { coreColorMixes } from "./src/style/css-variables.mjs";
 
 const { externalDependencies, peerDependencies } = JSON.parse(
     await fs.readFile("package.json", "utf8"),
 );
 
 const rootDir = import.meta.dirname;
-const colorMixesUrl = new URL("docs:color-mixes");
 
 /** @type {import("sass").Importer<"async">} */
 const sassCSSVariableImporter = {
     canonicalize(url, context) {
-        if (url === "color-mixes") {
-            return colorMixesUrl;
-        }
         const canonicalUrl = new URL(`${url}.mjs`, context.containingUrl);
         const filePath = fileURLToPath(canonicalUrl);
         if (existsSync(filePath)) {
@@ -37,12 +32,6 @@ const sassCSSVariableImporter = {
         return null;
     },
     async load(canonicalUrl) {
-        if (canonicalUrl.href === colorMixesUrl.href) {
-            const declarations = Object.entries(coreColorMixes).map(
-                ([name, value]) => `$${name}: ${value};`,
-            );
-            return { contents: declarations.join("\n"), syntax: "scss" };
-        }
         const { default: module } = await import(canonicalUrl);
         const variables = Object.entries(module).flatMap(([key, entry]) => {
             const prefix = key === "*" ? "--docs-" : `--docs-${key}-`;
