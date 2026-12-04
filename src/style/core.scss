@@ -176,6 +176,10 @@ main #docs-aside dd {
     overflow-x: auto;
 }
 
+.code-preview__expand.animate-expand {
+    overflow: hidden;
+}
+
 /* Increased specificity to override button styling */
 .code-preview .code-preview__button {
     border: none;

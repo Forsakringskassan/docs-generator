@@ -198,6 +198,7 @@ export { Generator_2 as Generator }
 
 // @public (undocumented)
 export interface GeneratorOptions {
+    bundleDefaultCodeFont?: boolean;
     bundleDefaultFont?: boolean;
     cacheFolder?: string;
     exampleFolders?: string[];

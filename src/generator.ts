@@ -66,9 +66,11 @@ export interface GeneratorOptions {
     /** Site options */
     site: GeneratorSiteOptions;
 
-    /** If `true` the default font will be included in the generated bundle. Set
-     * this to `false` if you change or otherwize manage the font assets
-     * yourself. */
+    /** Include the default JetBrains Mono code font. Defaults to `true`. */
+    bundleDefaultCodeFont?: boolean;
+
+    /** Include the default Inter font in the generated site. Set this to
+     * `false` if you manage the site's text font yourself. */
     bundleDefaultFont?: boolean;
 
     /** Output folder. Default: `public` */
@@ -348,6 +350,7 @@ function createContext(options: {
 export class Generator {
     private cwd: string;
     private site: GeneratorSiteOptions;
+    private bundleDefaultCodeFont: boolean;
     private bundleDefaultFont: boolean;
     private outputFolder: string;
     private cacheFolder: string;
@@ -403,6 +406,7 @@ export class Generator {
 
         this.cwd = cwd;
         this.site = options.site;
+        this.bundleDefaultCodeFont = options.bundleDefaultCodeFont ?? true;
         this.bundleDefaultFont = options.bundleDefaultFont ?? true;
         this.outputFolder = options.outputFolder ?? "./public";
         this.cacheFolder = options.cacheFolder ?? "./temp/docs";
@@ -655,7 +659,10 @@ export class Generator {
             fileReaderProcessor(sourceFiles),
             redirectProcessor(),
             vendorProcessor(assetFolder, this.vendor),
-            cssAssetProcessor(assetFolder, this.styles),
+            cssAssetProcessor(assetFolder, this.styles, {
+                inter: this.bundleDefaultFont,
+                jetbrainsMono: this.bundleDefaultCodeFont,
+            }),
             jsAssetProcessor(outputFolder, this.scripts, this.vendor),
             staticResourcesProcessor(assetFolder, this.resources),
             navigationProcessor(),
@@ -747,17 +754,24 @@ export class Generator {
     }
 
     private async _copyFonts(): Promise<void> {
-        const { assetFolder, bundleDefaultFont } = this;
-        if (!bundleDefaultFont) {
-            return;
-        }
-        const files = inter.subsets.map((subset) => {
+        const { assetFolder, bundleDefaultFont, bundleDefaultCodeFont } = this;
+        const subsets = bundleDefaultFont ? inter.subsets : [];
+        const files = subsets.map((subset) => {
             const filename = `inter-${subset}-wght-normal.woff2`;
             const module = `@fontsource-variable/inter/files/${filename}`;
             const src = fileURLToPath(import.meta.resolve(module));
             const dst = path.join(assetFolder, filename);
             return fs.copyFile(src, dst);
         });
+        if (bundleDefaultCodeFont) {
+            files.push(
+                fs.cp(
+                    new URL("style/jetbrains-mono/", import.meta.url),
+                    path.join(assetFolder, "jetbrains-mono"),
+                    { recursive: true },
+                ),
+            );
+        }
         await Promise.all(files);
     }
 }
