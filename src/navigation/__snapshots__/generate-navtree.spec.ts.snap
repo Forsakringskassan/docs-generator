@@ -489,6 +489,13 @@ exports[`smoketest 1`] = `
           "sortorder": Infinity,
           "title": "Workers",
         },
+        {
+          "external": false,
+          "id": "fs:docs/configuration/file-readers.md",
+          "path": "./configuration/file-readers.html",
+          "sortorder": Infinity,
+          "title": "Writing a file reader",
+        },
       ],
       "key": "./configuration",
       "path": "./configuration/",

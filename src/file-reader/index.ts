@@ -1,4 +1,5 @@
-export { type FileReader } from "./file-reader";
+export { type FileReader, type FileReaderFactory } from "./file-reader";
+export { type FileReaderOptions } from "./file-reader-options";
 export { frontMatterFileReader } from "./front-matter-file-reader";
 export { vueFileReader } from "./vue-file-reader";
 export { type SourceFiles } from "./source-files";
