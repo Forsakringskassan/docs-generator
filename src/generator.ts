@@ -570,7 +570,7 @@ export class Generator {
         const { sourceFiles } = this;
 
         const processors: Processor[] = [
-            fileReaderProcessor(sourceFiles),
+            fileReaderProcessor(sourceFiles, {}),
             redirectProcessor(),
             ...this.processors,
         ];
@@ -652,7 +652,7 @@ export class Generator {
             .map((it) => (it.enabled !== false ? it.resolveLink : undefined))
             .filter((it): it is LinkResolver => Boolean(it));
         const processors: Processor[] = [
-            fileReaderProcessor(sourceFiles),
+            fileReaderProcessor(sourceFiles, {}),
             redirectProcessor(),
             vendorProcessor(assetFolder, this.vendor),
             cssAssetProcessor(assetFolder, this.styles),

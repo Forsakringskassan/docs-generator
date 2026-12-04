@@ -4,6 +4,8 @@ import { type Document } from "../document";
 import { type Processor } from "../processor";
 import { type ProcessorContext } from "../processor-context";
 import { difference } from "../utils";
+import { type FileReaderFactory } from "./file-reader";
+import { type FileReaderOptions } from "./file-reader-options";
 import { type SourceFiles } from "./source-files";
 
 async function glob(pattern: string): Promise<string[]> {
@@ -30,10 +32,17 @@ async function globAll(
     return new Set(results.flat());
 }
 
+function getHandler(
+    result: Promise<Document[]> | FileReaderFactory,
+): FileReaderFactory {
+    return typeof result === "function" ? result : () => result;
+}
+
 async function getDocumentsForSource(
     context: ProcessorContext,
     src: Partial<SourceFiles>,
     index: number,
+    options: FileReaderOptions,
 ): Promise<Document[]> {
     const { transform, filter = () => true } = src;
     const include = await globAll(src.include);
@@ -62,7 +71,8 @@ async function getDocumentsForSource(
             return [];
         }
 
-        const allDocs = await src.fileReader(it, src.basePath);
+        const result = getHandler(src.fileReader(it, src.basePath));
+        const allDocs = await result(options);
         const docs = allDocs.filter(filter);
         if (transform) {
             return docs.map((it) => transform(it));
@@ -76,10 +86,11 @@ async function getDocumentsForSource(
 async function getAllDocuments(
     context: ProcessorContext,
     sourceFiles: SourceFiles[],
+    options: FileReaderOptions,
 ): Promise<Document[]> {
     const result = await Promise.all(
         sourceFiles.map((entry, index) => {
-            return getDocumentsForSource(context, entry, index);
+            return getDocumentsForSource(context, entry, index, options);
         }),
     );
     return result.flat();
@@ -88,12 +99,15 @@ async function getAllDocuments(
 /**
  * @internal
  */
-export function fileReaderProcessor(sourceFiles: SourceFiles[]): Processor {
+export function fileReaderProcessor(
+    sourceFiles: SourceFiles[],
+    options: FileReaderOptions,
+): Processor {
     return {
         stage: "generate-docs",
         name: "file-reader-processor",
         async handler(context) {
-            const result = await getAllDocuments(context, sourceFiles);
+            const result = await getAllDocuments(context, sourceFiles, options);
             context.addDocument(result);
             context.log(result.length, "documents found");
         },

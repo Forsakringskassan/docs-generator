@@ -189,7 +189,6 @@ export function parseFile(
  *
  * @public
  */
-/* istanbul ignore next */
 export async function frontMatterFileReader(
     filePath: string,
     basePath?: string,

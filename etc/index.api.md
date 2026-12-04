@@ -162,8 +162,15 @@ export interface FileInfo {
 export type FileMatcher = (filename: string, context?: string) => string;
 
 // @public
-type FileReader_2 = (filePath: string, basePath?: string) => Promise<Document_2[]>;
+type FileReader_2 = (filePath: string, basePath?: string) => Promise<Document_2[]> | FileReaderFactory;
 export { FileReader_2 as FileReader }
+
+// @public
+export type FileReaderFactory<T extends Document_2 = Document_2> = (options: FileReaderOptions) => Promise<T[]>;
+
+// @public
+export interface FileReaderOptions {
+}
 
 // @public
 export function frontMatterFileReader(filePath: string, basePath?: string): Promise<DocumentPage[]>;

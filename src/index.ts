@@ -17,6 +17,8 @@ export {
 } from "./document";
 export {
     type FileReader,
+    type FileReaderFactory,
+    type FileReaderOptions,
     type PartialFile,
     type SourceFiles,
     frontMatterFileReader,

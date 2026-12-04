@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { type Document } from "../document";
 import { type ProcessorContext } from "../processor-context";
 import { createMockDocument } from "../utils";
-import { type FileReader } from "./file-reader";
+import { type FileReader, type FileReaderFactory } from "./file-reader";
 import { fileReaderProcessor } from "./file-reader-processor";
 import { type SourceFiles } from "./source-files";
 
@@ -111,7 +111,7 @@ it("should include all documents by default", async () => {
 
     const sourceFiles: SourceFiles[] = [{ include: "*.md", fileReader }];
     const context = createMockContext();
-    const processor = fileReaderProcessor(sourceFiles);
+    const processor = fileReaderProcessor(sourceFiles, {});
     await processor.handler?.(context);
 
     expect(context.docs).toHaveLength(2);
@@ -132,7 +132,7 @@ it("should exclude documents rejected by filter", async () => {
         { include: "*.md", fileReader, filter },
     ];
     const context = createMockContext();
-    const processor = fileReaderProcessor(sourceFiles);
+    const processor = fileReaderProcessor(sourceFiles, {});
     await processor.handler?.(context);
 
     expect(context.docs).toHaveLength(1);
@@ -157,7 +157,7 @@ it("should run filter before transform", async () => {
         },
     ];
     const context = createMockContext();
-    const processor = fileReaderProcessor(sourceFiles);
+    const processor = fileReaderProcessor(sourceFiles, {});
     await processor.handler?.(context);
     expect(transform).toHaveBeenCalledTimes(1);
     expect(transform).toHaveBeenCalledWith(
@@ -165,4 +165,78 @@ it("should run filter before transform", async () => {
             name: "foo",
         }),
     );
+});
+
+it("should resolve factories with generator options before filtering and transforming", async () => {
+    expect.assertions(5);
+    vi.mocked(fs.glob).mockImplementation(() =>
+        toAsyncIterator(["foo.md"], dirent),
+    );
+    const document = createMockDocument("foo", "foo.md");
+    const factory = vi.fn<FileReaderFactory>().mockResolvedValue([document]);
+    const reader = vi.fn<FileReader>().mockReturnValue(factory);
+    const filter = vi.fn(() => true);
+    const transformed = { ...document, name: "transformed" };
+    const transform = vi.fn(() => transformed);
+    const context = createMockContext();
+    const options = {};
+    const processor = fileReaderProcessor(
+        [
+            {
+                include: "*.md",
+                basePath: "docs",
+                fileReader: reader,
+                filter,
+                transform,
+            },
+        ],
+        options,
+    );
+
+    await processor.handler?.(context);
+
+    expect(reader).toHaveBeenCalledWith("foo.md", "docs");
+    expect(factory).toHaveBeenCalledExactlyOnceWith(options);
+    expect(filter).toHaveBeenCalledWith(document, 0, [document]);
+    expect(transform).toHaveBeenCalledWith(document);
+    expect(context.docs).toEqual([transformed]);
+});
+
+it("should propagate factory failures", async () => {
+    expect.assertions(1);
+    vi.mocked(fs.glob).mockImplementation(() =>
+        toAsyncIterator(["foo.md"], dirent),
+    );
+    const error = new Error("Cannot read file");
+    const factory = vi.fn<FileReaderFactory>().mockRejectedValue(error);
+    const processor = fileReaderProcessor(
+        [{ include: "*.md", fileReader: () => factory }],
+        {},
+    );
+
+    await expect(processor.handler?.(createMockContext())).rejects.toBe(error);
+});
+
+it("should support promise-returning and factory readers together", async () => {
+    expect.assertions(2);
+    vi.mocked(fs.glob).mockImplementation(() =>
+        toAsyncIterator(["foo.md", "bar.md"], dirent),
+    );
+    const options = {};
+    const factory = vi
+        .fn<FileReaderFactory>()
+        .mockResolvedValue([createMockDocument("bar", "bar.md")]);
+    const reader: FileReader = (filename) => {
+        return filename === "foo.md" ? fileReader(filename) : factory;
+    };
+    const context = createMockContext();
+    const processor = fileReaderProcessor(
+        [{ include: "*.md", fileReader: reader }],
+        options,
+    );
+
+    await processor.handler?.(context);
+
+    expect(factory).toHaveBeenCalledExactlyOnceWith(options);
+    expect(context.docs.map((doc) => doc.name)).toEqual(["foo", "bar"]);
 });
