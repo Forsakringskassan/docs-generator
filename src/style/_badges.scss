@@ -28,6 +28,29 @@ a.docs-badge {
     }
 }
 
+:where(#docs-aside .badge) {
+    &:where(.badge--info, .badge--error, .badge--success) {
+        display: inline-block;
+        padding: 0 0.5rem;
+        border: 1px solid;
+        border-radius: 4px;
+        background-color: var(--docs-badge-status-background, Canvas);
+        color: var(--docs-text-color-default, CanvasText);
+    }
+
+    &:where(.badge--info) {
+        border-color: var(--docs-info-color);
+    }
+
+    &:where(.badge--error) {
+        border-color: var(--docs-error-color);
+    }
+
+    &:where(.badge--success) {
+        border-color: var(--docs-success-color);
+    }
+}
+
 .docs-badge-list {
     display: flex;
     flex-flow: row wrap;

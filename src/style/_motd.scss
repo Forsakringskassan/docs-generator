@@ -42,8 +42,8 @@
     }
 
     &__icon-circle {
-        color: #fff;
-        fill: var(--docs-motd-info-accent-color);
+        color: var(--docs-motd-info-background-color);
+        fill: var(--docs-motd-text-color);
     }
 
     &__icon-i {

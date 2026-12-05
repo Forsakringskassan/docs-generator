@@ -70,13 +70,27 @@
     }
 }
 
+.theme-variables td code {
+    text-wrap: wrap;
+}
+
+@media (width < 30rem) {
+    .theme-variables table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
 .preview-color {
     display: flex;
 
     &::after {
         content: " ";
         display: inline-block;
-        align-self: center;
+        align-self: flex-start;
+        box-sizing: border-box;
+        margin-block-start: calc((1lh - 1em) / 2);
+        flex-shrink: 0;
         margin-left: 1rem;
         background: var(--current-value);
         border: 1px solid #000;
