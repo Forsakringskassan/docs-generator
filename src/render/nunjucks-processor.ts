@@ -1,5 +1,6 @@
 import cliProgress from "cli-progress";
 import { type DocumentPage, isDocumentPage } from "../document";
+import { type ExampleInputs, exampleInputsState } from "../examples";
 import { type Processor } from "../processor";
 import { render } from "./render";
 import { type RenderOptions } from "./render-options";
@@ -22,6 +23,9 @@ export function nunjucksProcessor(
         stage: "render",
         name: "nunjucks-renderer",
         async handler(context) {
+            const exampleInputs: ExampleInputs = new Map();
+            context.setState(exampleInputsState, exampleInputs);
+
             function renderDocument(doc: DocumentPage): Promise<string | null> {
                 return render(doc, context.docs, {
                     ...options,
@@ -36,6 +40,16 @@ export function nunjucksProcessor(
                     linkResolvers: options.linkResolvers,
                     addResource(dst, src) {
                         context.addResource(dst, src);
+                    },
+                    addCompileResult({ sourceFile, inputs }) {
+                        const existing = exampleInputs.get(sourceFile);
+                        if (existing) {
+                            for (const it of inputs) {
+                                existing.add(it);
+                            }
+                        } else {
+                            exampleInputs.set(sourceFile, new Set(inputs));
+                        }
                     },
                 });
             }

@@ -9,6 +9,7 @@ import {
     isDocumentPage,
     isDocumentPartial,
 } from "../document";
+import { type ExampleInputs, exampleInputsState } from "../examples";
 import { type PartialFile, type SourceFiles } from "../file-reader";
 import { type Manifest } from "../manifest";
 import { type Processor, type ProcessorOptions } from "../processor";
@@ -117,12 +118,26 @@ function commonPath(a: string, b: string): string {
     return common.join(path.sep);
 }
 
+function isNodeModule(filePath: string): boolean {
+    return filePath.split(/[/\\]/).includes("node_modules");
+}
+
 /**
- * Get all source files used by an example. Inline examples do not have any
- * source files.
+ * Get all source files used by an example, i.e. the example itself and all
+ * local files it imports (directly or indirectly). Inline examples do not have
+ * any source files.
  */
-function getExampleSources(example: ManifestExample): string[] {
-    return example.src ? [example.src] : [];
+function getExampleSources(
+    example: ManifestExample,
+    exampleInputs: ExampleInputs,
+): string[] {
+    const { src } = example;
+    if (!src) {
+        return [];
+    }
+    const inputs = exampleInputs.get(src) ?? [];
+    const local = Array.from(inputs).filter((it) => !isNodeModule(it));
+    return [src, ...local];
 }
 
 function getDestination(src: string, outputFolder: string): string {
@@ -160,21 +175,27 @@ async function copyAllFiles(files: Map<string, string>): Promise<void> {
 }
 
 /**
- * Copies all example source files. Each file is copied once even if used by
- * multiple examples or pages, as concurrent copies to the same destination
- * fail with `EBUSY` on Windows.
+ * Copies all example source files, including all local files imported by the
+ * examples. Each file is copied once even if used by multiple examples or
+ * pages, as concurrent copies to the same destination fail with `EBUSY` on
+ * Windows.
  *
  * @internal
+ * Files used by each compiled example are read from `options.exampleInputs`
+ * (keyed by example source file), any file in `node_modules` is ignored.
+ *
+ * @param pages - Pages from the manifest.
  */
 export async function extractExamples(
     pages: ManifestPage[],
-    options: { outputFolder: string },
+    options: { outputFolder: string; exampleInputs?: ExampleInputs },
 ): Promise<void> {
-    const { outputFolder } = options;
+    const { outputFolder, exampleInputs = new Map<string, Set<string>>() } =
+        options;
     const uniqueFiles = new Set(
         pages
             .flatMap((page) => page.examples)
-            .flatMap((example) => getExampleSources(example)),
+            .flatMap((example) => getExampleSources(example, exampleInputs)),
     );
     const files = new Map(
         Array.from(uniqueFiles, (src) => {
@@ -476,7 +497,12 @@ export function extractMarkdownProcessor(
             await extractDocuments(context.docs, partials, { outputFolder });
             await extractPartials(partials, { outputFolder });
             await extractLinks(context.docs, { outputFolder });
-            await extractExamples(manifest.pages, { outputFolder });
+            const exampleInputs =
+                context.getState(exampleInputsState) ?? undefined;
+            await extractExamples(manifest.pages, {
+                outputFolder,
+                exampleInputs,
+            });
 
             /* write an index for programmatical usage */
             const metadata = (await metadataFn?.()) ?? null;

@@ -243,6 +243,9 @@ describe("extractExamples()", () => {
         vol.fromJSON({
             "/project/src/shared.vue": "shared",
             "/project/src/other.vue": "other",
+            "/project/src/use-foo.ts": "use-foo",
+            "/project/src/foo.ts": "foo",
+            "/project/node_modules/vue/index.js": "vue",
         });
     });
 
@@ -289,5 +292,42 @@ describe("extractExamples()", () => {
         await expect(
             fs.promises.readFile("/project/dist/files/src/other.vue", "utf8"),
         ).resolves.toBe("other");
+    });
+
+    it("should copy all local inputs used by an example", async () => {
+        expect.assertions(2);
+        const shared = "/project/src/shared.vue";
+        const other = "/project/src/other.vue";
+        const page = createPage([shared, other]);
+        const exampleInputs = new Map([
+            [
+                shared,
+                new Set([
+                    shared,
+                    "/project/src/use-foo.ts",
+                    "/project/src/foo.ts",
+                    "/project/node_modules/vue/index.js",
+                ]),
+            ],
+        ]);
+
+        await extractExamples([page], {
+            outputFolder: "/project/dist",
+            exampleInputs,
+        });
+
+        /* `other` has no inputs but should still be copied, `node_modules` should be ignored */
+        const files = Object.keys(vol.toJSON("/project/dist")).toSorted(
+            (a, b) => a.localeCompare(b),
+        );
+        expect(files).toEqual([
+            "/project/dist/files/src/foo.ts",
+            "/project/dist/files/src/other.vue",
+            "/project/dist/files/src/shared.vue",
+            "/project/dist/files/src/use-foo.ts",
+        ]);
+        await expect(
+            fs.promises.readFile("/project/dist/files/src/foo.ts", "utf8"),
+        ).resolves.toBe("foo");
     });
 });

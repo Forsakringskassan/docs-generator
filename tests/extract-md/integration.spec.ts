@@ -71,7 +71,10 @@ it("should generate files", async () => {
           │   │   ├── with-example.md
           │   │   └── with-partial.md
           │   └── src
-          │       └── AwesomeExample.vue
+          │       ├── AwesomeExample.vue
+          │       ├── bar.ts
+          │       ├── foo.ts
+          │       └── use-foo.ts
           ├── index.d.mts
           ├── index.mjs
           ├── links.json

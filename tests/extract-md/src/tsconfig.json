@@ -1,0 +1,9 @@
+{
+    "extends": ["@tsconfig/recommended", "@tsconfig/strictest"],
+    "compilerOptions": {
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "noEmit": true
+    },
+    "include": ["./**/*.ts"]
+}

@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
+import path from "node:path";
 import { parentPort } from "node:worker_threads";
 import { version } from "vue";
 import { type Plugin, build as esbuild } from "esbuild";
-import { virtualEntryPlugin } from "../esbuild";
+import { typeDependenciesPlugin, virtualEntryPlugin } from "../esbuild";
 import { tsconfigPath as tsconfig } from "../tsconfig-path";
 import { type ExampleCompileTask } from "./example-task";
 import { vuePlugin as Vue3Plugin } from "plugin-vue3";
@@ -83,6 +84,7 @@ async function compileExample(
     ];
     const virtualEntries = { [virtualEntryPoint(task)]: task.sourcecode };
     const iconLib = process.env.DOCS_ICON_LIB ?? "@fkui/icon-lib-default";
+    const typeDependencies = new Set<string>();
     const { metafile } = await esbuild({
         entryPoints,
         outdir,
@@ -96,9 +98,21 @@ async function compileExample(
             "process.env.NODE_ENV": JSON.stringify("development"),
             "process.env.DOCS_ICON_LIB": JSON.stringify(iconLib),
         },
-        plugins: [virtualEntryPlugin(virtualEntries), VuePlugin()],
+        plugins: [
+            /* must be first so it sees all files before they are loaded */
+            typeDependenciesPlugin(typeDependencies, virtualEntries),
+            virtualEntryPlugin(virtualEntries),
+            VuePlugin(),
+        ],
     });
-    const inputs = new Set(Object.keys(metafile.inputs).filter(existsSync));
+    /* type-only imports are erased by esbuild and never show up in the
+     * metafile, they are collected separately by the plugin */
+    const typeInputs = Array.from(typeDependencies, (it) =>
+        path.relative(process.cwd(), it),
+    );
+    const inputs = new Set(
+        [...Object.keys(metafile.inputs), ...typeInputs].filter(existsSync),
+    );
     inputs.add(task.sourceFile);
     return { ...task, inputs };
 }
