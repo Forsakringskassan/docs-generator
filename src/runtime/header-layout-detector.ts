@@ -134,31 +134,7 @@ function checkLayout(nav: HTMLElement): void {
     setMenuItemVisibility(menuItems, topnavFit);
 }
 
-async function loadHeaderFonts(header: Element): Promise<void> {
-    const fonts = new Map<string, string>();
-    const walker = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const text = node.textContent?.trim();
-        const element = node.parentElement;
-        if (!text || !element?.getClientRects().length) {
-            continue;
-        }
-
-        const style = getComputedStyle(element);
-        const font =
-            style.font ||
-            `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-        fonts.set(font, (fonts.get(font) ?? "") + text);
-    }
-
-    // Include the actual labels for fonts split into Unicode ranges.
-    // If a font fails, measure with the browser's fallback.
-    await Promise.allSettled(
-        Array.from(fonts, ([font, text]) => document.fonts.load(font, text)),
-    );
-}
-
-/** Measures the header on initial layout, resize and navigation. */
+/** Measures the header on initial layout, font load, resize and navigation. */
 export function headerLayoutDetector(): void {
     function updateLayout(): void {
         const currentNav = document.querySelector<HTMLElement>("#docs-topnav");
@@ -167,14 +143,13 @@ export function headerLayoutDetector(): void {
         }
     }
 
-    const header = document.querySelector(".docs-page-header");
-    if (!header) {
+    if (!document.querySelector(".docs-page-header")) {
         return;
     }
-    void loadHeaderFonts(header).then(() => {
-        updateLayout();
-        document.documentElement.classList.remove("loading");
-        new ResizeObserver(updateLayout).observe(document.body);
-        window.addEventListener("docs:navigation", updateLayout);
-    });
+
+    updateLayout();
+    document.documentElement.classList.remove("loading");
+    void document.fonts.ready.then(updateLayout);
+    new ResizeObserver(updateLayout).observe(document.body);
+    window.addEventListener("docs:navigation", updateLayout);
 }
