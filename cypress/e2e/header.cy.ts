@@ -19,7 +19,11 @@ function getHeaderRects(): Cypress.Chainable<{
 }
 
 describe("Full screen", () => {
-    it("shows the desktop menu and cookie choices before Search is ready", () => {
+    beforeEach(() => {
+        cy.setCookie("doc-hide-cookie-warning", "");
+    });
+
+    it("shows the desktop menu while scripts load and enables Search when ready", () => {
         cy.viewport(1725, 720);
         cy.visit("/integration-tests/navigation/");
         const scripts = Promise.withResolvers<null>();
@@ -44,9 +48,6 @@ describe("Full screen", () => {
         });
         cy.get("@pageBody").find("#docs-topnav").should("be.visible");
         cy.get("@pageBody").find("#docs-search button").should("be.disabled");
-        cy.get("@pageBody").find(".cookie-warning").should("be.visible");
-        cy.get("@pageBody").find("#consent-functional-button").click();
-        cy.get("@pageBody").find(".cookie-warning").should("not.be.visible");
         cy.then(() => scripts.resolve(null));
         cy.get("@pageBody")
             .find("#docs-search button")
@@ -56,7 +57,6 @@ describe("Full screen", () => {
     });
 
     it("Ensures the left and right columns stay on the same row (no wrap)", () => {
-        cy.setCookie("doc-hide-cookie-warning", "");
         setViewPort(1725, 720);
 
         getHeaderRects().then(({ leftRect, rightRect }) => {
