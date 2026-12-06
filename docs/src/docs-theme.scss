@@ -7,6 +7,10 @@
 @use "@forsakringskassan/docs-generator/theme/fkui";
 @use "@forsakringskassan/docs-live-example/dist/main.css";
 
+:root {
+    @include theme-default.light;
+}
+
 .mermaid p {
     margin-bottom: 0;
 }
