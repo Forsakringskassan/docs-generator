@@ -8517,7 +8517,7 @@ main #docs-aside dd {
 
 .user-background {
   color-scheme: light dark;
-  color: var(--docs-text-color-default, CanvasText);
+  color: CanvasText;
   background: repeating-conic-gradient(Canvas 0 90deg, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)) 0 180deg) 0 0/20px 20px round;
 }
 
