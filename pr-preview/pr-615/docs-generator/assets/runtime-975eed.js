@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// ../../dist/runtime-internal.mjs
+// dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -18267,7 +18267,7 @@ var updateSiteConfig;
 var getSiteConfig;
 var setConfig;
 var getConfig;
-var sanitize;
+var sanitize2;
 var addDirective;
 var reset;
 var ConfigWarning;
@@ -23493,7 +23493,7 @@ var init_chunk_QDWOWVBQ = __esm({
       let cfg = assignWithDepth_default({}, siteCfg);
       let sumOfDirectives = {};
       for (const d3 of _directives) {
-        sanitize(d3);
+        sanitize2(d3);
         sumOfDirectives = assignWithDepth_default(sumOfDirectives, d3);
       }
       cfg = assignWithDepth_default(cfg, sumOfDirectives);
@@ -23546,7 +23546,7 @@ var init_chunk_QDWOWVBQ = __esm({
     getConfig = /* @__PURE__ */ __name(() => {
       return assignWithDepth_default({}, currentConfig);
     }, "getConfig");
-    sanitize = /* @__PURE__ */ __name((options2) => {
+    sanitize2 = /* @__PURE__ */ __name((options2) => {
       if (!options2) {
         return;
       }
@@ -23566,7 +23566,7 @@ var init_chunk_QDWOWVBQ = __esm({
           delete options2[key];
         }
         if (typeof options2[key] === "object") {
-          sanitize(options2[key]);
+          sanitize2(options2[key]);
         }
       });
     }, "sanitize");
@@ -160416,7 +160416,7 @@ function resolveRenderedOrthogonalCrossings(edges3, nodeByIdMap) {
       secondNeighbors.add(pair.first);
       neighbors.set(pair.second, secondNeighbors);
     }
-    const components3 = [];
+    const components4 = [];
     const seen = /* @__PURE__ */ new Set();
     for (const edge of snapshot3.edges) {
       if (seen.has(edge)) {
@@ -160437,10 +160437,10 @@ function resolveRenderedOrthogonalCrossings(edges3, nodeByIdMap) {
       }
       component2.sort((a3, b11) => (edgeIndex.get(a3) ?? 0) - (edgeIndex.get(b11) ?? 0));
       if (component2.length > 1) {
-        components3.push(component2);
+        components4.push(component2);
       }
     }
-    return components3;
+    return components4;
   }, "crossingComponents");
   const endpointIdsFor = /* @__PURE__ */ __name((edge) => [edge.start, edge.end].filter(
     (id38) => Boolean(id38)
@@ -184338,10 +184338,10 @@ var init_cytoscape_esm = __esm({
           });
           return component2;
         };
-        var components3 = [constructComponent(partition1), constructComponent(partition2)];
+        var components4 = [constructComponent(partition1), constructComponent(partition2)];
         var ret = {
           cut,
-          components: components3,
+          components: components4,
           // n.b. partitions are included to be compatible with the old api spec
           // (could be removed in a future major version)
           partition1,
@@ -186944,7 +186944,7 @@ var init_cytoscape_esm = __esm({
       var nodes5 = {};
       var id38 = 0;
       var edgeCount2 = 0;
-      var components3 = [];
+      var components4 = [];
       var stack = [];
       var visitedEdges = {};
       var buildComponent = function buildComponent2(x6, y6) {
@@ -186972,7 +186972,7 @@ var init_cytoscape_esm = __esm({
             }
           });
         });
-        components3.push(component2);
+        components4.push(component2);
       };
       var _biconnectedSearch = function biconnectedSearch(root4, currentNode, parent4) {
         if (root4 === parent4) edgeCount2 += 1;
@@ -186983,7 +186983,7 @@ var init_cytoscape_esm = __esm({
         };
         var edges3 = eles.getElementById(currentNode).connectedEdges().intersection(eles);
         if (edges3.size() === 0) {
-          components3.push(eles.spawn(eles.getElementById(currentNode)));
+          components4.push(eles.spawn(eles.getElementById(currentNode)));
         } else {
           var sourceId, targetId, otherNodeId, edgeId;
           edges3.forEach(function(edge) {
@@ -187031,7 +187031,7 @@ var init_cytoscape_esm = __esm({
       });
       return {
         cut: eles.spawn(cutVertices),
-        components: components3
+        components: components4
       };
     };
     hopcroftTarjanBiconnected$1 = {
@@ -187044,7 +187044,7 @@ var init_cytoscape_esm = __esm({
       var eles = this;
       var nodes5 = {};
       var index2 = 0;
-      var components3 = [];
+      var components4 = [];
       var stack = [];
       var cut = eles.spawn(eles);
       var _stronglyConnectedSearch = function stronglyConnectedSearch(sourceNodeId) {
@@ -187079,7 +187079,7 @@ var init_cytoscape_esm = __esm({
           }
           var componentEdges = componentNodes.edgesWith(componentNodes);
           var component2 = componentNodes.merge(componentEdges);
-          components3.push(component2);
+          components4.push(component2);
           cut = cut.difference(component2);
         }
       };
@@ -187093,7 +187093,7 @@ var init_cytoscape_esm = __esm({
       });
       return {
         cut,
-        components: components3
+        components: components4
       };
     };
     tarjanStronglyConnected$1 = {
@@ -192314,12 +192314,12 @@ var init_cytoscape_esm = __esm({
       }), "codirectedEdges")
     });
     extend2(elesfn$2, {
-      components: function components2(root4) {
+      components: function components3(root4) {
         var self2 = this;
         var cy = self2.cy();
         var visited = cy.collection();
         var unvisited = root4 == null ? self2.nodes() : root4.nodes();
-        var components3 = [];
+        var components4 = [];
         if (root4 != null && unvisited.empty()) {
           unvisited = root4.sources();
         }
@@ -192333,7 +192333,7 @@ var init_cytoscape_esm = __esm({
         }
         var _loop = function _loop2() {
           var cmpt = cy.collection();
-          components3.push(cmpt);
+          components4.push(cmpt);
           var root5 = unvisited[0];
           visitInComponent(root5, cmpt);
           self2.bfs({
@@ -192354,7 +192354,7 @@ var init_cytoscape_esm = __esm({
         do {
           _loop();
         } while (unvisited.length > 0);
-        return components3;
+        return components4;
       },
       component: function component() {
         var ele = this[0];
@@ -197568,17 +197568,17 @@ var init_cytoscape_esm = __esm({
         if (directed) {
           roots = nodes5.roots();
         } else {
-          var components3 = eles.components();
+          var components4 = eles.components();
           roots = cy.collection();
           var _loop = function _loop2() {
-            var comp = components3[_i6];
+            var comp = components4[_i6];
             var maxDegree = comp.maxDegree(false);
             var compRoots = comp.filter(function(ele2) {
               return ele2.degree(false) === maxDegree;
             });
             roots = roots.add(compRoots);
           };
-          for (var _i6 = 0; _i6 < components3.length; _i6++) {
+          for (var _i6 = 0; _i6 < components4.length; _i6++) {
             _loop();
           }
         }
@@ -198294,10 +198294,10 @@ var init_cytoscape_esm = __esm({
         clientHeight: bb.h,
         boundingBox: bb
       };
-      var components3 = options2.eles.components();
+      var components4 = options2.eles.components();
       var id2cmptId = {};
-      for (var i4 = 0; i4 < components3.length; i4++) {
-        var component2 = components3[i4];
+      for (var i4 = 0; i4 < components4.length; i4++) {
+        var component2 = components4[i4];
         for (var j3 = 0; j3 < component2.length; j3++) {
           var node2 = component2[j3];
           id2cmptId[node2.id()] = i4;
@@ -198796,16 +198796,16 @@ var init_cytoscape_esm = __esm({
     };
     separateComponents = function separateComponents2(layoutInfo, options2) {
       var nodes5 = layoutInfo.layoutNodes;
-      var components3 = [];
+      var components4 = [];
       for (var i4 = 0; i4 < nodes5.length; i4++) {
         var node2 = nodes5[i4];
         var cid = node2.cmptId;
-        var component2 = components3[cid] = components3[cid] || [];
+        var component2 = components4[cid] = components4[cid] || [];
         component2.push(node2);
       }
       var totalA = 0;
-      for (var i4 = 0; i4 < components3.length; i4++) {
-        var c4 = components3[i4];
+      for (var i4 = 0; i4 < components4.length; i4++) {
+        var c4 = components4[i4];
         if (!c4) {
           continue;
         }
@@ -198824,7 +198824,7 @@ var init_cytoscape_esm = __esm({
         c4.h = c4.y2 - c4.y1;
         totalA += c4.w * c4.h;
       }
-      components3.sort(function(c1, c22) {
+      components4.sort(function(c1, c22) {
         return c22.w * c22.h - c1.w * c1.h;
       });
       var x6 = 0;
@@ -198832,8 +198832,8 @@ var init_cytoscape_esm = __esm({
       var usedW = 0;
       var rowH = 0;
       var maxRowW = Math.sqrt(totalA) * layoutInfo.clientWidth / layoutInfo.clientHeight;
-      for (var i4 = 0; i4 < components3.length; i4++) {
-        var c4 = components3[i4];
+      for (var i4 = 0; i4 < components4.length; i4++) {
+        var c4 = components4[i4];
         if (!c4) {
           continue;
         }
@@ -217388,7 +217388,7 @@ ${elementFontStyles()}
 });
 function stripPrototypeKeys(value3) {
   const copies = /* @__PURE__ */ new WeakMap();
-  function sanitize2(value22) {
+  function sanitize3(value22) {
     if (value22 === null || typeof value22 !== "object") {
       return value22;
     }
@@ -217400,7 +217400,7 @@ function stripPrototypeKeys(value3) {
       const clean2 = new Array(value22.length);
       copies.set(value22, clean2);
       value22.forEach((entry, index2) => {
-        clean2[index2] = sanitize2(entry);
+        clean2[index2] = sanitize3(entry);
       });
       return clean2;
     }
@@ -217410,12 +217410,12 @@ function stripPrototypeKeys(value3) {
       if (key === "__proto__" || key === "constructor" || key === "prototype") {
         continue;
       }
-      clean[key] = sanitize2(value22[key]);
+      clean[key] = sanitize3(value22[key]);
     }
     return clean;
   }
-  __name(sanitize2, "sanitize");
-  return sanitize2(value3);
+  __name(sanitize3, "sanitize");
+  return sanitize3(value3);
 }
 var init_chunk_KTR4FSNJ = __esm({
   "node_modules/mermaid/dist/chunks/mermaid.core/chunk-KTR4FSNJ.mjs"() {
@@ -290004,19 +290004,19 @@ var require_cose_base2 = __commonJS({
                         }
                       });
                       var constructComponents = function constructComponents2(graph, fixedNodes) {
-                        var components3 = [];
+                        var components4 = [];
                         var isFixed = [];
                         var queue = new LinkedList();
                         var visited = /* @__PURE__ */ new Set();
                         var count2 = 0;
                         graph.forEach(function(value3, key) {
                           if (!visited.has(key)) {
-                            components3[count2] = [];
+                            components4[count2] = [];
                             isFixed[count2] = false;
                             var currentNode = key;
                             queue.push(currentNode);
                             visited.add(currentNode);
-                            components3[count2].push(currentNode);
+                            components4[count2].push(currentNode);
                             while (queue.length != 0) {
                               currentNode = queue.shift();
                               if (fixedNodes.has(currentNode)) {
@@ -290027,14 +290027,14 @@ var require_cose_base2 = __commonJS({
                                 if (!visited.has(neighbor)) {
                                   queue.push(neighbor);
                                   visited.add(neighbor);
-                                  components3[count2].push(neighbor);
+                                  components4[count2].push(neighbor);
                                 }
                               });
                             }
                             count2++;
                           }
                         });
-                        return { components: components3, isFixed };
+                        return { components: components4, isFixed };
                       };
                       var resultOnHorizontal = constructComponents(subGraphOnHorizontal, self2.fixedNodesOnHorizontal);
                       this.componentsOnHorizontal = resultOnHorizontal.components;
@@ -291486,17 +291486,17 @@ var require_cose_base2 = __commonJS({
                     }
                   };
                   var findComponents = function findComponents2(graph) {
-                    var components4 = [];
+                    var components5 = [];
                     var queue = new LinkedList();
                     var visited = /* @__PURE__ */ new Set();
                     var count2 = 0;
                     graph.forEach(function(value3, key) {
                       if (!visited.has(key)) {
-                        components4[count2] = [];
+                        components5[count2] = [];
                         var _currentNode = key;
                         queue.push(_currentNode);
                         visited.add(_currentNode);
-                        components4[count2].push(_currentNode);
+                        components5[count2].push(_currentNode);
                         while (queue.length != 0) {
                           _currentNode = queue.shift();
                           var neighbors = graph.get(_currentNode);
@@ -291504,14 +291504,14 @@ var require_cose_base2 = __commonJS({
                             if (!visited.has(neighbor.id)) {
                               queue.push(neighbor.id);
                               visited.add(neighbor.id);
-                              components4[count2].push(neighbor.id);
+                              components5[count2].push(neighbor.id);
                             }
                           });
                         }
                         count2++;
                       }
                     });
-                    return components4;
+                    return components5;
                   };
                   var dagToUndirected = function dagToUndirected2(dag2) {
                     var undirected = /* @__PURE__ */ new Map();
@@ -291545,7 +291545,7 @@ var require_cose_base2 = __commonJS({
                   var fixedNodes = /* @__PURE__ */ new Set();
                   var dag = /* @__PURE__ */ new Map();
                   var dagUndirected = /* @__PURE__ */ new Map();
-                  var components3 = [];
+                  var components4 = [];
                   if (constraints.fixedNodeConstraint) {
                     constraints.fixedNodeConstraint.forEach(function(nodeData2) {
                       fixedNodes.add(nodeData2.nodeId);
@@ -291574,7 +291574,7 @@ var require_cose_base2 = __commonJS({
                       }
                     });
                     dagUndirected = dagToUndirected(dag);
-                    components3 = findComponents(dagUndirected);
+                    components4 = findComponents(dagUndirected);
                   }
                   if (CoSEConstants.TRANSFORM_ON_CONSTRAINT_HANDLING) {
                     if (constraints.fixedNodeConstraint && constraints.fixedNodeConstraint.length > 1) {
@@ -291641,9 +291641,9 @@ var require_cose_base2 = __commonJS({
                     } else if (constraints.relativePlacementConstraint) {
                       var largestComponentSize = 0;
                       var largestComponentIndex = 0;
-                      for (var _i6 = 0; _i6 < components3.length; _i6++) {
-                        if (components3[_i6].length > largestComponentSize) {
-                          largestComponentSize = components3[_i6].length;
+                      for (var _i6 = 0; _i6 < components4.length; _i6++) {
+                        if (components4[_i6].length > largestComponentSize) {
+                          largestComponentSize = components4[_i6].length;
                           largestComponentIndex = _i6;
                         }
                       }
@@ -291655,7 +291655,7 @@ var require_cose_base2 = __commonJS({
                         var subGraphOnHorizontal = /* @__PURE__ */ new Map();
                         var subGraphOnVertical = /* @__PURE__ */ new Map();
                         var constraintsInlargestComponent = [];
-                        components3[largestComponentIndex].forEach(function(nodeId) {
+                        components4[largestComponentIndex].forEach(function(nodeId) {
                           dag.get(nodeId).forEach(function(adjacent) {
                             if (adjacent.direction == "horizontal") {
                               if (subGraphOnHorizontal.has(nodeId)) {
@@ -291684,7 +291684,7 @@ var require_cose_base2 = __commonJS({
                         reflectionType = false;
                         var positionMapHorizontal = findAppropriatePositionForRelativePlacement(subGraphOnHorizontal, "horizontal");
                         var positionMapVertical = findAppropriatePositionForRelativePlacement(subGraphOnVertical, "vertical");
-                        components3[largestComponentIndex].forEach(function(nodeId, i5) {
+                        components4[largestComponentIndex].forEach(function(nodeId, i5) {
                           sourceMatrix[i5] = [xCoords[nodeIndexes.get(nodeId)], yCoords[nodeIndexes.get(nodeId)]];
                           targetMatrix[i5] = [];
                           if (positionMapHorizontal.has(nodeId)) {
@@ -292140,10 +292140,10 @@ var require_cytoscape_fcose = __commonJS({
                   var isConnected = false;
                   var count2 = 1;
                   var nodesConnectedToDummy = [];
-                  var components3 = [];
+                  var components4 = [];
                   var _loop = function _loop2() {
                     var cmpt = cy.collection();
-                    components3.push(cmpt);
+                    components4.push(cmpt);
                     var currentNode = topMostNodes[0];
                     var childrenOfCurrentNode = cy.collection();
                     childrenOfCurrentNode.merge(currentNode).merge(currentNode.descendants().intersection(eles));
@@ -292218,7 +292218,7 @@ var require_cytoscape_fcose = __commonJS({
                       dummyNodes.set("dummy" + (dummyNodes.size + 1), nodesConnectedToDummy);
                     }
                   }
-                  return components3;
+                  return components4;
                 };
                 auxiliary.relocateComponent = function(originalCenter, componentResult, options2) {
                   if (!options2.fixedNodeConstraint) {
@@ -292668,7 +292668,7 @@ var require_cytoscape_fcose = __commonJS({
                       var xCoords = void 0;
                       var yCoords = void 0;
                       var coseResult = [];
-                      var components3 = void 0;
+                      var components4 = void 0;
                       var componentCenters = [];
                       if (options2.fixedNodeConstraint && (!Array.isArray(options2.fixedNodeConstraint) || options2.fixedNodeConstraint.length == 0)) {
                         options2.fixedNodeConstraint = void 0;
@@ -292712,13 +292712,13 @@ var require_cytoscape_fcose = __commonJS({
                           }
                         } else {
                           var topMostNodes = aux.getTopMostNodes(options2.eles.nodes());
-                          components3 = aux.connectComponents(cy, options2.eles, topMostNodes);
-                          components3.forEach(function(component2) {
+                          components4 = aux.connectComponents(cy, options2.eles, topMostNodes);
+                          components4.forEach(function(component2) {
                             var boundingBox4 = component2.boundingBox();
                             componentCenters.push({ x: boundingBox4.x1 + boundingBox4.w / 2, y: boundingBox4.y1 + boundingBox4.h / 2 });
                           });
                           if (options2.randomize) {
-                            components3.forEach(function(component2) {
+                            components4.forEach(function(component2) {
                               options2.eles = component2;
                               spectralResult.push(spectralLayout(options2));
                             });
@@ -292732,7 +292732,7 @@ var require_cytoscape_fcose = __commonJS({
                               var count2 = 0;
                               var tempSpectralResult = { nodeIndexes, xCoords: _xCoords, yCoords: _yCoords };
                               var indexesToBeDeleted = [];
-                              components3.forEach(function(component2, index2) {
+                              components4.forEach(function(component2, index2) {
                                 if (component2.edges().length == 0) {
                                   component2.nodes().forEach(function(node2, i5) {
                                     toBeTiledNodes.merge(component2.nodes()[i5]);
@@ -292748,33 +292748,33 @@ var require_cytoscape_fcose = __commonJS({
                               if (toBeTiledNodes.length > 1) {
                                 var _boundingBox = toBeTiledNodes.boundingBox();
                                 componentCenters.push({ x: _boundingBox.x1 + _boundingBox.w / 2, y: _boundingBox.y1 + _boundingBox.h / 2 });
-                                components3.push(toBeTiledNodes);
+                                components4.push(toBeTiledNodes);
                                 spectralResult.push(tempSpectralResult);
                                 for (var i4 = indexesToBeDeleted.length - 1; i4 >= 0; i4--) {
-                                  components3.splice(indexesToBeDeleted[i4], 1);
+                                  components4.splice(indexesToBeDeleted[i4], 1);
                                   spectralResult.splice(indexesToBeDeleted[i4], 1);
                                   componentCenters.splice(indexesToBeDeleted[i4], 1);
                                 }
                                 ;
                               }
                             }
-                            components3.forEach(function(component2, index2) {
+                            components4.forEach(function(component2, index2) {
                               options2.eles = component2;
                               coseResult.push(coseLayout(options2, spectralResult[index2]));
                               aux.relocateComponent(componentCenters[index2], coseResult[index2], options2);
                             });
                           } else {
-                            components3.forEach(function(component2, index2) {
+                            components4.forEach(function(component2, index2) {
                               aux.relocateComponent(componentCenters[index2], spectralResult[index2], options2);
                             });
                           }
                           var componentsEvaluated = /* @__PURE__ */ new Set();
-                          if (components3.length > 1) {
+                          if (components4.length > 1) {
                             var subgraphs = [];
                             var hiddenEles = eles.filter(function(ele) {
                               return ele.css("display") == "none";
                             });
-                            components3.forEach(function(component2, index2) {
+                            components4.forEach(function(component2, index2) {
                               var nodeIndexes2 = void 0;
                               if (options2.quality == "draft") {
                                 nodeIndexes2 = spectralResult[index2].nodeIndexes;
@@ -306847,13 +306847,13 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
     }, "getCompiledStyles");
     escapeJsonPointerPart = /* @__PURE__ */ __name((part) => part.replaceAll("~", "~0").replaceAll("/", "~1"), "escapeJsonPointerPart");
     displayJsonScalar = /* @__PURE__ */ __name((value3) => typeof value3 === "string" ? value3 : value3 === null ? "null" : String(value3), "displayJsonScalar");
-    flattenJsonRows = /* @__PURE__ */ __name((value3, propertyOrder, sanitize2 = (cell) => cell) => {
+    flattenJsonRows = /* @__PURE__ */ __name((value3, propertyOrder, sanitize3 = (cell) => cell) => {
       const rows = [];
       const append3 = /* @__PURE__ */ __name((key, accessibleKey, cellValue) => {
         rows.push({
-          key: sanitize2(key),
-          accessibleKey: sanitize2(accessibleKey),
-          value: sanitize2(cellValue)
+          key: sanitize3(key),
+          accessibleKey: sanitize3(accessibleKey),
+          value: sanitize3(cellValue)
         });
       }, "append");
       const visit = /* @__PURE__ */ __name((current, path4, pointer) => {
@@ -306968,8 +306968,8 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
         ...state4.config,
         ...globalConfig.usecase
       };
-      const sanitize2 = /* @__PURE__ */ __name((value3) => sanitizeText(value3, globalConfig), "sanitize");
-      const endpointLabel = /* @__PURE__ */ __name((id38) => sanitize2(
+      const sanitize3 = /* @__PURE__ */ __name((value3) => sanitizeText(value3, globalConfig), "sanitize");
+      const endpointLabel = /* @__PURE__ */ __name((id38) => sanitize3(
         state4.actors.get(id38)?.label ?? state4.useCases.get(id38)?.label ?? state4.jsonNodes.get(id38)?.id ?? state4.notes.get(id38)?.label ?? id38
       ), "endpointLabel");
       const nodes5 = [];
@@ -306979,7 +306979,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
       for (const actor of state4.actors.values()) {
         nodes5.push({
           id: actor.id,
-          label: sanitize2(actor.label),
+          label: sanitize3(actor.label),
           labelType: actor.labelType,
           shape: actorShape(actor),
           isGroup: false,
@@ -306998,14 +306998,14 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           actorType: actor.type,
           business: actor.business,
           ...actor.icon ? { icon: actor.icon } : {},
-          ...actor.stereotype ? { stereotype: sanitize2(actor.stereotype) } : {},
+          ...actor.stereotype ? { stereotype: sanitize3(actor.stereotype) } : {},
           ...actor.parentId ? { parentId: actor.parentId } : {}
         });
       }
       for (const useCase of state4.useCases.values()) {
         nodes5.push({
           id: useCase.id,
-          label: sanitize2(useCase.label),
+          label: sanitize3(useCase.label),
           labelType: useCase.labelType,
           shape: useCaseShape(useCase),
           isGroup: false,
@@ -307022,14 +307022,14 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssStyles: [...useCase.styles],
           cssCompiledStyles: getCompiledStyles(useCase.classes),
           business: useCase.business,
-          ...useCase.stereotype ? { stereotype: sanitize2(useCase.stereotype) } : {},
+          ...useCase.stereotype ? { stereotype: sanitize3(useCase.stereotype) } : {},
           ...useCase.parentId ? { parentId: useCase.parentId } : {}
         });
       }
       for (const note2 of state4.notes.values()) {
         nodes5.push({
           id: note2.id,
-          label: sanitize2(note2.label),
+          label: sanitize3(note2.label),
           labelType: note2.labelType,
           shape: "note",
           isGroup: false,
@@ -307039,7 +307039,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssStyles: [],
           cssCompiledStyles: getCompiledStyles([]),
           noteTarget: note2.target,
-          noteTargetLabel: sanitize2(
+          noteTargetLabel: sanitize3(
             state4.actors.get(note2.target)?.label ?? state4.useCases.get(note2.target)?.label ?? state4.jsonNodes.get(note2.target)?.id ?? note2.target
           )
         });
@@ -307047,7 +307047,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
       for (const json3 of state4.jsonNodes.values()) {
         nodes5.push({
           id: json3.id,
-          label: sanitize2(json3.id),
+          label: sanitize3(json3.id),
           labelType: "text",
           shape: "usecaseJsonTable",
           isGroup: false,
@@ -307056,13 +307056,13 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           cssClasses: classNames("default", "usecase-json-table", ...json3.classes),
           cssStyles: [...json3.styles],
           cssCompiledStyles: getCompiledStyles(json3.classes),
-          jsonRows: flattenJsonRows(json3.value, json3.propertyOrder, sanitize2)
+          jsonRows: flattenJsonRows(json3.value, json3.propertyOrder, sanitize3)
         });
       }
       for (const boundary of state4.systemBoundaries.values()) {
         nodes5.push({
           id: boundary.id,
-          label: sanitize2(boundary.label),
+          label: sanitize3(boundary.label),
           labelType: boundary.labelType,
           shape: "usecaseSystemBoundary",
           isGroup: true,
@@ -307094,7 +307094,7 @@ var init_usecaseDiagram_RDK6N6HP = __esm({
           relationshipType: relationship.type,
           internal: false,
           ...visual,
-          ...rawLabel !== void 0 ? { label: sanitize2(rawLabel) } : {},
+          ...rawLabel !== void 0 ? { label: sanitize3(rawLabel) } : {},
           labelpos: "c",
           classes: classNames(
             "default",
@@ -313581,6 +313581,41 @@ function toggleMarkup(button) {
       expand3.style.height = "";
     }, 500);
   }
+}
+var svgNamespace = "http://www.w3.org/2000/svg";
+function sanitize(value3) {
+  return value3.replaceAll(/[^a-z-]+/g, "");
+}
+var Icon = class extends HTMLElement {
+  static get observedAttributes() {
+    return ["name"];
+  }
+  svg = document.createElementNS(svgNamespace, "svg");
+  use = document.createElementNS(svgNamespace, "use");
+  connectedCallback() {
+    this.svg.setAttribute("focusable", "false");
+    this.svg.setAttribute("aria-hidden", "true");
+    this.svg.append(this.use);
+    this.append(this.svg);
+    this.updateIcon();
+  }
+  attributeChangedCallback() {
+    this.updateIcon();
+  }
+  updateIcon() {
+    const name = this.getAttribute("name");
+    if (name) {
+      this.use.setAttribute("href", `#docs-icon-${sanitize(name)}`);
+    } else {
+      this.use.toggleAttribute("href", false);
+    }
+  }
+};
+var components = {
+  icon: Icon
+};
+for (const [name, component2] of Object.entries(components)) {
+  customElements.define(`docs-${name}`, component2);
 }
 init_chunk_LLIYRDJW();
 init_chunk_HPSUCWAI();

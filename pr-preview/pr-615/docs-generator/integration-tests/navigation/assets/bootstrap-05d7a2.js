@@ -1,41 +1,6 @@
 "use strict";
 (() => {
-  // dist/runtime-bootstrap.mjs
-  var svgNamespace = "http://www.w3.org/2000/svg";
-  function sanitize(value) {
-    return value.replaceAll(/[^a-z-]+/g, "");
-  }
-  var Icon = class extends HTMLElement {
-    static get observedAttributes() {
-      return ["name"];
-    }
-    svg = document.createElementNS(svgNamespace, "svg");
-    use = document.createElementNS(svgNamespace, "use");
-    connectedCallback() {
-      this.svg.setAttribute("focusable", "false");
-      this.svg.setAttribute("aria-hidden", "true");
-      this.svg.append(this.use);
-      this.append(this.svg);
-      this.updateIcon();
-    }
-    attributeChangedCallback() {
-      this.updateIcon();
-    }
-    updateIcon() {
-      const name = this.getAttribute("name");
-      if (name) {
-        this.use.setAttribute("href", `#docs-icon-${sanitize(name)}`);
-      } else {
-        this.use.toggleAttribute("href", false);
-      }
-    }
-  };
-  var components = {
-    icon: Icon
-  };
-  for (const [name, component] of Object.entries(components)) {
-    customElements.define(`docs-${name}`, component);
-  }
+  // ../../dist/runtime-bootstrap.mjs
   function forceReflow(element) {
     element.style.display = "none";
     element.offsetHeight;
