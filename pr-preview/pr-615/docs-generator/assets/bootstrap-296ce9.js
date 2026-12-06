@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // ../../dist/runtime-bootstrap.mjs
+  // dist/runtime-bootstrap.mjs
   var svgNamespace = "http://www.w3.org/2000/svg";
   function sanitize(value) {
     return value.replaceAll(/[^a-z-]+/g, "");
@@ -156,23 +156,6 @@
     document.body.classList.toggle("is-mobile", !topnavFit);
     setMenuItemVisibility(menuItems, topnavFit);
   }
-  async function loadHeaderFonts(header) {
-    const fonts = /* @__PURE__ */ new Map();
-    const walker = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const text = node.textContent?.trim();
-      const element = node.parentElement;
-      if (!text || !element?.getClientRects().length) {
-        continue;
-      }
-      const style = getComputedStyle(element);
-      const font = style.font || `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      fonts.set(font, (fonts.get(font) ?? "") + text);
-    }
-    await Promise.allSettled(
-      Array.from(fonts, ([font, text]) => document.fonts.load(font, text))
-    );
-  }
   function headerLayoutDetector() {
     function updateLayout() {
       const currentNav = document.querySelector("#docs-topnav");
@@ -180,16 +163,14 @@
         checkLayout(currentNav);
       }
     }
-    const header = document.querySelector(".docs-page-header");
-    if (!header) {
+    if (!document.querySelector(".docs-page-header")) {
       return;
     }
-    void loadHeaderFonts(header).then(() => {
-      updateLayout();
-      document.documentElement.classList.remove("loading");
-      new ResizeObserver(updateLayout).observe(document.body);
-      window.addEventListener("docs:navigation", updateLayout);
-    });
+    updateLayout();
+    document.documentElement.classList.remove("loading");
+    void document.fonts.ready.then(updateLayout);
+    new ResizeObserver(updateLayout).observe(document.body);
+    window.addEventListener("docs:navigation", updateLayout);
   }
   function setup() {
     if (!document.querySelector("#docs-topnav")) {
