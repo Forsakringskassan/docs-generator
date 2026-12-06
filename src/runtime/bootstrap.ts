@@ -1,6 +1,5 @@
 // bootstrap runtime: part of the runtime that is run before other scripts (placed in head)
 
-import "./component";
 import "./topnav";
 import { initCookieWarning } from "./cookie";
 import { withCookieConsent } from "./with-cookie-consent";
