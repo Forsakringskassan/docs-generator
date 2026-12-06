@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // dist/runtime-bootstrap.mjs
+  // node_modules/@forsakringskassan/docs-generator/dist/runtime-bootstrap.mjs
   function forceReflow(element) {
     element.style.display = "none";
     element.offsetHeight;
@@ -149,43 +149,6 @@
   } else {
     setup();
   }
-  function hasCookie(name) {
-    return document.cookie.split("; ").some((row) => row.startsWith(`${name}=`));
-  }
-  function setCookie(name) {
-    const expires = new Date(Date.now() + 1e3 * 60 * 60 * 24 * 400);
-    document.cookie = `${name}=;expires=${expires.toString()};path=/`;
-  }
-  function onCookieChoice(event) {
-    if (!(event.target instanceof Element)) {
-      return;
-    }
-    const choice = event.target.closest(
-      ".cookie-warning :is(#consent-all-button, #consent-functional-button)"
-    );
-    if (!choice) {
-      return;
-    }
-    setCookie("doc-hide-cookie-warning");
-    document.documentElement.classList.remove("docs-show-cookie-warning");
-    document.removeEventListener("click", onCookieChoice);
-    if (choice.id !== "consent-all-button") {
-      return;
-    }
-    setCookie("doc-cookie-consent");
-    window.dispatchEvent(new Event("doc-cookie-consent"));
-  }
-  function initCookieWarning() {
-    try {
-      if (hasCookie("doc-hide-cookie-warning")) {
-        return;
-      }
-    } catch {
-      return;
-    }
-    document.documentElement.classList.add("docs-show-cookie-warning");
-    document.addEventListener("click", onCookieChoice);
-  }
   function onContentReady(callback) {
     const { readyState } = document;
     if (readyState === "complete" || readyState === "interactive") {
@@ -194,7 +157,7 @@
       document.addEventListener("DOMContentLoaded", callback);
     }
   }
-  function hasCookie2(name) {
+  function hasCookie(name) {
     return document.cookie.split("; ").some((row) => row.startsWith(`${name}=`));
   }
   function withCookieConsent(callback) {
@@ -206,7 +169,7 @@
       if (!navigator.cookieEnabled) {
         return;
       }
-      if (hasCookie2("doc-cookie-consent")) {
+      if (hasCookie("doc-cookie-consent")) {
         callback();
         return;
       }
@@ -225,5 +188,4 @@
     });
   }
   window.withCookieConsent = withCookieConsent;
-  initCookieWarning();
 })();

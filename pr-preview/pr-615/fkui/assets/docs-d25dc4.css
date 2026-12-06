@@ -8986,10 +8986,6 @@ textarea {
   padding: 1rem 1.5rem 0;
 }
 
-.docs-show-cookie-warning .cookie-warning {
-  display: block;
-}
-
 .cookie-warning__button-group {
   align-items: center;
   display: flex;
