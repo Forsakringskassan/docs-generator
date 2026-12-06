@@ -1,37 +1,18 @@
 import { initCloseDetailMenu } from "./close-all-details";
 import { headerLayoutDetector } from "./header-layout-detector";
-import { onContentReady } from "./on-content-ready";
 
-interface Refs {
-    nav: HTMLElement;
-}
-
-function getElementsRefs(): Refs | undefined {
-    const nav = document.querySelector<HTMLElement>("#docs-topnav");
-    if (!nav) {
+function setup(): void {
+    if (!document.querySelector("#docs-topnav")) {
         return;
     }
 
-    return {
-        nav,
-    };
-}
-
-function setup(): Refs | undefined {
-    const refs = getElementsRefs();
-    if (!refs) {
-        return;
-    }
-
-    return refs;
-}
-
-onContentReady(() => {
-    const newRefs = setup();
-    if (!newRefs) {
-        return;
-    }
-
-    headerLayoutDetector(newRefs.nav);
+    headerLayoutDetector();
     initCloseDetailMenu();
-});
+}
+
+// The header is parsed at "interactive", before deferred modules finish loading.
+if (document.readyState === "loading") {
+    document.addEventListener("readystatechange", setup, { once: true });
+} else {
+    setup();
+}

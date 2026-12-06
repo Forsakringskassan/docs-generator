@@ -1,10 +1,8 @@
 import { toggleMarkup } from "./code-preview";
-import "./component";
 import "./mermaid";
 import "./navigation";
 import "./table-of-contents";
 import "./version-banner";
-import "./topnav";
 import "./tabs";
 import "./tabs-overflow";
 
