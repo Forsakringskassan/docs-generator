@@ -107,6 +107,23 @@
     --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
 }
 
+.docs-badge--status {
+    border-color: var(--docs-badge-status-background);
+    color: var(--fkds-color-text-inverted);
+}
+
+.docs-badge--info {
+    --docs-badge-status-background: var(--fkds-color-feedback-background-info-strong);
+}
+
+.docs-badge--error {
+    --docs-badge-status-background: var(--fkds-color-feedback-background-negative-strong);
+}
+
+.docs-badge--success {
+    --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
+}
+
 .user-background {
     color: var(--fkds-color-text-primary, var(--docs-text-color-default, CanvasText));
 }

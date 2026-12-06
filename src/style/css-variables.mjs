@@ -188,7 +188,7 @@ export default {
             "status-background": {
                 description: "Status badge background color",
                 type: "color",
-                value: "var(--docs-secondary-surface)",
+                value: "transparent",
             },
         },
     },

@@ -21,7 +21,7 @@
     {% if doc.attributes.status %}
     <dt>{{ $t('component.status') }}</dt>
     <dd>
-        <div class="badge badge--{{ doc.attributes.badge }}">{{ doc.attributes.status }}</div>
+        <div class="docs-badge docs-badge--status docs-badge--{{ doc.attributes.badge }}">{{ doc.attributes.status }}</div>
     </dd>
     {% endif %}
 </dl>
