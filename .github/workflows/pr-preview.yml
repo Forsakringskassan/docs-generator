@@ -57,6 +57,17 @@ jobs:
               with:
                   path: "./fkui"
                   repository: "Forsakringskassan/designsystem"
+            - name: Preview the FKUI documentation with its planned automatic theme
+              if: github.event.action != 'closed' && github.event.pull_request.number == 614
+              working-directory: ./fkui/docs/src
+              run: |
+                  grep -Fqx '@use "pkg:@fkui/theme-default/theme-light";' docs-theme.scss
+                  sed -i \
+                      -e 's|@fkui/theme-default/theme-light"|@fkui/theme-default/theme-auto"|' \
+                      -e '/^    color-scheme: light dark;$/d' docs-theme.scss
+                  sed -i -E \
+                      -e '/^@use "@fkui\/theme-default" as theme;$/d' \
+                      -e '/^@media \(prefers-color-scheme: (light|dark)\) \{$/,/^\}$/d' fkui-theme.scss
             - name: Build FKUI documentation
               if: github.event.action != 'closed'
               working-directory: ./fkui
