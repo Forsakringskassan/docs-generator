@@ -101,6 +101,23 @@
   color: var(--docs-badge-component-color);
 }
 
+.docs-badge--status {
+  background-color: var(--docs-badge-status-background, transparent);
+  color: var(--docs-text-color-default, CanvasText);
+}
+
+.docs-badge--info {
+  border-color: var(--docs-info-color);
+}
+
+.docs-badge--error {
+  border-color: var(--docs-error-color);
+}
+
+.docs-badge--success {
+  border-color: var(--docs-success-color);
+}
+
 a.docs-badge {
   text-decoration: none;
 }
@@ -110,27 +127,6 @@ a.docs-badge {
     text-decoration: underline;
   }
 }
-:where(#docs-aside .badge):where(.badge--info, .badge--error, .badge--success) {
-  display: inline-block;
-  padding: 0 0.5rem;
-  border: 1px solid;
-  border-radius: 4px;
-  background-color: var(--docs-badge-status-background, Canvas);
-  color: var(--docs-text-color-default, CanvasText);
-}
-
-:where(#docs-aside .badge):where(.badge--info) {
-  border-color: var(--docs-info-color);
-}
-
-:where(#docs-aside .badge):where(.badge--error) {
-  border-color: var(--docs-error-color);
-}
-
-:where(#docs-aside .badge):where(.badge--success) {
-  border-color: var(--docs-success-color);
-}
-
 .docs-badge-list {
   display: flex;
   flex-flow: row wrap;
@@ -1419,7 +1415,7 @@ pre.mermaid:not([data-processed])::after {
   --docs-badge-component-color: var(--docs-text-color-default);
   --docs-badge-component-background: var(--docs-tertiary-surface);
   --docs-badge-component-border: var(--docs-tertiary-surface);
-  --docs-badge-status-background: var(--docs-secondary-surface);
+  --docs-badge-status-background: transparent;
   --docs-contextmenu-background-color: #ffffff;
   --docs-contextmenu-border-color: #ddddde;
   --docs-contextmenu-highlight-color: #e7f0e9;
@@ -2631,6 +2627,23 @@ body:has(#mobile-toggle:checked) {
   --docs-navigation-highlight-color: var(--fkds-color-select-background-secondary-default);
   --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
   --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
+}
+
+.docs-badge--status {
+  border-color: var(--docs-badge-status-background);
+  color: var(--fkds-color-text-inverted);
+}
+
+.docs-badge--info {
+  --docs-badge-status-background: var(--fkds-color-feedback-background-info-strong);
+}
+
+.docs-badge--error {
+  --docs-badge-status-background: var(--fkds-color-feedback-background-negative-strong);
+}
+
+.docs-badge--success {
+  --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
 }
 
 .user-background {
