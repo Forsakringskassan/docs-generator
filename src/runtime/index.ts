@@ -1,4 +1,5 @@
 import { toggleMarkup } from "./code-preview";
+import "./component";
 import "./mermaid";
 import "./navigation";
 import "./table-of-contents";
