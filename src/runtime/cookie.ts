@@ -1,17 +1,7 @@
-import { onContentReady } from "./on-content-ready";
-
 function hasCookie(name: string): boolean {
     return document.cookie
         .split("; ")
         .some((row) => row.startsWith(`${name}=`));
-}
-
-function showCookieWarning(el: HTMLElement): void {
-    el.style.display = "block";
-}
-
-function hideCookieWarning(el: HTMLElement): void {
-    el.style.display = "none";
 }
 
 function setCookie(name: string): void {
@@ -20,37 +10,37 @@ function setCookie(name: string): void {
     document.cookie = `${name}=;expires=${expires.toString()};path=/`;
 }
 
-onContentReady(() => {
-    const el = document.querySelector<HTMLElement>(".cookie-warning");
-    if (!el) {
+function onCookieChoice(event: MouseEvent): void {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+    const choice = event.target.closest(
+        ".cookie-warning :is(#consent-all-button, #consent-functional-button)",
+    );
+    if (!choice) {
         return;
     }
 
-    if (hasCookie("doc-hide-cookie-warning")) {
+    setCookie("doc-hide-cookie-warning");
+    document.documentElement.classList.remove("docs-show-cookie-warning");
+    document.removeEventListener("click", onCookieChoice);
+    if (choice.id !== "consent-all-button") {
+        return;
+    }
+    setCookie("doc-cookie-consent");
+    window.dispatchEvent(new Event("doc-cookie-consent"));
+}
+
+export function initCookieWarning(): void {
+    try {
+        if (hasCookie("doc-hide-cookie-warning")) {
+            return;
+        }
+    } catch {
+        // Sandboxed documents can deny access to document.cookie.
         return;
     }
 
-    showCookieWarning(el);
-
-    const consentAllButton = document.querySelector<HTMLButtonElement>(
-        "#consent-all-button",
-    );
-    if (consentAllButton) {
-        consentAllButton.addEventListener("click", () => {
-            setCookie("doc-hide-cookie-warning");
-            setCookie("doc-cookie-consent");
-            hideCookieWarning(el);
-            window.dispatchEvent(new Event("doc-cookie-consent"));
-        });
-    }
-
-    const consentFunctionalButton = document.querySelector(
-        "#consent-functional-button",
-    );
-    if (consentFunctionalButton) {
-        consentFunctionalButton.addEventListener("click", () => {
-            setCookie("doc-hide-cookie-warning");
-            hideCookieWarning(el);
-        });
-    }
-});
+    document.documentElement.classList.add("docs-show-cookie-warning");
+    document.addEventListener("click", onCookieChoice);
+}
