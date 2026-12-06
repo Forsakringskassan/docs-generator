@@ -134,26 +134,47 @@ function checkLayout(nav: HTMLElement): void {
     setMenuItemVisibility(menuItems, topnavFit);
 }
 
-/**
- * Removes the loading class from the page to make the header visible.
- * Listens for new page selections from the side menu.
- * Attaches a mutation observer to the document.
- * Calls checkLayout to perform calculations for the header.
- */
-export function headerLayoutDetector(nav: HTMLElement): void {
-    const resizeObserver = new ResizeObserver(() => {
-        const nav = document.querySelector<HTMLElement>("#docs-topnav");
-        if (nav) {
-            checkLayout(nav);
+async function loadHeaderFonts(header: Element): Promise<void> {
+    const fonts = new Map<string, string>();
+    const walker = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent?.trim();
+        const element = node.parentElement;
+        if (!text || !element?.getClientRects().length) {
+            continue;
         }
-    });
-    document.documentElement.classList.remove("loading");
-    resizeObserver.observe(document.body);
-    window.addEventListener("docs:navigation", () => {
-        const nav = document.querySelector<HTMLElement>("#docs-topnav");
-        if (nav) {
-            checkLayout(nav);
+
+        const style = getComputedStyle(element);
+        const font =
+            style.font ||
+            `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        fonts.set(font, (fonts.get(font) ?? "") + text);
+    }
+
+    // Include the actual labels for fonts split into Unicode ranges.
+    // If a font fails, measure with the browser's fallback.
+    await Promise.allSettled(
+        Array.from(fonts, ([font, text]) => document.fonts.load(font, text)),
+    );
+}
+
+/** Measures the header on initial layout, resize and navigation. */
+export function headerLayoutDetector(): void {
+    function updateLayout(): void {
+        const currentNav = document.querySelector<HTMLElement>("#docs-topnav");
+        if (currentNav) {
+            checkLayout(currentNav);
         }
+    }
+
+    const header = document.querySelector(".docs-page-header");
+    if (!header) {
+        return;
+    }
+    void loadHeaderFonts(header).then(() => {
+        updateLayout();
+        document.documentElement.classList.remove("loading");
+        new ResizeObserver(updateLayout).observe(document.body);
+        window.addEventListener("docs:navigation", updateLayout);
     });
-    checkLayout(nav);
 }
