@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// dist/runtime-internal.mjs
+// ../../dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -313541,55 +313541,17 @@ var init_pegDiagram_D4NLKWP3 = __esm({
     };
   }
 });
-var animationTimers = /* @__PURE__ */ new WeakMap();
-function getElements(element3) {
-  const root4 = element3.closest(".code-preview");
-  const preview = root4.querySelector(".code-preview__preview");
-  const markup = root4.querySelector(".code-preview__markup");
-  const expand3 = root4.querySelector(".code-preview__expand");
-  return {
-    root: root4,
-    preview,
-    markup,
-    expand: expand3
-  };
-}
 function toggleMarkup(button) {
-  const { expand: expand3, markup } = getElements(button);
-  const expanded = button.getAttribute("aria-expanded");
-  const isOpen = expanded === null ? !expand3.classList.contains("animate-expand") : expanded === "true";
-  window.clearTimeout(animationTimers.get(expand3));
-  button.setAttribute("aria-expanded", String(!isOpen));
+  const panel = button.closest(".code-preview")?.querySelector(".code-preview__expand");
+  if (!panel) {
+    return;
+  }
+  panel.hidden = !panel.hidden;
+  button.setAttribute("aria-expanded", String(!panel.hidden));
   const label = button.lastChild;
   if (label instanceof Text) {
-    label.data = isOpen ? "Visa kod" : "D\xF6lj kod";
+    label.data = panel.hidden ? "Visa kod" : "D\xF6lj kod";
   }
-  expand3.hidden = false;
-  const rect2 = markup.getBoundingClientRect();
-  expand3.style.height = `${String(rect2.height)}px`;
-  expand3.classList.add("animate-expand", "animate-expand--expanded");
-  if (isOpen) {
-    queueMicrotask(() => {
-      if (button.getAttribute("aria-expanded") !== "false") {
-        return;
-      }
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "0px";
-    });
-  }
-  const timer4 = window.setTimeout(() => {
-    animationTimers.delete(expand3);
-    if (isOpen) {
-      expand3.hidden = true;
-    } else {
-      expand3.classList.remove(
-        "animate-expand",
-        "animate-expand--expanded"
-      );
-      expand3.style.height = "";
-    }
-  }, 500);
-  animationTimers.set(expand3, timer4);
 }
 var svgNamespace = "http://www.w3.org/2000/svg";
 function sanitize(value3) {

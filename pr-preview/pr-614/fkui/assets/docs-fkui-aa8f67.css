@@ -28,6 +28,7 @@
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 
 .code-preview__preview,
@@ -37,7 +38,7 @@
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
   --f-logo-image-small: url("./images/fk-logo-primary-small.svg"), linear-gradient(var(--fkds-color-header-background-primary), var(--fkds-color-header-background-primary));
   --f-logo-image-large: url("./images/fk-logo-primary-large.svg"), linear-gradient(var(--fkds-color-header-background-primary), var(--fkds-color-header-background-primary));
-  font-family: var(--f-font-family);
 }
