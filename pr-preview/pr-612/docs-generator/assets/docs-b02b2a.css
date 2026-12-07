@@ -2834,6 +2834,11 @@ body:has(#mobile-toggle:checked) {
   overflow-y: initial;
 }
 
+.code-preview,
+.user-theme {
+  font-family: var(--f-font-family);
+}
+
 .docs-page-header {
   color-scheme: light;
 }
