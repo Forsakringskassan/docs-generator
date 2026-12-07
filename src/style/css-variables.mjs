@@ -769,8 +769,9 @@ export default {
             "font-family": {
                 description:
                     "Font family for inline code and source code blocks.",
-                value: '"JetBrains Mono Variable", Consolas, "Liberation Mono", Courier, monospace',
-                fallback: 'Consolas, "Liberation Mono", Courier, monospace',
+                value: '"JetBrains Mono Variable", Consolas, "Liberation Mono", Menlo, Courier, monospace',
+                fallback:
+                    'Consolas, "Liberation Mono", Menlo, Courier, monospace',
             },
             "font-size": {
                 description:

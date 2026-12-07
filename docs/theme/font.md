@@ -7,7 +7,7 @@ The generated site includes [Inter][inter] for text and [JetBrains Mono][jetbrai
 The two options are independent and both default to `true`.
 
 - Set `bundleDefaultFont: false` to omit Inter. Text falls back to the browser's sans-serif font.
-- Set `bundleDefaultCodeFont: false` to omit JetBrains Mono. Code falls back to Consolas, Liberation Mono, Courier or the browser's monospace font.
+- Set `bundleDefaultCodeFont: false` to omit JetBrains Mono. Code falls back to Consolas, Liberation Mono, Menlo, Courier or the browser's monospace font.
 
 The options control font files copied by the generator and font declarations in stylesheets built with `compileStyle`.
 The package's `style.css` and `site.css` exports include both font declarations when served directly.
