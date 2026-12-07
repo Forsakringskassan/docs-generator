@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Processors - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-8b42ee.css"
+            href="../assets/docs-394eb4.css"
             crossorigin
-            integrity="sha384-JKL7eNZgFpQdFmHWPrW/ceJgLC5oiGjCpEatUZy/0sBvy/QiqWYtFJvTQ9UU/O68"
+            integrity="sha384-fa2mrfZd68MsEpHqNF4DVrHPmXyNyPtz5+ZTXu+rHj7muxJK66px8flwB33J65La"
             
         />
         <link
@@ -1514,9 +1514,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/docs-theme-foundation</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/5f51e0bd6f28f05911eec5acebe345d42e5eece1">5f51e0b</a>)<br />
+        <span class="version-text-block">feature/docs-theme-foundation</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/8dd23f17671f68c4cf1d635743b6fac4609e27a1">8dd23f1</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/606">PR 606</a><br />
-       <span class="version-text-block">2026-12-06 23:59</span>
+       <span class="version-text-block">2026-12-07 19:46</span>
     </span>
 </div>
 </div>
@@ -1689,7 +1689,7 @@
                     <div id="docs-content"><h2 id="writing_a_new_processor" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#writing_a_new_processor">Writing a new processor</a></h2><p class="docs-paragraph">A procesor implements the <code>Processor</code> interface:</p>
  <div>
                 <div
-                    id="example-761d33"
+                    id="example-ace435"
                     class="code-preview code-preview--default"
                     
                     data-tags="nocompile nolint"
@@ -1697,14 +1697,20 @@
                 >
                     
                     <pre class="code-preview__markup"><code class="hljs lang-typescript" tabindex="0"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">ProcessorHandler</span> {
-    <span class="hljs-attr">after</span>?: <span class="hljs-title class_">ProcessorStage</span>;
-    <span class="hljs-attr">before</span>?: <span class="hljs-title class_">ProcessorStage</span>;
+    <span class="hljs-comment">/**
+     * Run this processor after the given virtual stage(s) or processor(s).
+     */</span>
+    <span class="hljs-attr">after</span>?: <span class="hljs-title class_">ProcessorDependency</span>;
+    <span class="hljs-comment">/**
+     * Run this processor before the given virtual stage(s) or processor(s).
+     */</span>
+    <span class="hljs-attr">before</span>?: <span class="hljs-title class_">ProcessorDependency</span>;
     <span class="hljs-attr">enabled</span>?: <span class="hljs-built_in">boolean</span>;
     handler?(
         <span class="hljs-attr">context</span>: <span class="hljs-title class_">ProcessorContext</span>,
     ): <span class="hljs-built_in">void</span> | <span class="hljs-built_in">string</span>[] | <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; | <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>[]&gt;;
     <span class="hljs-comment">/**
-     * Name of this processor. Only used for logging purposes.
+     * Name of this processor. Used for logging and `before`/`after` ordering.
      */</span>
     <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
     <span class="hljs-comment">/**
@@ -2042,10 +2048,10 @@ Link resolvers are called in the same order as they appear in the list of proces
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../assets/processors_selectable-version_select-version-9a31bb.js"
+            src="../assets/processors_selectable-version_select-version-4b730b.js"
             type="module"
             crossorigin
-            integrity="sha384-oASGSPBgUAz9F0oJrxEoGxhMyHIj/tcinikwiOovlN0UiYzXEfZZ5/9dAC/hq1ID"
+            integrity="sha384-BuT8WBUy1Ezxlgv/xn60BpR64hWv8E9Hh64QB/FVr/TvSAKsUu2WREHqPsr7j1vZ"
             
         ></script><script
             src="../assets/runtime-20c132.js"
