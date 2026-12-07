@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [3.29.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.28.0...v3.29.0) (2026-12-07)
+
+### Features
+
+* processors sort-order, and add another processors dependencies ([ccca608](https://github.com/Forsakringskassan/docs-generator/commit/ccca608335b26e0ddf87e46c8a24d999c4efea67))
+
+### Bug Fixes
+
+* **deps:** update dependency mermaid to v12.4.1 ([677e949](https://github.com/Forsakringskassan/docs-generator/commit/677e9492fd3431ada77a74ab77d64c492ab0576d))
+* use fkui font variable in examples ([10fb4e5](https://github.com/Forsakringskassan/docs-generator/commit/10fb4e5ed61d734bed53cad38407e8a28b94a75e))
+
 ## [3.28.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.27.0...v3.28.0) (2026-12-04)
 
 ### Features
