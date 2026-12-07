@@ -5,6 +5,7 @@ import { type Manifest } from "../manifest";
 import { createMockDocument, createMockPartial } from "../utils";
 import {
     extractExamples,
+    extractResources,
     findApiContainer,
     generateIndex,
     onApiContainer,
@@ -290,5 +291,50 @@ describe("extractExamples()", () => {
         await expect(
             fs.promises.readFile("/project/dist/files/src/other.vue", "utf8"),
         ).resolves.toBe("other");
+    });
+});
+
+describe("extractResources()", () => {
+    beforeEach(() => {
+        vol.reset();
+        vol.fromJSON({
+            "docs/cat.jpg": "cat",
+            "docs/images/dog.png": "dog",
+        });
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    function createPage(srcs: string[]): Manifest["pages"][number] {
+        return {
+            path: "page.html",
+            src: "page.md",
+            title: "page",
+            redirect: null,
+            outline: [],
+            examples: [],
+            resources: srcs.map((src) => ({ src })),
+        };
+    }
+
+    it("should copy each resource once relative to the extracted documents", async () => {
+        expect.assertions(3);
+        const copyFile = vi.spyOn(fs.promises, "copyFile");
+
+        const page1 = createPage(["docs/cat.jpg", "docs/images/dog.png"]);
+        const page2 = createPage(["docs/cat.jpg"]);
+
+        await extractResources([page1, page2], { outputFolder: "dist" });
+
+        /* three resource references but only two unique files */
+        expect(copyFile).toHaveBeenCalledTimes(2);
+        await expect(
+            fs.promises.readFile("dist/files/docs/cat.jpg", "utf8"),
+        ).resolves.toBe("cat");
+        await expect(
+            fs.promises.readFile("dist/files/docs/images/dog.png", "utf8"),
+        ).resolves.toBe("dog");
     });
 });

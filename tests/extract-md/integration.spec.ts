@@ -65,10 +65,12 @@ it("should generate files", async () => {
       (root)
           ├── files
           │   ├── docs
+          │   │   ├── cat.jpg
           │   │   ├── foo
           │   │   │   └── index.md
           │   │   ├── index.md
           │   │   ├── with-example.md
+          │   │   ├── with-image.md
           │   │   └── with-partial.md
           │   └── src
           │       └── AwesomeExample.vue
@@ -77,6 +79,12 @@ it("should generate files", async () => {
           ├── links.json
           └── partials.json
     `);
+});
+
+it("should copy images referenced by markdown documents", async () => {
+    expect.assertions(1);
+    const filePath = path.join(import.meta.dirname, "dist/files/docs/cat.jpg");
+    await expect(fs.access(filePath)).resolves.toBeUndefined();
 });
 
 it("should generate links.json", async () => {
