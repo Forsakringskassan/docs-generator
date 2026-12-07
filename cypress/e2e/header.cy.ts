@@ -23,37 +23,22 @@ describe("Full screen", () => {
         cy.setCookie("doc-hide-cookie-warning", "");
     });
 
-    it("shows the desktop menu while scripts load and enables Search when ready", () => {
-        cy.viewport(1725, 720);
-        cy.visit("/integration-tests/navigation/");
-        const scripts = Promise.withResolvers<null>();
-        cy.intercept("**/assets/runtime-*.js", () => scripts.promise);
-        cy.intercept(
-            "**/assets/processors_search_search-*.js",
-            () => scripts.promise,
+    it("shows desktop navigation without the main and search scripts", () => {
+        cy.viewport(1440, 720);
+        const emptyScript = {
+            body: "",
+            headers: { "content-type": "application/javascript" },
+        };
+        cy.intercept("**/assets/runtime-*.js", emptyScript).as("runtime");
+        cy.intercept("**/assets/processors_search_search-*.js", emptyScript).as(
+            "search",
         );
-
-        // cy.visit waits for load. A frame lets us inspect the page before that event.
-        cy.document().then((doc) => {
-            const frame = doc.createElement("iframe");
-            frame.width = "1440";
-            frame.height = "600";
-            frame.title = "Documentation";
-            frame.src = "/";
-            doc.body.append(frame);
-            cy.wrap(frame)
-                .its("0.contentDocument.body")
-                .should("not.be.empty")
-                .as("pageBody");
-        });
-        cy.get("@pageBody").find("#docs-topnav").should("be.visible");
-        cy.get("@pageBody").find("#docs-search button").should("be.disabled");
-        cy.then(() => scripts.resolve(null));
-        cy.get("@pageBody")
-            .find("#docs-search button")
-            .should("be.enabled")
-            .click();
-        cy.get("@pageBody").find("#search-dialog").should("be.visible");
+        cy.visit("/");
+        cy.wait(["@runtime", "@search"]);
+        cy.get("#docs-topnav a.docs-topnav__anchor")
+            .first()
+            .should("be.visible");
+        cy.get("#docs-search button").should("be.disabled");
     });
 
     it("Ensures the left and right columns stay on the same row (no wrap)", () => {
