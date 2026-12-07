@@ -186,6 +186,32 @@ export async function extractExamples(
     await copyAllFiles(files);
 }
 
+/**
+ * Copies all resources (such as images) referenced by markdown documents. The
+ * resources are copied relative to the extracted markdown documents so the
+ * relative references in the documents are kept intact. Each file is copied
+ * once even if referenced by multiple pages.
+ *
+ * @internal
+ */
+export async function extractResources(
+    pages: ManifestPage[],
+    options: { outputFolder: string },
+): Promise<void> {
+    const { outputFolder } = options;
+    const uniqueFiles = new Set(
+        pages.flatMap((page) => page.resources).map((resource) => resource.src),
+    );
+    const files = new Map(
+        Array.from(uniqueFiles, (src) => {
+            return [src, path.join(outputFolder, "files", src)];
+        }),
+    );
+
+    await createAllFolders(files);
+    await copyAllFiles(files);
+}
+
 function isMarkdown(doc: DocumentPage): boolean {
     return doc.format === "markdown";
 }
@@ -477,6 +503,7 @@ export function extractMarkdownProcessor(
             await extractPartials(partials, { outputFolder });
             await extractLinks(context.docs, { outputFolder });
             await extractExamples(manifest.pages, { outputFolder });
+            await extractResources(manifest.pages, { outputFolder });
 
             /* write an index for programmatical usage */
             const metadata = (await metadataFn?.()) ?? null;
