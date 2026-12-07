@@ -1,48 +1,4 @@
 @charset "UTF-8";
-.contextbar[data-v-f3c4fc0f] {
-    display: flex;
-    gap: 1rem;
-    padding: 0.5rem 0.75rem;
-}
-.contextbar__forman[data-v-f3c4fc0f] {
-    font-weight: bold;
-}
-
-.toolbar {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-}
-
-[data-v-7fd1e637]::part(grid awesome-layout) {
-    grid-template:
-        "header header header" min-content
-        "left contextbar contextbar" min-content
-        "left toolbar toolbar" min-content
-        "left content right" 1fr
-        / min-content 1fr;
-}
-[data-v-7fd1e637]::part(area header) {
-    --f-page-layout-background: var(--fkds-color-header-background-primary);
-    --f-page-layout-color: var(--fkds-color-text-inverted);
-}
-[data-v-7fd1e637]::part(area contextbar) {
-    --f-page-layout-background: var(--fkds-color-background-secondary);
-    --f-page-layout-color: var(--fkds-color-text-primary);
-}
-[data-v-7fd1e637]::part(area toolbar) {
-    --f-page-layout-background: var(--fkds-color-background-secondary);
-    --f-page-layout-color: var(--fkds-color-text-primary);
-}
-[data-v-7fd1e637]::part(area left) {
-    --f-page-layout-background: var(--fkds-color-background-secondary);
-    --f-page-layout-color: var(--fkds-color-text-primary);
-}
-[data-v-7fd1e637]::part(area right) {
-    --f-page-layout-background: var(--fkds-color-background-secondary);
-    --f-page-layout-color: var(--fkds-color-text-primary);
-}
-
 :root {
   --fkds-palette-color-neutral-900: #1b1e23;
   --fkds-palette-color-neutral-800: #24282f;
@@ -105,7 +61,6 @@
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0,0,0,.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0,0,0,.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -7298,10 +7253,6 @@ input[type=search]:focus-visible,
   padding: 0.25rem 0.5rem;
 }
 
-body {
-  font-family: var(--f-font-family);
-}
-
 @font-face {
   font-family: Inter;
   font-weight: 300;
@@ -7332,14 +7283,15 @@ body {
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
-
-html,
-body {
-  margin: 0;
-  padding: 0;
+.sandbox-root {
+    width: min(100% - 2rem, 80ch);
+    margin: auto;
 }
-
-main {
-  padding: 1rem;
+h1 {
+    margin-top: 2rem;
+}
+hr {
+    margin-bottom: 2rem;
 }
