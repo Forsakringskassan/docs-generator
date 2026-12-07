@@ -146,7 +146,7 @@
     "@forsakringskassan/vitest-config-jsdom": "5.2.0",
     "@html-validate/release-scripts": "7.7.0",
     "@microsoft/api-extractor": "7.60.2",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-json": "6.1.0",
     "@rollup/plugin-node-resolve": "16.0.3",
     "@sidvind/rollup-plugin-worker": "2.1.11",
