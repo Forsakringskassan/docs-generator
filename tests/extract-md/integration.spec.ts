@@ -69,11 +69,68 @@ it("should generate files", async () => {
           │   │   ├── foo
           │   │   │   └── index.md
           │   │   ├── index.md
+          │   │   ├── with-dependencies.md
           │   │   ├── with-example.md
           │   │   ├── with-image.md
           │   │   └── with-partial.md
           │   └── src
-          │       └── AwesomeExample.vue
+          │       ├── AwesomeExample.vue
+          │       ├── css
+          │       │   ├── example.css
+          │       │   └── ImportCssExample.vue
+          │       ├── dynamic
+          │       │   ├── ImportDynamicExample.vue
+          │       │   └── lazy.ts
+          │       ├── js-extension
+          │       │   ├── ImportJsExtensionExample.vue
+          │       │   └── js-extension.ts
+          │       ├── json
+          │       │   ├── data.json
+          │       │   └── ImportJsonExample.vue
+          │       ├── options-api
+          │       │   ├── capitalize.ts
+          │       │   └── ImportOptionsApiExample.vue
+          │       ├── reexport
+          │       │   ├── greeting.ts
+          │       │   ├── ImportReexportExample.vue
+          │       │   └── reexport.ts
+          │       ├── reexport-star
+          │       │   ├── ImportReexportStarExample.vue
+          │       │   ├── math.ts
+          │       │   └── reexport-star.ts
+          │       ├── reexport-transitive
+          │       │   ├── capitalize.ts
+          │       │   ├── format-name.ts
+          │       │   ├── ImportReexportTransitiveExample.vue
+          │       │   └── reexport-transitive.ts
+          │       ├── side-effect
+          │       │   ├── ImportSideEffectExample.vue
+          │       │   └── side-effect.ts
+          │       ├── transitive
+          │       │   ├── capitalize.ts
+          │       │   ├── format-name.ts
+          │       │   └── ImportTransitiveExample.vue
+          │       ├── transitive-type-only
+          │       │   ├── employee.ts
+          │       │   ├── ImportTransitiveTypeOnlyExample.vue
+          │       │   └── person.ts
+          │       ├── type-only
+          │       │   ├── ImportTypeOnlyExample.vue
+          │       │   └── person.ts
+          │       ├── typescript
+          │       │   ├── greeting.ts
+          │       │   └── ImportTypescriptExample.vue
+          │       ├── vue
+          │       │   ├── ImportVueExample.vue
+          │       │   └── PlainCard.vue
+          │       ├── vue-transitive
+          │       │   ├── ImportVueTransitiveExample.vue
+          │       │   ├── shout.ts
+          │       │   └── ShoutCard.vue
+          │       └── vue-typed-props
+          │           ├── card-props.ts
+          │           ├── ImportVueTypedPropsExample.vue
+          │           └── TypedPropsCard.vue
           ├── index.d.mts
           ├── index.mjs
           ├── links.json
@@ -121,3 +178,131 @@ it("should generate a matching partial in markdown and partials.json", async () 
         id: references[0],
     });
 });
+
+/**
+ * Each case is a separate folder in `src` containing an example and all files
+ * it (transitively) depends on. All files must be copied to the output folder,
+ * including type-only imports, so the extracted examples can be compiled and
+ * type-checked by the consumer.
+ */
+it.each([
+    {
+        description: "a regular typescript file",
+        folder: "typescript",
+        files: ["ImportTypescriptExample.vue", "greeting.ts"],
+    },
+    {
+        description: "a typescript file with a transitive dependency",
+        folder: "transitive",
+        files: [
+            "ImportTransitiveExample.vue",
+            "format-name.ts",
+            "capitalize.ts",
+        ],
+    },
+    {
+        description: "a type-only file",
+        folder: "type-only",
+        files: ["ImportTypeOnlyExample.vue", "person.ts"],
+    },
+    {
+        description: "a transitive type-only file",
+        folder: "transitive-type-only",
+        files: [
+            "ImportTransitiveTypeOnlyExample.vue",
+            "employee.ts",
+            "person.ts",
+        ],
+    },
+    {
+        description: "a re-exported symbol",
+        folder: "reexport",
+        files: ["ImportReexportExample.vue", "reexport.ts", "greeting.ts"],
+    },
+    {
+        description: "a re-exported transitive symbol",
+        folder: "reexport-transitive",
+        files: [
+            "ImportReexportTransitiveExample.vue",
+            "reexport-transitive.ts",
+            "format-name.ts",
+            "capitalize.ts",
+        ],
+    },
+    {
+        description: "a star re-exported symbol",
+        folder: "reexport-star",
+        files: ["ImportReexportStarExample.vue", "reexport-star.ts", "math.ts"],
+    },
+    {
+        description: "another vue file",
+        folder: "vue",
+        files: ["ImportVueExample.vue", "PlainCard.vue"],
+    },
+    {
+        description: "another vue file with a transitive dependency",
+        folder: "vue-transitive",
+        files: ["ImportVueTransitiveExample.vue", "ShoutCard.vue", "shout.ts"],
+    },
+    {
+        description: "another vue file with type-only imported props",
+        folder: "vue-typed-props",
+        files: [
+            "ImportVueTypedPropsExample.vue",
+            "TypedPropsCard.vue",
+            "card-props.ts",
+        ],
+    },
+    {
+        description: "a typescript file using a .js extension",
+        folder: "js-extension",
+        files: ["ImportJsExtensionExample.vue", "js-extension.ts"],
+    },
+    {
+        description: "a dynamically imported file",
+        folder: "dynamic",
+        files: ["ImportDynamicExample.vue", "lazy.ts"],
+    },
+    {
+        description: "a side-effect only file",
+        folder: "side-effect",
+        files: ["ImportSideEffectExample.vue", "side-effect.ts"],
+    },
+    {
+        description: "a json file",
+        folder: "json",
+        files: ["ImportJsonExample.vue", "data.json"],
+    },
+    {
+        description: "a css file",
+        folder: "css",
+        files: ["ImportCssExample.vue", "example.css"],
+    },
+    {
+        description: "a typescript file from options api component",
+        folder: "options-api",
+        files: ["ImportOptionsApiExample.vue", "capitalize.ts"],
+    },
+])(
+    "should copy example importing $description ($folder)",
+    async ({ folder, files }) => {
+        expect.assertions(1);
+        const expected = files.map((it) => `src/${folder}/${it}`);
+        const actual = await Promise.all(
+            expected.map(async (it) => {
+                const filePath = path.join(
+                    import.meta.dirname,
+                    "dist/files",
+                    it,
+                );
+                try {
+                    await fs.access(filePath);
+                    return it;
+                } catch {
+                    return null;
+                }
+            }),
+        );
+        expect(actual).toEqual(expected);
+    },
+);
