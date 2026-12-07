@@ -1,3 +1,4 @@
+import path from "node:path/posix";
 import markdownIt, { type Env } from "markdown-it";
 import { type DocumentOutline, type DocumentPage } from "../document";
 import { parseInfostring } from "../examples/parse-infostring";
@@ -22,10 +23,13 @@ type DocumentPageLike = Pick<
 type ManifestPage = Manifest["pages"][number];
 type ManifestOutline = ManifestPage["outline"];
 type ManifestExamples = ManifestPage["examples"];
+type ManifestResources = ManifestPage["resources"];
 
 interface MarkdownEnv extends Env {
-    readonly collected: ManifestExamples;
+    readonly examples: ManifestExamples;
+    readonly resources: ManifestResources;
     readonly exampleFileMatcher: FileMatcher;
+    readonly fullPath: string;
 }
 
 const md = markdownIt();
@@ -37,7 +41,7 @@ md.renderer.rules.fence = (
     env,
     /* eslint-disable-next-line sonarjs/no-invariant-returns -- function works as intended */
 ) => {
-    const { collected, exampleFileMatcher } = env as MarkdownEnv;
+    const { examples: collected, exampleFileMatcher } = env as MarkdownEnv;
     const { content, info, map } = tokens[idx];
     const { language: rawLanguage, tags } = parseInfostring(info);
     const hashContent = `${String(map?.[0])}:${String(map?.[1])}:${info}:${content}`;
@@ -72,6 +76,19 @@ md.renderer.rules.fence = (
     return "";
 };
 
+md.renderer.rules.image = (tokens, idx, _options, env) => {
+    const { resources, fullPath } = env as MarkdownEnv;
+    const srcAttr = tokens[idx].attrGet("src");
+    if (srcAttr && typeof srcAttr === "string") {
+        /* paths are relative to the markdown file, same as when rendering */
+        const src = path.join(path.dirname(fullPath), srcAttr);
+        if (resources.every((it) => it.src !== src)) {
+            resources.push({ src });
+        }
+    }
+    return "";
+};
+
 function flattenOutline(outline: DocumentOutline): ManifestOutline {
     return outline.flatMap((entry) => {
         return [
@@ -81,20 +98,23 @@ function flattenOutline(outline: DocumentOutline): ManifestOutline {
     });
 }
 
-function findExamples(
+function findExamplesAndResources(
     context: Pick<ProcessorContext, "exampleFileMatcher">,
     doc: DocumentPageLike,
-): ManifestExamples {
+): { examples: ManifestExamples; resources: ManifestResources } {
     const { exampleFileMatcher } = context;
     if (doc.format !== "markdown") {
-        return [];
+        return { examples: [], resources: [] };
     }
-    const collected: ManifestExamples = [];
+    const examples: ManifestExamples = [];
+    const resources: ManifestResources = [];
     md.render(doc.body, {
         exampleFileMatcher,
-        collected,
+        examples,
+        resources,
+        fullPath: doc.fileInfo.fullPath,
     } satisfies MarkdownEnv);
-    return collected;
+    return { examples, resources };
 }
 
 /**
@@ -105,12 +125,14 @@ export function manifestPageFromDocument(
     doc: DocumentPageLike,
 ): ManifestPage {
     const { body, fileInfo, format } = doc;
+    const { examples, resources } = findExamplesAndResources(context, doc);
     return {
         path: getOutputFilePath("", fileInfo),
         src: doc.fileInfo.fullPath,
         title: doc.attributes.title ?? doc.name,
         redirect: format === "redirect" ? body : null,
         outline: flattenOutline(doc.outline),
-        examples: findExamples(context, doc),
+        examples,
+        resources,
     };
 }

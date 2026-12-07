@@ -271,6 +271,9 @@ export interface Manifest {
             language: string;
             tags: string[];
         }>;
+        resources: Array<{
+            src: string;
+        }>;
     }>;
 }
 

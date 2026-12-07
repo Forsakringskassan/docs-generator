@@ -263,6 +263,7 @@ describe("extractExamples()", () => {
                 language: "vue",
                 tags: [],
             })),
+            resources: [],
         };
     }
 
