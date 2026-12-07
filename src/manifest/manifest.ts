@@ -17,5 +17,9 @@ export interface Manifest {
             language: string;
             tags: string[];
         }>;
+        resources: Array<{
+            /** Path to resource file referenced by the document (relative to project root) */
+            src: string;
+        }>;
     }>;
 }
