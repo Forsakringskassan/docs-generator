@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// ../../dist/runtime-internal.mjs
+// node_modules/@forsakringskassan/docs-generator/dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1328,35 +1328,33 @@ function _arrayLikeToArray(r2, a3) {
   for (var e3 = 0, n2 = Array(a3); e3 < a3; e3++) n2[e3] = r2[e3];
   return n2;
 }
-function _arrayWithHoles(r2) {
-  if (Array.isArray(r2)) return r2;
-}
-function _iterableToArrayLimit(r2, l4) {
-  var t4 = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
-  if (null != t4) {
-    var e3, n2, i4, u3, a3 = [], f2 = true, o2 = false;
+function _iterableToArrayLimit(r2, t4) {
+  var e3 = null == r2 ? null : "undefined" != typeof Symbol && r2[Symbol.iterator] || r2["@@iterator"];
+  if (Array.isArray(r2) && (null == e3 || e3 === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e3 === []["@@iterator"])) return r2;
+  if (null != e3) {
+    var l4, n2, i4, a3, u3 = [], o2 = true, f2 = false;
     try {
-      if (i4 = (t4 = t4.call(r2)).next, 0 === l4) {
-        if (Object(t4) !== t4) return;
-        f2 = false;
-      } else for (; !(f2 = (e3 = i4.call(t4)).done) && (a3.push(e3.value), a3.length !== l4); f2 = true) ;
+      if (i4 = (e3 = e3.call(r2)).next, 0 === t4) {
+        if (Object(e3) !== e3) return;
+        o2 = false;
+      } else for (; !(o2 = (l4 = i4.call(e3)).done) && (u3.push(l4.value), u3.length !== t4); o2 = true) ;
     } catch (r3) {
-      o2 = true, n2 = r3;
+      f2 = true, n2 = r3;
     } finally {
       try {
-        if (!f2 && null != t4.return && (u3 = t4.return(), Object(u3) !== u3)) return;
+        if (!o2 && null != e3.return && (a3 = e3.return(), Object(a3) !== a3)) return;
       } finally {
-        if (o2) throw n2;
+        if (f2) throw n2;
       }
     }
-    return a3;
+    return u3;
   }
 }
 function _nonIterableRest() {
   throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _slicedToArray(r2, e3) {
-  return _arrayWithHoles(r2) || _iterableToArrayLimit(r2, e3) || _unsupportedIterableToArray(r2, e3) || _nonIterableRest();
+  return _iterableToArrayLimit(r2, e3) || _unsupportedIterableToArray(r2, e3) || _nonIterableRest();
 }
 function _unsupportedIterableToArray(r2, a3) {
   if (r2) {
@@ -1521,7 +1519,7 @@ function isRegex(value3) {
 function createDOMPurify() {
   let window3 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
   const DOMPurify = (root4) => createDOMPurify(root4);
-  DOMPurify.version = "3.5.0";
+  DOMPurify.version = "3.5.1";
   DOMPurify.removed = [];
   if (!window3 || !window3.document || window3.document.nodeType !== NODE_TYPE.document || !window3.Element) {
     DOMPurify.isSupported = false;
@@ -1530,9 +1528,8 @@ function createDOMPurify() {
   let document2 = window3.document;
   const originalDocument = document2;
   const currentScript = originalDocument.currentScript;
-  const HTMLTemplateElement = window3.HTMLTemplateElement, Node = window3.Node, Element3 = window3.Element, NodeFilter = window3.NodeFilter, DOMParser2 = window3.DOMParser, trustedTypes = window3.trustedTypes;
+  const HTMLTemplateElement = window3.HTMLTemplateElement, Node = window3.Node, Element3 = window3.Element, NodeFilter = window3.NodeFilter, DOMParser2 = window3.DOMParser, MutationObserver2 = window3.MutationObserver, trustedTypes = window3.trustedTypes;
   const ElementPrototype = Element3.prototype;
-  const cloneNode = lookupGetter(ElementPrototype, "cloneNode");
   const remove3 = lookupGetter(ElementPrototype, "remove");
   const removeChild = lookupGetter(ElementPrototype, "removeChild");
   const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
@@ -2002,6 +1999,24 @@ function createDOMPurify() {
     }, true);
     return nodes5;
   };
+  const _observeMirrorTargets = function _observeMirrorTargets2(before) {
+    let observer = null;
+    if (!MutationObserver2) return observer;
+    arrayForEach(before, (node2) => {
+      if (_readNodeType(node2) === NODE_TYPE.element && transformCaseFunc(_readNodeName(node2)) === "selectedcontent") {
+        observer = observer || new MutationObserver2(() => void 0);
+        observer.observe(node2, { childList: true });
+      }
+    });
+    return observer;
+  };
+  const _neutralizeMirrorCopies = function _neutralizeMirrorCopies2(observer) {
+    arrayForEach(observer.takeRecords(), (record) => {
+      arrayForEach(record.addedNodes, _neutralizeSubtree);
+      arrayForEach(record.removedNodes, _neutralizeSubtree);
+    });
+    observer.disconnect();
+  };
   const _neutralizeEscapedElements = function _neutralizeEscapedElements2(root4, before) {
     const reachable = setCreate();
     arrayForEach(_collectLiveNodes(root4), (node2) => {
@@ -2246,8 +2261,8 @@ function createDOMPurify() {
     if (_isNode(currentNode.firstElementChild)) return true;
     return literal && typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent);
   };
-  const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName, nodeType3) {
-    if (SAFE_FOR_XML && nodeType3 === NODE_TYPE.element && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
+  const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName, nodeType3, root4) {
+    if (SAFE_FOR_XML && nodeType3 === NODE_TYPE.element && !(tagName === "body" && getParentNode(currentNode) === root4) && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
     if (SAFE_FOR_XML && nodeType3 === NODE_TYPE.element && _isMalformedElement(currentNode, tagName)) return true;
     if (nodeType3 === NODE_TYPE.processingInstruction) return true;
     if (SAFE_FOR_XML && nodeType3 === NODE_TYPE.comment && regExpTest(COMMENT_UNSAFE, currentNode.data)) return true;
@@ -2266,12 +2281,9 @@ function createDOMPurify() {
     if (KEEP_CONTENT && !FORBID_CONTENTS[tagName] && !FORBID_CONTENTS[stringToLowerCase(tagName)]) {
       const parentNode = getParentNode(currentNode);
       const childNodes = getChildNodes(currentNode);
-      if (childNodes && parentNode) {
+      if (childNodes && parentNode && currentNode !== root4) {
         const childCount = childNodes.length;
-        for (let i4 = childCount - 1; i4 >= 0; --i4) {
-          const hoisted = currentNode === root4 ? cloneNode(childNodes[i4], true) : childNodes[i4];
-          parentNode.insertBefore(hoisted, getNextSibling(currentNode));
-        }
+        for (let i4 = childCount - 1; i4 >= 0; --i4) parentNode.insertBefore(childNodes[i4], getNextSibling(currentNode));
       }
     }
     _forceRemove(currentNode);
@@ -2303,7 +2315,7 @@ function createDOMPurify() {
       allowedTags: ALLOWED_TAGS
     });
     if (_handleHookDetachedNode(currentNode, root4)) return true;
-    if (_isUnsafeNode(currentNode, tagName, nodeType3)) {
+    if (_isUnsafeNode(currentNode, tagName, nodeType3, root4)) {
       _forceRemove(currentNode);
       return true;
     }
@@ -2547,10 +2559,16 @@ function createDOMPurify() {
       IN_PLACE_RETURNS = mapCreate();
     } else if (_isNode(dirty)) {
       body = _initDocument("<!---->");
-      importedNode = body.ownerDocument.importNode(dirty, true);
-      if (importedNode.nodeType === NODE_TYPE.element && importedNode.nodeName === "BODY") body = importedNode;
-      else if (importedNode.nodeName === "HTML") body = importedNode;
-      else body.appendChild(importedNode);
+      const scratchDocument = body.ownerDocument;
+      importedNode = scratchDocument.importNode(dirty, true);
+      const isHtmlElement = importedNode.nodeType === NODE_TYPE.element && _readNamespaceURI(importedNode) === HTML_NAMESPACE;
+      if (isHtmlElement && scratchDocument.body && importedNode.nodeName === "BODY") {
+        scratchDocument.documentElement.replaceChild(importedNode, scratchDocument.body);
+        body = importedNode;
+      } else if (isHtmlElement && importedNode.nodeName === "HTML") {
+        scratchDocument.replaceChild(importedNode, scratchDocument.documentElement);
+        body = importedNode;
+      } else body.appendChild(importedNode);
       _sanitizeAttachedShadowRoots(body);
     } else {
       if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return _signOutput(dirty);
@@ -2559,8 +2577,12 @@ function createDOMPurify() {
     }
     if (body && FORCE_BODY) _forceRemove(body.firstChild);
     const walkRoot = inPlace ? dirty : body;
+    let mirrorObserver = null;
     try {
-      if (inPlace) _sanitizeAttachedShadowRoots(dirty);
+      if (inPlace) {
+        mirrorObserver = _observeMirrorTargets(inPlaceNodes);
+        _sanitizeAttachedShadowRoots(dirty);
+      }
       const nodeIterator = _createNodeIterator(walkRoot);
       while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
       if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
@@ -2568,6 +2590,7 @@ function createDOMPurify() {
       if (inPlace) _failClosed(dirty, inPlaceNodes);
       throw error3;
     } finally {
+      if (mirrorObserver) _neutralizeMirrorCopies(mirrorObserver);
       IN_PLACE_VISITED = outerVisited;
       IN_PLACE_RETURNS = outerReturns;
     }
@@ -178192,7 +178215,7 @@ function _arrayLikeToArray2(r2, a3) {
   for (var e3 = 0, n2 = Array(a3); e3 < a3; e3++) n2[e3] = r2[e3];
   return n2;
 }
-function _arrayWithHoles2(r2) {
+function _arrayWithHoles(r2) {
   if (Array.isArray(r2)) return r2;
 }
 function _arrayWithoutHoles(r2) {
@@ -178297,7 +178320,7 @@ function _nonIterableSpread() {
   throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
 }
 function _slicedToArray2(r2, e3) {
-  return _arrayWithHoles2(r2) || _iterableToArrayLimit2(r2, e3) || _unsupportedIterableToArray2(r2, e3) || _nonIterableRest2();
+  return _arrayWithHoles(r2) || _iterableToArrayLimit2(r2, e3) || _unsupportedIterableToArray2(r2, e3) || _nonIterableRest2();
 }
 function _toConsumableArray(r2) {
   return _arrayWithoutHoles(r2) || _iterableToArray(r2) || _unsupportedIterableToArray2(r2) || _nonIterableSpread();
@@ -316230,41 +316253,45 @@ export {
 };
 /*! Bundled license information:
 
-dompurify/dist/purify.es.mjs:
-  (*! @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE *)
-  (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
-
-lodash-es/lodash.js:
-  (**
-   * @license
-   * Lodash (Custom Build) <https://lodash.com/>
-   * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
-   * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-   * Released under MIT license <https://lodash.com/license>
-   * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
-   * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
-   *)
-
-cytoscape/dist/cytoscape.esm.mjs:
-  (*!
-  Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
-  Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
-  Licensed under The MIT License (http://opensource.org/licenses/MIT)
-  *)
-  (*!
-  Event object based on jQuery events, MIT license
+@forsakringskassan/docs-generator/dist/runtime-internal.mjs:
+  (*! Bundled license information:
   
-  https://jquery.org/license/
-  https://tldrlegal.com/license/mit-license
-  https://github.com/jquery/jquery/blob/master/src/event.js
+  dompurify/dist/purify.es.mjs:
+    (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
+    (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
+  
+  lodash-es/lodash.js:
+    (**
+     * @license
+     * Lodash (Custom Build) <https://lodash.com/>
+     * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
+     * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+     * Released under MIT license <https://lodash.com/license>
+     * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
+     * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+     *)
+  
+  cytoscape/dist/cytoscape.esm.mjs:
+    (*!
+    Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
+    Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
+    Licensed under The MIT License (http://opensource.org/licenses/MIT)
+    *)
+    (*!
+    Event object based on jQuery events, MIT license
+    
+    https://jquery.org/license/
+    https://tldrlegal.com/license/mit-license
+    https://github.com/jquery/jquery/blob/master/src/event.js
+    *)
+    (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
+     * https://github.com/gre/bezier-easing *)
+    (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
+  
+  mermaid/dist/mermaid.core.mjs:
+    (*! Check if previously processed *)
+    (*!
+     * Wait for document loaded before starting the execution
+     *)
   *)
-  (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
-   * https://github.com/gre/bezier-easing *)
-  (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
-
-mermaid/dist/mermaid.core.mjs:
-  (*! Check if previously processed *)
-  (*!
-   * Wait for document loaded before starting the execution
-   *)
 */
