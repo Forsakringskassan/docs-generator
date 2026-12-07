@@ -171,6 +171,26 @@ main #docs-aside dd {
     padding-inline-start: 0.75rem;
 }
 
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        .code-preview__expand {
+            interpolate-size: allow-keywords;
+            overflow: clip;
+            transition:
+                height 200ms ease-in-out,
+                display 200ms allow-discrete;
+
+            &[hidden] {
+                height: 0;
+            }
+
+            @starting-style {
+                height: 0;
+            }
+        }
+    }
+}
+
 .code-preview__markup {
     margin: 0;
     overflow-x: auto;
