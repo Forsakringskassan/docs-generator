@@ -64,8 +64,8 @@ footer a {
 
     @media (hover: hover) {
         &:hover {
-            color: var(--docs-text-color-default);
-            text-decoration-color: var(--docs-text-color-default);
+            color: var(--docs-link-hover-color, var(--docs-text-color-default));
+            text-decoration-color: var(--docs-link-hover-color, var(--docs-text-color-default));
         }
     }
 }
@@ -91,14 +91,8 @@ main #docs-aside dd {
 .user-background {
     color-scheme: light dark;
     color: CanvasText;
-
-    @media (prefers-color-scheme: light) {
-        background: repeating-conic-gradient(Canvas 0 90deg, color-mix(in srgb, Canvas 92%, CanvasText) 0 180deg) 0 0 / 20px 20px round;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        background: repeating-conic-gradient(Canvas 0 90deg, color-mix(in srgb, Canvas 86%, CanvasText) 0 180deg) 0 0 / 20px 20px round;
-    }
+    background: repeating-conic-gradient(Canvas 0 90deg, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)) 0 180deg) 0 0 / 20px 20px
+        round;
 }
 
 .code-preview[data-background="solid"] .user-background {
@@ -214,5 +208,5 @@ pre.mermaid:not([data-processed]) {
 }
 
 .docs-deprecated {
-    color: var(--docs-error-color);
+    color: var(--docs-error-text-color, CanvasText);
 }

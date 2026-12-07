@@ -2,11 +2,129 @@ export default {
     "*": {
         description: "Global styling, e.g. default values.",
         variables: {
+            // Surfaces and borders
             "background-color": {
-                description: "Default background color",
+                description: "Default background color.",
                 type: "color",
-                value: "#ffffff",
+                value: "Canvas",
             },
+            "subtle-surface": {
+                description: "Shared surface color for feedback backgrounds.",
+                type: "color",
+                mixName: "Subtle surface",
+                value: "color-mix(in srgb, Canvas 98%, CanvasText)",
+            },
+            "secondary-surface": {
+                description:
+                    "Shared surface color for status badges and details.",
+                type: "color",
+                mixName: "Secondary surface",
+                value: "color-mix(in srgb, Canvas 96%, CanvasText)",
+            },
+            "tertiary-surface": {
+                description:
+                    "Shared surface color for component badges, the footer and checkerboard examples.",
+                type: "color",
+                mixName: "Tertiary surface",
+                value: "color-mix(in srgb, Canvas 92%, CanvasText)",
+            },
+            "subtle-border": {
+                description: "Subtle border color.",
+                type: "color",
+                mixName: "Subtle border",
+                value: "color-mix(in srgb, var(--docs-secondary-surface) 92%, CanvasText)",
+            },
+            "border-color": {
+                description: "Standard border color.",
+                type: "color",
+                mixName: "Standard border",
+                value: "color-mix(in srgb, Canvas 84%, CanvasText)",
+            },
+
+            // Text and links
+            "text-color-default": {
+                description: "Default text color for regular text.",
+                type: "color",
+                value: "CanvasText",
+            },
+            "text-color-discrete": {
+                description: "Default color for secondary text.",
+                type: "color",
+                mixName: "Secondary text",
+                value: "color-mix(in srgb, CanvasText 64%, Canvas)",
+            },
+            "text-color-link": {
+                description: "Link text color.",
+                type: "color",
+                value: "LinkText",
+            },
+            "text-color-link-hover": {
+                description: "Link text color on hover.",
+                type: "color",
+                value: "var(--docs-text-color-default)",
+            },
+
+            // Status colors
+            "info-color": {
+                description: "Default info color.",
+                type: "color",
+                value: "AccentColor",
+            },
+            "info-background": {
+                description: "Default info background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "warning-base-color": {
+                description: "Base color for warning feedback.",
+                type: "color",
+                value: "#ffbe10",
+            },
+            "warning-color": {
+                description: "Default warning border color.",
+                type: "color",
+                mixName: "Warning border",
+                value: "light-dark(var(--docs-warning-base-color), color-mix(in srgb, var(--docs-warning-base-color) 75%, Canvas))",
+            },
+            "warning-background": {
+                description: "Default warning background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "error-base-color": {
+                description: "Base color for error feedback.",
+                type: "color",
+                value: "#e53935",
+            },
+            "error-color": {
+                description: "Default error border color.",
+                type: "color",
+                mixName: "Error border",
+                value: "light-dark(var(--docs-error-base-color), color-mix(in srgb, var(--docs-error-base-color) 90%, CanvasText))",
+            },
+            "error-text-color": {
+                description: "Default error text color.",
+                type: "color",
+                mixName: "Error text",
+                value: "light-dark(color-mix(in srgb, var(--docs-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--docs-error-base-color) 75%, CanvasText))",
+            },
+            "error-background": {
+                description: "Default error background.",
+                type: "color",
+                value: "var(--docs-subtle-surface)",
+            },
+            "success-base-color": {
+                description: "Base color for success feedback.",
+                type: "color",
+                value: "#008d57",
+            },
+            "success-color": {
+                description: "Default success border color.",
+                type: "color",
+                mixName: "Success border",
+                value: "light-dark(var(--docs-success-base-color), color-mix(in srgb, var(--docs-success-base-color) 75%, CanvasText))",
+            },
+
             "font-family": {
                 description: "Default `font-family`.",
                 type: "font",
@@ -30,56 +148,21 @@ export default {
                 description: "Default `font-weight`.",
                 value: "normal",
             },
-            "text-color-default": {
-                description: "Default text color for regular text.",
+        },
+    },
+
+    selection: {
+        description: "Shared colors for selected items.",
+        variables: {
+            "background-color": {
+                description: "Background color for selected items.",
                 type: "color",
-                value: "#1b1e23",
+                value: "SelectedItem",
             },
-            "text-color-discrete": {
-                description:
-                    "Default text color for discrete text (text that is less important, usually appears a bit dimmer than regular text",
+            "text-color": {
+                description: "Text color on the selected background.",
                 type: "color",
-                value: "#5f6165",
-            },
-            "text-color-link": {
-                description: "Link text color.",
-                type: "color",
-                value: "#4a52b6",
-            },
-            "text-color-link-hover": {
-                description: "Link text color.",
-                type: "color",
-                value: "#1b1e23",
-            },
-            "info-color": {
-                description: "Default info color.",
-                type: "color",
-                value: "#4a52b6",
-            },
-            "info-background": {
-                description: "Default info background.",
-                type: "color",
-                value: "#f5f6fa",
-            },
-            "warning-color": {
-                description: "Default warning color.",
-                type: "color",
-                value: "#ffbe10",
-            },
-            "warning-background": {
-                description: "Default warning background.",
-                type: "color",
-                value: "#fffcf3",
-            },
-            "error-color": {
-                description: "Default warning color.",
-                type: "color",
-                value: "#ca1515",
-            },
-            "error-background": {
-                description: "Default warning background.",
-                type: "color",
-                value: "#fcf3f3",
+                value: "SelectedItemText",
             },
         },
     },
@@ -95,12 +178,17 @@ export default {
             "component-background": {
                 description: "Component badge background color",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-tertiary-surface)",
             },
             "component-border": {
                 description: "Component badge border color",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-tertiary-surface)",
+            },
+            "status-background": {
+                description: "Status badge background color",
+                type: "color",
+                value: "transparent",
             },
         },
     },
@@ -221,14 +309,12 @@ export default {
         description: "Style related to page header",
         variables: {
             "text-color-default": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Default text color in the page header.",
                 type: "color",
                 value: "#1b1e23",
             },
             "text-color-discrete": {
-                description:
-                    "`--docs-text-color-discrete` is overridden with this value.",
+                description: "Secondary text color in the page header.",
                 type: "color",
                 value: "#5f6165",
             },
@@ -250,8 +336,9 @@ export default {
         variables: {
             "box-shadow": {
                 type: "shadow",
-                value: "0 0 0 2px #ffffff, 0 0 0 4px #1b1e23, 0 0 0 6px #ffffff",
-                description: "Triple-layer focus ring for accessibility.",
+                value: "none",
+                description:
+                    "Optional focus shadow. Use `--docs-focus-outline` to customize the accompanying outline.",
             },
         },
     },
@@ -260,35 +347,33 @@ export default {
         description: "Style related to page footer",
         variables: {
             "text-color-default": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Default text color in the page footer.",
                 type: "color",
-                value: "#1b1e23",
+                value: "var(--docs-text-color-default)",
             },
             "text-color-discrete": {
-                description:
-                    "`--docs-text-color-discrete` is overridden with this value.",
+                description: "Secondary text color in the page footer.",
                 type: "color",
-                value: "#5f6165",
+                value: "var(--docs-text-color-discrete)",
             },
             "text-color-link": {
                 description: "Link color",
                 type: "color",
-                value: "#4a52b6",
+                value: "var(--docs-text-color-link)",
             },
             "text-color-link-hover": {
                 description: "Link color",
                 type: "color",
-                value: "#1b1e23",
+                value: "CanvasText",
             },
             "background-color": {
                 type: "color",
-                value: "transparent",
+                value: "var(--docs-tertiary-surface)",
                 description: "Background color for page footer.",
             },
             "border-color": {
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-tertiary-surface)",
                 description: "Border color for page footer.",
             },
         },
@@ -315,12 +400,12 @@ export default {
             "details-border": {
                 description: "Border color for details variant",
                 type: "color",
-                value: "#bbbbbd",
+                value: "var(--docs-subtle-border)",
             },
             "details-background": {
                 description: "Background color for details variant",
                 type: "color",
-                value: "#f4f4f4",
+                value: "var(--docs-secondary-surface)",
             },
             "info-border": {
                 description: "Border color for info variant",
@@ -366,12 +451,12 @@ export default {
             "info-accent-color": {
                 description: "Accent color, info variant",
                 type: "color",
-                value: "#4a52b6",
+                value: "var(--docs-info-color)",
             },
             "info-background-color": {
                 description: "background color, info variant",
                 type: "color",
-                value: "#f5f6fa",
+                value: "var(--docs-info-background)",
             },
             "link-color": {
                 description: "Link color",
@@ -423,7 +508,7 @@ export default {
             "optional-border-color": {
                 description: "Optional tag border color",
                 type: "color",
-                value: "#5f6165",
+                value: "var(--docs-border-color)",
             },
             "optional-text-color": {
                 description: "Optional tag text color",
@@ -433,17 +518,17 @@ export default {
             "deprecated-background-color": {
                 description: "Deprecated tag background color",
                 type: "color",
-                value: "var(--docs-error-color)",
+                value: "var(--docs-error-background)",
             },
             "deprecated-border-color": {
                 description: "Deprecated tag border color",
                 type: "color",
-                value: "#1b1e23",
+                value: "var(--docs-error-color)",
             },
             "deprecated-text-color": {
                 description: "Deprecated tag text color",
                 type: "color",
-                value: "var(--docs-error-background)",
+                value: "var(--docs-error-text-color)",
             },
         },
     },
@@ -488,8 +573,7 @@ export default {
         description: "Style related to search processor",
         variables: {
             "text-color": {
-                description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                description: "Text color in the search dialog.",
                 type: "color",
                 value: "inherit",
             },
@@ -516,7 +600,7 @@ export default {
         variables: {
             "text-color": {
                 description:
-                    "`--docs-text-color-default` is overridden with this value.",
+                    "Unused by the version dialog, which uses `--docs-text-color-default`.",
                 type: "color",
                 value: "var(--docs-text-color-discrete)",
             },

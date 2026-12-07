@@ -16,6 +16,23 @@
         border-color: var(--docs-badge-component-border);
         color: var(--docs-badge-component-color);
     }
+
+    &--status {
+        background-color: var(--docs-badge-status-background, transparent);
+        color: var(--docs-text-color-default, CanvasText);
+    }
+
+    &--info {
+        border-color: var(--docs-info-color);
+    }
+
+    &--error {
+        border-color: var(--docs-error-color);
+    }
+
+    &--success {
+        border-color: var(--docs-success-color);
+    }
 }
 
 a.docs-badge {
