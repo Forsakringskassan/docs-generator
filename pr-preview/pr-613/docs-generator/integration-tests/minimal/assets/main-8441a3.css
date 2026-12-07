@@ -266,7 +266,7 @@ strong {
 .code-preview__markup > code,
 .live-example__code pre > code {
   font-size: var(--docs-code-font-size, var(--docs-font-size));
-  font-family: var(--docs-code-font-family, Consolas, "Liberation Mono", Courier, monospace);
+  font-family: var(--docs-code-font-family, Consolas, "Liberation Mono", Menlo, Courier, monospace);
 }
 
 :where(code) {
@@ -1504,7 +1504,7 @@ pre.mermaid:not([data-processed])::after {
   --docs-cookie-button-text-color: initial;
   --docs-cookie-button-border-color: initial;
   --docs-cookie-button-hover-background-color: initial;
-  --docs-code-font-family: Consolas, "Liberation Mono", Courier, monospace;
+  --docs-code-font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
   --docs-code-font-size: 0.875rem;
   --docs-code-background-color: #f4f4f4;
   --docs-code-border-color: #ddddde;
@@ -1798,7 +1798,7 @@ textarea {
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  --docs-code-font-family: "JetBrains Mono Variable", Consolas, "Liberation Mono", Courier, monospace;
+  --docs-code-font-family: "JetBrains Mono Variable", Consolas, "Liberation Mono", Menlo, Courier, monospace;
 }
 
 /*! docs-generator-font:jetbrains-mono:end */
