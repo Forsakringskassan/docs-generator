@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import path from "node:path";
 import { parentPort } from "node:worker_threads";
 import { version } from "vue";
 import { type Plugin, build as esbuild } from "esbuild";
@@ -110,11 +111,11 @@ async function compileExample(
     const inputs = new Set(
         Object.keys(metafile.inputs)
             .filter((filePath) => !isNodeModule(filePath))
+            .map((filePath) => path.resolve(process.cwd(), filePath))
             // Filter out virtual entries (e.g. from esbuild) that do not exist on disk.
-            .filter(existsSync)
-            .map((filePath) => filePath.replaceAll("\\", "/")),
+            .filter(existsSync),
     );
-    inputs.add(task.sourceFile.replaceAll("\\", "/"));
+    inputs.add(path.resolve(process.cwd(), task.sourceFile));
 
     return { ...task, inputs };
 }

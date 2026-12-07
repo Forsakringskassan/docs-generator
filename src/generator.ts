@@ -195,13 +195,12 @@ async function runProcessors(
 /* eslint-enable no-console */
 
 function createContext(options: {
-    cwd: string;
     outputFolder: string;
     exampleFileMatcher: FileMatcher;
     templateLoader: TemplateLoader;
 }): Omit<ProcessorContext, "log" | "error"> {
     const dependencies = new Map<string, Set<string>>();
-    const { cwd, outputFolder, exampleFileMatcher, templateLoader } = options;
+    const { outputFolder, exampleFileMatcher, templateLoader } = options;
     let docs: Document[] = [];
     let vendors: VendorAsset[] = [];
     const resources: ResourceTask[] = [];
@@ -263,7 +262,10 @@ function createContext(options: {
             });
         },
         addDependencies(filePath, files) {
-            const key = path.relative(cwd, filePath);
+            const key = path
+                .relative(process.cwd(), filePath)
+                .replaceAll("\\", "/");
+
             let set = dependencies.get(key);
             if (!set) {
                 set = new Set();
@@ -276,7 +278,9 @@ function createContext(options: {
                         `Expected an absolute path in addDependencies(), got: "${file}"`,
                     );
                 }
-                const relativePath = path.relative(cwd, file);
+                const relativePath = path
+                    .relative(process.cwd(), file)
+                    .replaceAll("\\", "/");
                 set.add(relativePath);
             }
         },
@@ -583,7 +587,6 @@ export class Generator {
         });
         const templateLoader = createTemplateLoader([]);
         const context = createContext({
-            cwd: this.cwd,
             outputFolder: "",
             exampleFileMatcher,
             templateLoader,
@@ -689,7 +692,6 @@ export class Generator {
         });
         const templateLoader = createTemplateLoader(templateFolders);
         const context = createContext({
-            cwd: this.cwd,
             outputFolder,
             exampleFileMatcher,
             templateLoader,
