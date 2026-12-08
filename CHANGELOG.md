@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## [3.30.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.29.0...v3.30.0) (2026-12-08)
+
+### Features
+
+* **api:** add resources referenced by markdown documents to manifest ([182ae10](https://github.com/Forsakringskassan/docs-generator/commit/182ae10c8d779472ac3e59c8f01cb04c269e8ee3))
+* copy resources referenced by markdown documents in `extractMarkdownProcessor` ([725c6d0](https://github.com/Forsakringskassan/docs-generator/commit/725c6d0ec9d6d1c8d73b06cccb30e30966745d61))
+* separate the base theme from the FKUI theme (refs SFKUI-7257) ([3c09ecb](https://github.com/Forsakringskassan/docs-generator/commit/3c09ecb13bfe15a3fef31e054024181044e9f4a4))
+
+### Bug Fixes
+
+* **deps:** update dependency i18next to v27.2.11 ([7e9e6ec](https://github.com/Forsakringskassan/docs-generator/commit/7e9e6ec66af43998b7eda39c8874feb9b3501bd7))
+
 ## [3.29.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.28.0...v3.29.0) (2026-12-07)
 
 ### Features
