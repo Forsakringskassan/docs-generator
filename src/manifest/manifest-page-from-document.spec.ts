@@ -1,6 +1,7 @@
 import dedent from "dedent";
 import { describe, expect, it } from "vitest";
 import { type DocumentPage } from "../document";
+import { exampleDependenciesKey } from "../examples/example-dependencies-state";
 import { createMockDocument } from "../utils";
 import { manifestPageFromDocument } from "./manifest-page-from-document";
 
@@ -46,6 +47,43 @@ describe("manifestPageFromDocument()", () => {
         const doc = createDocument({ body });
         const page = manifestPageFromDocument(context, doc);
         expect(page.resources).toEqual([{ src: "docs/foo/cat.jpg" }]);
+    });
+
+    it("should list files needed by examples", () => {
+        expect.assertions(1);
+        const body = dedent`
+            \`\`\`import
+            Example.vue
+            \`\`\`
+
+            \`\`\`vue
+            <template><p>inline</p></template>
+            \`\`\`
+        `;
+        const doc = createDocument({ body });
+        const dependencies = new Map([
+            [
+                exampleDependenciesKey("docs/foo/page.md", "Example.vue"),
+                ["Example.vue", "dependency.ts"],
+            ],
+        ]);
+        const page = manifestPageFromDocument(context, doc, dependencies);
+        expect(page.examples.map((it) => it.files)).toEqual([
+            ["Example.vue", "dependency.ts"],
+            [],
+        ]);
+    });
+
+    it("should list example file when dependencies are unknown", () => {
+        expect.assertions(1);
+        const body = dedent`
+            \`\`\`import
+            Example.vue
+            \`\`\`
+        `;
+        const doc = createDocument({ body });
+        const page = manifestPageFromDocument(context, doc);
+        expect(page.examples.map((it) => it.files)).toEqual([["Example.vue"]]);
     });
 
     it("should not list resources for non-markdown documents", () => {

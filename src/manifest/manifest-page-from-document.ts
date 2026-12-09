@@ -1,6 +1,10 @@
 import path from "node:path/posix";
 import markdownIt, { type Env } from "markdown-it";
 import { type DocumentOutline, type DocumentPage } from "../document";
+import {
+    type ExampleDependencies,
+    exampleDependenciesKey,
+} from "../examples/example-dependencies-state";
 import { parseInfostring } from "../examples/parse-infostring";
 import { type ProcessorContext } from "../processor-context";
 import {
@@ -29,7 +33,25 @@ interface MarkdownEnv extends Env {
     readonly examples: ManifestExamples;
     readonly resources: ManifestResources;
     readonly exampleFileMatcher: FileMatcher;
+    readonly dependencies: ExampleDependencies;
     readonly fullPath: string;
+}
+
+/**
+ * Get all files needed by an example: the example file itself and all files
+ * found when compiling the example. Inline examples have no files.
+ */
+function getExampleFiles(
+    dependencies: ExampleDependencies,
+    parent: string,
+    src: string | null,
+): string[] {
+    if (!src) {
+        return [];
+    }
+    const key = exampleDependenciesKey(parent, src);
+    const found = dependencies.get(key) ?? [];
+    return Array.from(new Set([src, ...found]));
 }
 
 const md = markdownIt();
@@ -41,7 +63,12 @@ md.renderer.rules.fence = (
     env,
     /* eslint-disable-next-line sonarjs/no-invariant-returns -- function works as intended */
 ) => {
-    const { examples: collected, exampleFileMatcher } = env as MarkdownEnv;
+    const {
+        examples: collected,
+        exampleFileMatcher,
+        dependencies,
+        fullPath,
+    } = env as MarkdownEnv;
     const { content, info, map } = tokens[idx];
     const { language: rawLanguage, tags } = parseInfostring(info);
     const hashContent = `${String(map?.[0])}:${String(map?.[1])}:${info}:${content}`;
@@ -69,6 +96,7 @@ md.renderer.rules.fence = (
     collected.push({
         name,
         src,
+        files: getExampleFiles(dependencies, fullPath, src),
         selector: `#example-${fingerprint}`,
         language: extension ?? language,
         tags,
@@ -101,6 +129,7 @@ function flattenOutline(outline: DocumentOutline): ManifestOutline {
 function findExamplesAndResources(
     context: Pick<ProcessorContext, "exampleFileMatcher">,
     doc: DocumentPageLike,
+    dependencies: ExampleDependencies,
 ): { examples: ManifestExamples; resources: ManifestResources } {
     const { exampleFileMatcher } = context;
     if (doc.format !== "markdown") {
@@ -110,6 +139,7 @@ function findExamplesAndResources(
     const resources: ManifestResources = [];
     md.render(doc.body, {
         exampleFileMatcher,
+        dependencies,
         examples,
         resources,
         fullPath: doc.fileInfo.fullPath,
@@ -119,13 +149,19 @@ function findExamplesAndResources(
 
 /**
  * @internal
+ * @param dependencies - Files needed by each compiled example.
  */
 export function manifestPageFromDocument(
     context: Pick<ProcessorContext, "exampleFileMatcher">,
     doc: DocumentPageLike,
+    dependencies: ExampleDependencies = new Map(),
 ): ManifestPage {
     const { body, fileInfo, format } = doc;
-    const { examples, resources } = findExamplesAndResources(context, doc);
+    const { examples, resources } = findExamplesAndResources(
+        context,
+        doc,
+        dependencies,
+    );
     return {
         path: getOutputFilePath("", fileInfo),
         src: doc.fileInfo.fullPath,

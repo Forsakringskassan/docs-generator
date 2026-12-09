@@ -1,10 +1,10 @@
-import { existsSync } from "node:fs";
 import { parentPort } from "node:worker_threads";
 import { version } from "vue";
 import { type Plugin, build as esbuild } from "esbuild";
 import { virtualEntryPlugin } from "../esbuild";
 import { tsconfigPath as tsconfig } from "../tsconfig-path";
 import { type ExampleCompileTask } from "./example-task";
+import { findDependencies } from "./find-dependencies";
 import { vuePlugin as Vue3Plugin } from "plugin-vue3";
 
 /**
@@ -41,7 +41,8 @@ export interface CompileResponse<T = unknown> {
  * @internal
  */
 export type CompileResult = ExampleCompileTask & {
-    readonly inputs: Set<string>;
+    /** all files needed by the example (relative to project root) */
+    readonly inputs: string[];
 };
 
 /**
@@ -98,8 +99,7 @@ async function compileExample(
         },
         plugins: [virtualEntryPlugin(virtualEntries), VuePlugin()],
     });
-    const inputs = new Set(Object.keys(metafile.inputs).filter(existsSync));
-    inputs.add(task.sourceFile);
+    const inputs = await findDependencies(task, { metafile });
     return { ...task, inputs };
 }
 

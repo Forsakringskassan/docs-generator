@@ -1,5 +1,10 @@
 import cliProgress from "cli-progress";
 import { type DocumentPage, isDocumentPage } from "../document";
+import {
+    type ExampleDependencies,
+    exampleDependenciesKey,
+    exampleDependenciesState,
+} from "../examples/example-dependencies-state";
 import { type Processor } from "../processor";
 import { render } from "./render";
 import { type RenderOptions } from "./render-options";
@@ -15,13 +20,19 @@ const progressbar = new cliProgress.SingleBar({
 export function nunjucksProcessor(
     options: Omit<
         RenderOptions,
-        "templateBlocks" | "templateData" | "addResource"
+        | "templateBlocks"
+        | "templateData"
+        | "addResource"
+        | "addCompiledExamples"
     >,
 ): Processor {
     return {
         after: ["render"],
         name: "nunjucks-renderer",
         async handler(context) {
+            const dependencies: ExampleDependencies = new Map();
+            context.setState(exampleDependenciesState, dependencies);
+
             function renderDocument(doc: DocumentPage): Promise<string | null> {
                 return render(doc, context.docs, {
                     ...options,
@@ -36,6 +47,15 @@ export function nunjucksProcessor(
                     linkResolvers: options.linkResolvers,
                     addResource(dst, src) {
                         context.addResource(dst, src);
+                    },
+                    addCompiledExamples(results) {
+                        for (const { parent, sourceFile, inputs } of results) {
+                            const key = exampleDependenciesKey(
+                                parent,
+                                sourceFile,
+                            );
+                            dependencies.set(key, inputs);
+                        }
                     },
                 });
             }

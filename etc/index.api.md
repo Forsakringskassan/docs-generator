@@ -267,6 +267,7 @@ export interface Manifest {
         examples: Array<{
             name?: string;
             src: string | null;
+            files: string[];
             selector: string;
             language: string;
             tags: string[];
