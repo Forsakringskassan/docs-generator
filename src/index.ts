@@ -2,6 +2,16 @@
 
 export { type CompileOptions, type ResourceTask } from "./assets";
 export { availableProcessors } from "./available-processors";
+export {
+    type Cache,
+    type CacheFlushFilter,
+    type CacheGetOptions,
+    type CacheKey,
+    type CacheProperties,
+    type CacheValue,
+    type DependencyLookupOptions,
+    type Serializable,
+} from "./cache";
 export { defineSources } from "./define-sources";
 export {
     type ComponentAttribute,

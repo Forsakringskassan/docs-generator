@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import pathPosix from "node:path/posix";
@@ -104,25 +104,8 @@ function findSidenav(
     }
 }
 
-function cache(
-    cacheFolder: string,
-    outputFolder: string,
-): (it: { outputFile: string }) => boolean {
-    return (it: { outputFile: string }) => {
-        const cacheFile = path.join(cacheFolder, it.outputFile);
-        const outputFile = path.join(outputFolder, it.outputFile);
-        /* @todo technical debt: shame on me, doing side-effects in a filter function :( and not even async */
-        if (existsSync(cacheFile)) {
-            copyFileSync(cacheFile, outputFile);
-            return false;
-        }
-        return true;
-    };
-}
-
 async function compileExamples(options: {
     fileInfo: FileInfo;
-    cacheFolder: string;
     outputFolder: string;
     tasks: ExampleCompileTask[];
     assets: AssetInfo[];
@@ -137,15 +120,7 @@ async function compileExamples(options: {
         ...assets.map((it) => it.name),
         ...vendors.map((it) => it.package),
     ];
-    const cacheFolder = path.posix.join(options.cacheFolder, fileInfo.path);
     const outputFolder = path.posix.join(options.outputFolder, fileInfo.path);
-    const cacheMiss = cache(cacheFolder, outputFolder);
-    const dirtyTasks = tasks.filter(cacheMiss);
-
-    /* skip forking if there are no tasks to be run anyway */
-    if (dirtyTasks.length === 0) {
-        return;
-    }
 
     const ref = taskRef++;
     const message: CompileMessage = {
@@ -153,7 +128,7 @@ async function compileExamples(options: {
         ref,
         outputFolder,
         external,
-        tasks: dirtyTasks,
+        tasks,
     };
 
     return new Promise((resolve, reject) => {
@@ -179,7 +154,6 @@ async function compileExamples(options: {
 
 async function compileStandalones(options: {
     fileInfo: FileInfo;
-    cacheFolder: string;
     outputFolder: string;
     templateFolders: string[];
     tasks: ExampleStandaloneTask[];
@@ -192,17 +166,14 @@ async function compileStandalones(options: {
         return;
     }
 
-    const cacheFolder = path.posix.join(options.cacheFolder, fileInfo.path);
     const outputFolder = path.posix.join(options.outputFolder, fileInfo.path);
-    const cacheMiss = cache(cacheFolder, outputFolder);
-    const dirtyTasks = tasks.filter(cacheMiss);
 
     const standaloneTemplate = findTemplate(
         templateFolders,
         fileInfo,
         "example",
     );
-    for (const task of dirtyTasks) {
+    for (const task of tasks) {
         const outputFile = path.join(outputFolder, task.outputFile);
         const content = await renderTemplate(standaloneTemplate, {
             ...templateData,
@@ -244,7 +215,6 @@ export async function render(
     const {
         i18n,
         outputFolder,
-        cacheFolder,
         exampleFileMatcher,
         nav,
         templateFolders,
@@ -457,7 +427,6 @@ export async function render(
         );
         await compileExamples({
             fileInfo,
-            cacheFolder,
             outputFolder,
             tasks: generatedExamples,
             assets,
@@ -472,7 +441,6 @@ export async function render(
     try {
         await compileStandalones({
             fileInfo,
-            cacheFolder,
             outputFolder,
             templateFolders,
             tasks: generatedStandalone,

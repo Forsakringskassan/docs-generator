@@ -14,7 +14,6 @@ export interface RenderOptions {
         lang: string;
     };
     outputFolder: string;
-    cacheFolder: string;
     exampleFolders: string[];
     i18n: i18n;
     templateFolders: string[];

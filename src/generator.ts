@@ -1,10 +1,8 @@
-import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { styleText } from "node:util";
 import inter from "@fontsource-variable/inter/metadata.json";
-import fse from "fs-extra";
 import { createInstance as i18next } from "i18next";
 import {
     type CSSAsset,
@@ -15,6 +13,7 @@ import {
     jsAssetProcessor,
     staticResourcesProcessor,
 } from "./assets";
+import { FileSystemCache } from "./cache";
 import { compileProcessorRuntime } from "./compile-processor-runtime";
 import { type Document, isDocumentPage } from "./document";
 import { type SourceFiles, fileReaderProcessor } from "./file-reader";
@@ -76,7 +75,10 @@ export interface GeneratorOptions {
     /** Output folder. Default: `public` */
     outputFolder?: string;
 
-    /** Where cached content is stored. Default: `temp/docs` */
+    /**
+     * Where the cache is stored. The cache is persistent between builds, remove
+     * the folder to discard the cache. Default: `temp/docs`
+     */
     cacheFolder?: string;
 
     /** List of folders to search when locating examples (searched recursively). Default: `[]` */
@@ -328,7 +330,7 @@ export class Generator {
     private site: GeneratorSiteOptions;
     private bundleDefaultFont: boolean;
     private outputFolder: string;
-    private cacheFolder: string;
+    private readonly cache: FileSystemCache;
     private assetFolder: string;
     private exampleFolders: string[];
     private templateFolders: string[];
@@ -383,7 +385,7 @@ export class Generator {
         this.site = options.site;
         this.bundleDefaultFont = options.bundleDefaultFont ?? true;
         this.outputFolder = options.outputFolder ?? "./public";
-        this.cacheFolder = options.cacheFolder ?? "./temp/docs";
+        this.cache = new FileSystemCache(options.cacheFolder ?? "./temp/docs");
         this.assetFolder = path.posix.join(this.outputFolder, "assets");
         this.exampleFolders = options.exampleFolders ?? [];
         this.templateFolders = options.templateFolders ?? [];
@@ -605,7 +607,6 @@ export class Generator {
         const {
             site,
             outputFolder,
-            cacheFolder,
             assetFolder,
             exampleFolders,
             templateFolders,
@@ -646,7 +647,6 @@ export class Generator {
                     ...site,
                 },
                 outputFolder,
-                cacheFolder,
                 i18n,
                 exampleFolders,
                 templateFolders,
@@ -686,7 +686,11 @@ export class Generator {
             filename: "partials/component-aside.html",
         });
 
-        return runProcessors(context, processors);
+        try {
+            return await runProcessors(context, processors);
+        } finally {
+            await this.cache.save();
+        }
     }
 
     /**
@@ -705,17 +709,8 @@ export class Generator {
     }
 
     private async _prepareFolders(): Promise<void> {
-        const { outputFolder, cacheFolder, assetFolder } = this;
-        await fs.rm(cacheFolder, { force: true, recursive: true });
-        if (existsSync(outputFolder)) {
-            await fs.mkdir(path.dirname(cacheFolder), { recursive: true });
-
-            /* `fs.rename(..)` does not work on windows when subdirectories are
-             * involved, these two operations are ofcourse much slower and not
-             * atomic but better than crashing */
-            await fse.copy(outputFolder, cacheFolder);
-            await fs.rm(outputFolder, { recursive: true });
-        }
+        const { outputFolder, assetFolder } = this;
+        await fs.rm(outputFolder, { force: true, recursive: true });
         await fs.mkdir(outputFolder, { recursive: true });
         await fs.mkdir(assetFolder, { recursive: true });
         await fs.mkdir("temp", { recursive: true });
