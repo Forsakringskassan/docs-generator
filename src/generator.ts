@@ -35,7 +35,7 @@ import { type ProcessorStage } from "./processor-stage";
 import { redirectProcessor } from "./processors";
 import { type TemplateLoader, nunjucksProcessor } from "./render";
 import { createTemplateLoader } from "./render/render";
-import { serve } from "./serve";
+import { invalidate, serve } from "./serve";
 import { sortProcessors } from "./sort-processors";
 import { type StateMap } from "./state-map";
 import {
@@ -344,6 +344,7 @@ export class Generator {
     private resources: ResourceTask[];
     private sourceFiles: SourceFiles[];
     private markdownOptions: GeneratorOptions["markdown"];
+    private runtimeCompiled = false;
 
     /**
      * @deprecated Pass in `import.meta.dirname` as first argument instead.
@@ -661,7 +662,12 @@ export class Generator {
             ...this.processors,
         ];
 
-        compileProcessorRuntime(this, import.meta.url, processors);
+        /* only queue the runtime scripts once or each rebuild (e.g. when
+         * serving) adds the same scripts again */
+        if (!this.runtimeCompiled) {
+            compileProcessorRuntime(this, import.meta.url, processors);
+            this.runtimeCompiled = true;
+        }
 
         const exampleFileMatcher = await fileMatcher(examplePatterns, {
             ignore: [],
@@ -701,15 +707,42 @@ export class Generator {
      * Start a development server hosting the generated documentation.
      */
     public serve(): Promise<void> {
-        const { outputFolder, sourceFiles } = this;
-        const watch = sourceFiles.flatMap((it) => it.include);
+        const { outputFolder, sourceFiles, exampleFolders } = this;
+        const watch = [
+            ...sourceFiles.flatMap((it) => it.include),
+            ...exampleFolders,
+        ];
         return serve({
             outputFolder,
             watch,
-            rebuild: (_filePath: string[]) => {
-                return this.build();
+            rebuild: (filePaths: string[]) => {
+                return this.rebuild(filePaths);
             },
         });
+    }
+
+    /**
+     * Rebuild the documents affected by changes to the given files.
+     */
+    private async rebuild(filePaths: string[]): Promise<string[]> {
+        const patterns = this.sourceFiles.flatMap((it) => it.include);
+        const isSourceFile = (filePath: string): boolean => {
+            return patterns.some((it) => path.matchesGlob(filePath, it));
+        };
+        const dependents = await invalidate(this.cache, filePaths);
+
+        /* a file which is not a source file and nothing depends on does not
+         * affect the output, e.g. files written to an example folder by a
+         * processor during the build */
+        if (dependents.length === 0 && !filePaths.some(isSourceFile)) {
+            return [];
+        }
+
+        /* eslint-disable-next-line no-console -- expected to log */
+        console.log(
+            `${String(filePaths.length)} file(s) changed, ${String(dependents.length)} dependent resource(s) affected`,
+        );
+        return this.build();
     }
 
     private async _prepareFolders(): Promise<void> {
