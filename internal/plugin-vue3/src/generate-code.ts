@@ -19,6 +19,10 @@ export interface ExampleOptions {
     code: string;
     /** absolute path to setup function */
     setupPath: string | null;
+    /** output path of the page containing the example (relative to output folder) */
+    page: string;
+    /** occurrence of this example on the page, starting at 1 */
+    occurrence: number;
 }
 
 export interface ExampleResult {
@@ -50,21 +54,28 @@ function escapeHtml(str: string): string {
     );
 }
 
-let counter = 1;
-
-export function getUniqueId(slug: string, fingerprint: string): string {
+/**
+ * Get a stable id for an example. The id is used for the DOM id, the scope id
+ * and the compiled filename. It must only depend on the example itself and
+ * where it is used, never on what else has been generated before it.
+ */
+export function getUniqueId(
+    options: Pick<
+        ExampleOptions,
+        "slug" | "fingerprint" | "page" | "occurrence"
+    >,
+): string {
+    const { slug, fingerprint, page, occurrence } = options;
     return crypto
         .createHash("md5")
-        .update(slug)
-        .update(fingerprint)
-        .update(String(counter++))
+        .update(JSON.stringify([slug, fingerprint, page, occurrence]))
         .digest("hex")
         .slice(0, 6);
 }
 
 export function generateCode(options: ExampleOptions): ExampleResult {
-    const { slug, fingerprint, code, filename, setupPath } = options;
-    const id = getUniqueId(slug, fingerprint);
+    const { slug, code, filename, setupPath } = options;
+    const id = getUniqueId(options);
     const exampleId = `example-${id}`;
     const selector = `#${exampleId}`;
     const asset = `${slug}-${id}.js`;

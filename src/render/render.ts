@@ -314,6 +314,8 @@ export async function render(
 
     const generatedExamples: ExampleCompileTask[] = [];
     const generatedStandalone: ExampleStandaloneTask[] = [];
+    const page = pathPosix.join(fileInfo.path, fileInfo.outputName);
+    const occurrences = new Map<string, number>();
 
     const markdownRenderer = createMarkdownRenderer({
         docs,
@@ -323,6 +325,8 @@ export async function render(
                 language,
                 filename,
                 parent: fileInfo.fullPath,
+                page,
+                occurrences,
                 setupPath: options.setupPath,
                 exampleFolders: options.exampleFolders,
                 tags,
