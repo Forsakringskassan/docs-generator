@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileResource } from "../../cache";
 import { type DocumentPartial } from "../../document";
 import { normalizePath } from "../../utils";
+import { type FileReaderFactory } from "../file-reader";
 import { type ComponentAPI } from "./component-api";
 import { findTranslations } from "./find-translations";
 import { generateEventTable } from "./generate-event-table";
@@ -72,11 +74,20 @@ async function parseTranslation(
  *
  * @public
  */
-export async function vueFileReader(
+export function vueFileReader(
     filePath: string,
-): Promise<DocumentPartial[]> {
-    const translated = await translateAPI(filePath);
-    const vueApi = parseAPI(filePath, translated);
-    const vueTranslation = await parseTranslation(translated.slug, filePath);
-    return [vueApi, vueTranslation];
+): FileReaderFactory<DocumentPartial> {
+    return async ({ cache }) => {
+        const translated = await cache.getOrInsertComputed(
+            fileResource(filePath),
+            "componentApi",
+            () => translateAPI(filePath),
+        );
+        const vueApi = parseAPI(filePath, translated);
+        const vueTranslation = await parseTranslation(
+            translated.slug,
+            filePath,
+        );
+        return [vueApi, vueTranslation];
+    };
 }

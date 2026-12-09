@@ -37,6 +37,7 @@ export {
     partialFileReader,
     vueFileReader,
 } from "./file-reader";
+export type * from "./file-reader/vue-file-reader/component-api";
 export {
     type GeneratorOptions,
     type GeneratorSiteOptions,

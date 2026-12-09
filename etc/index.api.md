@@ -57,6 +57,8 @@ export type CacheKey = keyof CacheProperties;
 
 // @public
 export interface CacheProperties {
+    // @internal
+    componentApi: ComponentAPI;
     dependencies: string[];
     // @internal
     outline: DocumentOutline;
@@ -74,10 +76,94 @@ export interface CompileOptions {
     priority: number;
 }
 
+// @internal (undocumented)
+export interface ComponentAPI {
+    // (undocumented)
+    readonly events: ComponentEvent[];
+    // (undocumented)
+    readonly models: ComponentModel[];
+    // (undocumented)
+    readonly name: string;
+    // (undocumented)
+    readonly props: ComponentProp[];
+    // (undocumented)
+    readonly slots: ComponentSlot[];
+    // (undocumented)
+    readonly slug: string;
+}
+
 // @public (undocumented)
 export interface ComponentAttribute {
     name: string;
     source?: string;
+}
+
+// @internal (undocumented)
+export interface ComponentEvent {
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    readonly name: string;
+    // (undocumented)
+    readonly properties: Array<{
+        name: string;
+        type: string;
+        description: string | null;
+    }>;
+}
+
+// @internal (undocumented)
+export interface ComponentModel {
+    // (undocumented)
+    readonly default: {
+        value: string;
+    } | null;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    readonly required: boolean;
+    // (undocumented)
+    readonly type: string | null;
+}
+
+// @internal (undocumented)
+export interface ComponentProp {
+    // (undocumented)
+    readonly default: {
+        value: string;
+    } | null;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    readonly required: boolean;
+    // (undocumented)
+    readonly type: string | null;
+}
+
+// @internal (undocumented)
+export interface ComponentSlot {
+    // (undocumented)
+    readonly bindings: Array<{
+        name: string;
+        type: string;
+        description: string | null;
+    }>;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    readonly name: string;
 }
 
 // @public
@@ -710,7 +796,7 @@ export interface VersionProcessorOptions extends ProcessorOptions {
 }
 
 // @public
-export function vueFileReader(filePath: string): Promise<DocumentPartial[]>;
+export function vueFileReader(filePath: string): FileReaderFactory<DocumentPartial>;
 
 // (No @packageDocumentation comment for this package)
 

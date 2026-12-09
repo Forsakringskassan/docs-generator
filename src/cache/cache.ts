@@ -1,4 +1,5 @@
 import { type DocumentOutline } from "../document";
+import { type ComponentAPI } from "../file-reader/vue-file-reader/component-api";
 import { type DependencyLookupOptions } from "./dependency-graph";
 
 /**
@@ -31,6 +32,13 @@ export interface CacheProperties {
      * @internal
      */
     outline: DocumentOutline;
+
+    /**
+     * The API of the Vue component in this resource.
+     *
+     * @internal
+     */
+    componentApi: ComponentAPI;
 }
 
 /**
