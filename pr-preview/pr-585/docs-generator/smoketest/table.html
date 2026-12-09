@@ -6,28 +6,28 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Smoketest: tables - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-62f3ca.css"
+            href="../assets/docs-394eb4.css"
             crossorigin
-            integrity="sha384-IRz8cV56FbGO22ZHqxgTHSiYQU/q1DhJF4v3FWAH8gPqqwa5c7jVs+qhfstbYv+M"
+            integrity="sha384-fa2mrfZd68MsEpHqNF4DVrHPmXyNyPtz5+ZTXu+rHj7muxJK66px8flwB33J65La"
             
         />
         <link
             rel="stylesheet"
-            href="../assets/fkui-c993c5.css"
+            href="../assets/fkui-3acf8a.css"
             crossorigin
-            integrity="sha384-wZ26fEjJpb9/rbXWu81QrJQLPYPrFt0j+OrqgTr1JgvLqj+nzzEYrOjR0kxcxqTI"
+            integrity="sha384-3X0t4KYQtMWc2hCpVCYm3U1dNec4Tdp3lliD3mUpwZ2DbATk35ZzDpA3HKEM9k39"
             
         />
 
         <script type="importmap">
             {
   "imports": {
-    "vue": "../assets/vendor-vue-1b0935.js",
-    "@forsakringskassan/docs-live-example": "../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js"
+    "vue": "../assets/vendor-vue-ce33b8.js",
+    "@forsakringskassan/docs-live-example": "../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js"
   },
   "integrity": {
-    "../assets/vendor-vue-1b0935.js": "sha384-bYWPJyWKeJIWX1KXs28OBnzGvmdn2S8+kM1+ZaKe5MRjUwr0gAZJJ2P9GAkOMcqS",
-    "../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js": "sha384-PDEuCCbROg9gW6fFneYpzXKS04rV0oMFHgqArEkyaM8h1d/H3HBtCKiyFWYKWVcy"
+    "../assets/vendor-vue-ce33b8.js": "sha384-q9gvCdbPgPfo+DdF8eHBWuWhJtzOGanCIGiCCMiFiZrxJ+SRspCEEUe+BLE6shMV",
+    "../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js": "sha384-SkHDehcXuHtBlPPxUjUCI97t1IEqTnr5DWbmKL8k2w1osy9RTyaqiNVF4AW/CJ3p"
   }
 }
         </script><script
@@ -38,10 +38,10 @@
             
         ></script><link
     rel="preload"
-    href="../search-data-80ce6e.json"
+    href="../search-data-96a7d4.json"
     as="fetch"
     crossorigin
-    integrity="sha384-4SXwPzbPgW6SS1n1sB35dLaY9aT++ygeQxXuBabKfIEkgxdoleNxLT5tWvUKz04V"
+    integrity="sha384-kILGz0grCc/OycGAl6eR0H0VMdeODOzvh5vJdIAGldC+u9b8cgoEjVFFP3O+MjfN"
     id="search-data"
 />
 
@@ -69,14 +69,8 @@
 <template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <span class="docs-icon-stack docs-icon-stack--info">
-            <svg class="docs-icon icon--circle" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-circle"></use>
-            </svg>
-            <svg class="docs-icon icon--i" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-i"></use>
-            </svg>
-        </span>
+        <docs-icon name="circle" class="docs-motd__icon-circle" aria-hidden="true"></docs-icon>
+        <docs-icon name="i" class="docs-motd__icon-i" aria-hidden="true"></docs-icon>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
@@ -98,16 +92,14 @@
         <div class="docs-page-header__right"><div class="docs-mobile-nav">
     <input id="mobile-toggle" type="checkbox" class="sr-only" aria-label="Open/close menu" />
     <label for="mobile-toggle" class="docs-mobile-nav-label">
-        <svg class="docs-icon"><use href="#docs-icon-menu"></use></svg>
+        <docs-icon name="menu" aria-hidden="true"></docs-icon>
         <span>Menu</span>
     </label>
     <nav id="nav-container" class="docs-mobile-navigation" aria-label="Mobile primary">
         <div class="docs-mobile-nav__header">
             <label for="mobile-toggle" class="docs-mobile-nav__close">
                 <span class="docs-mobile-nav__close__text">Close</span>
-                <svg class="docs-icon" focusable="false" aria-hidden="true">
-                    <use href="#docs-icon-close"></use>
-                </svg>
+                <docs-icon name="close" aria-hidden="true"></docs-icon>
             </label>
         </div><div id="mobile-sidenav">
 <div class="docs-mobile-nav-wrapper" >
@@ -120,15 +112,20 @@
 
     <li class="expandable">
         <details >
-            <summary>Markdown <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Markdown
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
                 
                     
                         
+                    
+                
                     
                 
                     
@@ -175,9 +172,12 @@
 
     <li class="expandable">
         <details >
-            <summary>API documentation <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                API documentation
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -232,9 +232,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Code preview <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Code preview
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -336,9 +339,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Containers <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Containers
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -429,6 +435,19 @@
 
 <li class="link ">
         <a
+            href="../markdown/inline-tags.html"
+            
+            
+            
+            data-path="markdown/inline-tags.html"
+            
+        >
+            Inline tags
+        </a>
+    </li>
+
+<li class="link ">
+        <a
             href="../markdown/mermaid.html"
             
             
@@ -478,9 +497,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Layout <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Layout
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -510,9 +532,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Custom layout <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Custom layout
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -643,9 +668,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Live example <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Live example
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -702,9 +730,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Navigation <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Navigation
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -794,9 +825,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Expandable group <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Expandable group
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -896,9 +930,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Sorted group <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Sorted group
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -988,9 +1025,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Processors <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Processors
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -1212,9 +1252,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Theme <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Theme
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -1314,15 +1357,20 @@
 
     <li class="expandable">
         <details >
-            <summary>Configuration <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Configuration
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
                 
                     
                         
+                    
+                
                     
                 
                     
@@ -1373,6 +1421,19 @@
             
         >
             Workers
+        </a>
+    </li>
+
+<li class="link ">
+        <a
+            href="../configuration/file-readers.html"
+            
+            
+            
+            data-path="configuration/file-readers.html"
+            
+        >
+            Writing a file reader
         </a>
     </li></ul>
 
@@ -1446,18 +1507,16 @@
                 <div class="toolbar"><div class="toolbar__item">
     <form id="docs-search" role="search">
         <button type="submit">
-            <svg focusable="false" class="search__icon">
-                <use xlink:href="#docs-icon-search"></use>
-            </svg>
+            <docs-icon name="search" class="docs-search__icon" aria-hidden="true"></docs-icon>
             Search <kbd>ctrl-k</kbd>
         </button>
     </form>
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/types-import</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/35bf83e816ce8c13c74bf7c5d2821cf5a5f0192a">35bf83e</a>)<br />
+        <span class="version-text-block">feature/types-import</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/9ff0468e41a1f8af0787a05f9296f60ca4e878f7">9ff0468</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/585">PR 585</a><br />
-       <span class="version-text-block">2026-11-20 15:44</span>
+       <span class="version-text-block">2026-12-09 09:31</span>
     </span>
 </div>
 </div>
@@ -1472,8 +1531,8 @@
 
     <input id="nav-toggle" type="checkbox" class="sidenav__toggle" aria-label="Open/close navigation" />
     <label for="nav-toggle" class="sidenav__toggle-label">
-         <svg class="docs-icon icon-menu"><use href="#docs-icon-menu"></use></svg>
-         <svg class="docs-icon icon-back"><use href="#docs-icon-chevrons-left"></use></svg>
+         <docs-icon name="menu" class="sidenav__toggle-icon-menu" aria-hidden="true"></docs-icon>
+         <docs-icon name="chevrons-left" class="sidenav__toggle-icon-back" aria-hidden="true"></docs-icon>
     </label>
 <nav class="navigation" aria-label="Sekundär">
 <ul><li class="link active">
@@ -1501,9 +1560,7 @@
                         <details id="docs-outline">
                             <summary class="outline__heading">
                                 In this article
-                                <svg focusable="false" class="docs-icon" aria-hidden="true">
-                                    <use href="#docs-icon-arrow-down"></use>
-                                </svg>
+                                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
                             </summary>
                             <ul>
                                 
@@ -1800,9 +1857,7 @@
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-close"></use>
-            </svg>
+            <docs-icon name="close" aria-hidden="true"></docs-icon>
         </button>
     </div>
 
@@ -1835,9 +1890,7 @@
         <h1 class="docs-modal__title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-close"></use>
-            </svg>
+            <docs-icon name="close" aria-hidden="true"></docs-icon>
         </button>
     </div>
     <div class="docs-modal__body" id="version-list">
@@ -1868,16 +1921,16 @@
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../assets/processors_selectable-version_select-version-ac4f67.js"
+            src="../assets/processors_selectable-version_select-version-9586f3.js"
             type="module"
             crossorigin
-            integrity="sha384-iKnlBzZMOMhTyWE5+m1Daa5JghSeLH08GE8s66h1JnzC0nQ15Inf+jPKQiS6sJ+h"
+            integrity="sha384-W5V9865qCQ9cczUhGHWPLx7SeVk58pPptZ90EKvpH/jWf2eiMPefpfwM4whqG2pU"
             
         ></script><script
-            src="../assets/runtime-a62603.js"
+            src="../assets/runtime-20c132.js"
             type="module"
             crossorigin
-            integrity="sha384-D9hcmcgBefP5yMtat5r4cBjvdp0hun5VaUCqFGng67T2lGWkrL+nTgXD5EozKaCt"
+            integrity="sha384-AZlCbldZtqye2PD0M4MFxiHTlaPuPKd22q5p1OrW3oEQZVdKV5x2cEGl/4+XYG4e"
             
         ></script>
     </body>

@@ -6,28 +6,28 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Theme - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-62f3ca.css"
+            href="../assets/docs-394eb4.css"
             crossorigin
-            integrity="sha384-IRz8cV56FbGO22ZHqxgTHSiYQU/q1DhJF4v3FWAH8gPqqwa5c7jVs+qhfstbYv+M"
+            integrity="sha384-fa2mrfZd68MsEpHqNF4DVrHPmXyNyPtz5+ZTXu+rHj7muxJK66px8flwB33J65La"
             
         />
         <link
             rel="stylesheet"
-            href="../assets/fkui-c993c5.css"
+            href="../assets/fkui-3acf8a.css"
             crossorigin
-            integrity="sha384-wZ26fEjJpb9/rbXWu81QrJQLPYPrFt0j+OrqgTr1JgvLqj+nzzEYrOjR0kxcxqTI"
+            integrity="sha384-3X0t4KYQtMWc2hCpVCYm3U1dNec4Tdp3lliD3mUpwZ2DbATk35ZzDpA3HKEM9k39"
             
         />
 
         <script type="importmap">
             {
   "imports": {
-    "vue": "../assets/vendor-vue-1b0935.js",
-    "@forsakringskassan/docs-live-example": "../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js"
+    "vue": "../assets/vendor-vue-ce33b8.js",
+    "@forsakringskassan/docs-live-example": "../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js"
   },
   "integrity": {
-    "../assets/vendor-vue-1b0935.js": "sha384-bYWPJyWKeJIWX1KXs28OBnzGvmdn2S8+kM1+ZaKe5MRjUwr0gAZJJ2P9GAkOMcqS",
-    "../assets/vendor-forsakringskassan-docs-live-example-e0d8c4.js": "sha384-PDEuCCbROg9gW6fFneYpzXKS04rV0oMFHgqArEkyaM8h1d/H3HBtCKiyFWYKWVcy"
+    "../assets/vendor-vue-ce33b8.js": "sha384-q9gvCdbPgPfo+DdF8eHBWuWhJtzOGanCIGiCCMiFiZrxJ+SRspCEEUe+BLE6shMV",
+    "../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js": "sha384-SkHDehcXuHtBlPPxUjUCI97t1IEqTnr5DWbmKL8k2w1osy9RTyaqiNVF4AW/CJ3p"
   }
 }
         </script><script
@@ -38,10 +38,10 @@
             
         ></script><link
     rel="preload"
-    href="../search-data-80ce6e.json"
+    href="../search-data-96a7d4.json"
     as="fetch"
     crossorigin
-    integrity="sha384-4SXwPzbPgW6SS1n1sB35dLaY9aT++ygeQxXuBabKfIEkgxdoleNxLT5tWvUKz04V"
+    integrity="sha384-kILGz0grCc/OycGAl6eR0H0VMdeODOzvh5vJdIAGldC+u9b8cgoEjVFFP3O+MjfN"
     id="search-data"
 />
 
@@ -69,14 +69,8 @@
 <template id="motd-message">
 <div class="docs-motd docs-motd--info">
     <span class="docs-motd__icon">
-        <span class="docs-icon-stack docs-icon-stack--info">
-            <svg class="docs-icon icon--circle" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-circle"></use>
-            </svg>
-            <svg class="docs-icon icon--i" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-i"></use>
-            </svg>
-        </span>
+        <docs-icon name="circle" class="docs-motd__icon-circle" aria-hidden="true"></docs-icon>
+        <docs-icon name="i" class="docs-motd__icon-i" aria-hidden="true"></docs-icon>
     </span><span data-bind="screenreader" class="sr-only"></span>
     <p data-bind="message"></p></div>
 </template>
@@ -98,16 +92,14 @@
         <div class="docs-page-header__right"><div class="docs-mobile-nav">
     <input id="mobile-toggle" type="checkbox" class="sr-only" aria-label="Open/close menu" />
     <label for="mobile-toggle" class="docs-mobile-nav-label">
-        <svg class="docs-icon"><use href="#docs-icon-menu"></use></svg>
+        <docs-icon name="menu" aria-hidden="true"></docs-icon>
         <span>Menu</span>
     </label>
     <nav id="nav-container" class="docs-mobile-navigation" aria-label="Mobile primary">
         <div class="docs-mobile-nav__header">
             <label for="mobile-toggle" class="docs-mobile-nav__close">
                 <span class="docs-mobile-nav__close__text">Close</span>
-                <svg class="docs-icon" focusable="false" aria-hidden="true">
-                    <use href="#docs-icon-close"></use>
-                </svg>
+                <docs-icon name="close" aria-hidden="true"></docs-icon>
             </label>
         </div><div id="mobile-sidenav">
 <div class="docs-mobile-nav-wrapper" >
@@ -120,15 +112,20 @@
 
     <li class="expandable">
         <details >
-            <summary>Markdown <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Markdown
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
                 
                     
                         
+                    
+                
                     
                 
                     
@@ -175,9 +172,12 @@
 
     <li class="expandable">
         <details >
-            <summary>API documentation <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                API documentation
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -232,9 +232,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Code preview <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Code preview
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -336,9 +339,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Containers <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Containers
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -429,6 +435,19 @@
 
 <li class="link ">
         <a
+            href="../markdown/inline-tags.html"
+            
+            
+            
+            data-path="markdown/inline-tags.html"
+            
+        >
+            Inline tags
+        </a>
+    </li>
+
+<li class="link ">
+        <a
             href="../markdown/mermaid.html"
             
             
@@ -478,9 +497,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Layout <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Layout
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -510,9 +532,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Custom layout <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Custom layout
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -643,9 +668,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Live example <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Live example
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -702,9 +730,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Navigation <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Navigation
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -794,9 +825,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Expandable group <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Expandable group
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -896,9 +930,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Sorted group <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Sorted group
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -988,9 +1025,12 @@
 
     <li class="expandable">
         <details >
-            <summary>Processors <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Processors
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -1212,9 +1252,12 @@
 
     <li class="expandable">
         <details open>
-            <summary>Theme <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Theme
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
@@ -1314,15 +1357,20 @@
 
     <li class="expandable">
         <details >
-            <summary>Configuration <svg focusable="false" class="docs-icon" aria-hidden="true"> <use href="#docs-icon-arrow-down"></use></svg></summary>
-            
+            <summary>
+                Configuration
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
 
+            
 
             
                
                 
                     
                         
+                    
+                
                     
                 
                     
@@ -1373,6 +1421,19 @@
             
         >
             Workers
+        </a>
+    </li>
+
+<li class="link ">
+        <a
+            href="../configuration/file-readers.html"
+            
+            
+            
+            data-path="configuration/file-readers.html"
+            
+        >
+            Writing a file reader
         </a>
     </li></ul>
 
@@ -1446,18 +1507,16 @@
                 <div class="toolbar"><div class="toolbar__item">
     <form id="docs-search" role="search">
         <button type="submit">
-            <svg focusable="false" class="search__icon">
-                <use xlink:href="#docs-icon-search"></use>
-            </svg>
+            <docs-icon name="search" class="docs-search__icon" aria-hidden="true"></docs-icon>
             Search <kbd>ctrl-k</kbd>
         </button>
     </form>
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/types-import</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/35bf83e816ce8c13c74bf7c5d2821cf5a5f0192a">35bf83e</a>)<br />
+        <span class="version-text-block">feature/types-import</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/9ff0468e41a1f8af0787a05f9296f60ca4e878f7">9ff0468</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/585">PR 585</a><br />
-       <span class="version-text-block">2026-11-20 15:44</span>
+       <span class="version-text-block">2026-12-09 09:31</span>
     </span>
 </div>
 </div>
@@ -1472,8 +1531,8 @@
 
     <input id="nav-toggle" type="checkbox" class="sidenav__toggle" aria-label="Open/close navigation" />
     <label for="nav-toggle" class="sidenav__toggle-label">
-         <svg class="docs-icon icon-menu"><use href="#docs-icon-menu"></use></svg>
-         <svg class="docs-icon icon-back"><use href="#docs-icon-chevrons-left"></use></svg>
+         <docs-icon name="menu" class="sidenav__toggle-icon-menu" aria-hidden="true"></docs-icon>
+         <docs-icon name="chevrons-left" class="sidenav__toggle-icon-back" aria-hidden="true"></docs-icon>
     </label>
 <nav class="navigation" aria-label="Sekundär">
 <ul><li class="link active">
@@ -1536,7 +1595,38 @@
 
                     <div id="docs-content"><p class="docs-paragraph">When using the included CSS files <code>@forsakringskassan/docs-generator/style</code> or <code>@forsakringskassan/docs-generator/style/site.css</code> these CSS variables are available for customizing the visual appearance of the site.</p>
 <p class="docs-paragraph">See <a href="./content-width.html">Content width</a> for optional maximum widths for content, text and live examples.</p>
- <div><h2 id="global" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#global">Global</a></h2><p class="docs-paragraph">Global styling, e.g. default values.</p>
+<p class="docs-paragraph">Tables and color swatches show base theme defaults.</p>
+ <div>
+            <details class="docs-messagebox docs-messagebox--details">
+                <summary class="docs-messagebox__title">
+                    Color mixes
+                </summary>
+                <dl>
+<dt>Subtle surface</dt>
+<dd><code>color-mix(in srgb, Canvas 98%, CanvasText)</code></dd>
+<dt>Secondary surface</dt>
+<dd><code>color-mix(in srgb, Canvas 96%, CanvasText)</code></dd>
+<dt>Tertiary surface</dt>
+<dd><code>color-mix(in srgb, Canvas 92%, CanvasText)</code></dd>
+<dt>Subtle border</dt>
+<dd><code>color-mix(in srgb, var(--docs-secondary-surface) 92%, CanvasText)</code></dd>
+<dt>Standard border</dt>
+<dd><code>color-mix(in srgb, Canvas 84%, CanvasText)</code></dd>
+<dt>Secondary text</dt>
+<dd><code>color-mix(in srgb, CanvasText 64%, Canvas)</code></dd>
+<dt>Warning border</dt>
+<dd><code>light-dark(var(--docs-warning-base-color), color-mix(in srgb, var(--docs-warning-base-color) 75%, Canvas))</code></dd>
+<dt>Error border</dt>
+<dd><code>light-dark(var(--docs-error-base-color), color-mix(in srgb, var(--docs-error-base-color) 90%, CanvasText))</code></dd>
+<dt>Error text</dt>
+<dd><code>light-dark(color-mix(in srgb, var(--docs-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--docs-error-base-color) 75%, CanvasText))</code></dd>
+<dt>Success border</dt>
+<dd><code>light-dark(var(--docs-success-base-color), color-mix(in srgb, var(--docs-success-base-color) 75%, CanvasText))</code></dd>
+</dl>
+
+            </details>
+        <div class="theme-variables" style="--preview-background-color: Canvas; --preview-subtle-surface: color-mix(in srgb, Canvas 98%, CanvasText); --preview-secondary-surface: color-mix(in srgb, Canvas 96%, CanvasText); --preview-tertiary-surface: color-mix(in srgb, Canvas 92%, CanvasText); --preview-subtle-border: color-mix(in srgb, var(--preview-secondary-surface) 92%, CanvasText); --preview-border-color: color-mix(in srgb, Canvas 84%, CanvasText); --preview-text-color-default: CanvasText; --preview-text-color-discrete: color-mix(in srgb, CanvasText 64%, Canvas); --preview-text-color-link: LinkText; --preview-text-color-link-hover: var(--preview-text-color-default); --preview-info-color: AccentColor; --preview-info-background: var(--preview-subtle-surface); --preview-warning-base-color: #ffbe10; --preview-warning-color: light-dark(var(--preview-warning-base-color), color-mix(in srgb, var(--preview-warning-base-color) 75%, Canvas)); --preview-warning-background: var(--preview-subtle-surface); --preview-error-base-color: #e53935; --preview-error-color: light-dark(var(--preview-error-base-color), color-mix(in srgb, var(--preview-error-base-color) 90%, CanvasText)); --preview-error-text-color: light-dark(color-mix(in srgb, var(--preview-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--preview-error-base-color) 75%, CanvasText)); --preview-error-background: var(--preview-subtle-surface); --preview-success-base-color: #008d57; --preview-success-color: light-dark(var(--preview-success-base-color), color-mix(in srgb, var(--preview-success-base-color) 75%, CanvasText)); --preview-selection-background-color: SelectedItem; --preview-selection-text-color: SelectedItemText; --preview-badge-component-color: var(--preview-text-color-default); --preview-badge-component-background: var(--preview-tertiary-surface); --preview-badge-component-border: var(--preview-tertiary-surface); --preview-badge-status-background: transparent; --preview-contextmenu-background-color: #ffffff; --preview-contextmenu-border-color: #ddddde; --preview-contextmenu-highlight-color: #e7f0e9; --preview-contextmenu-link-color-default: var(--preview-text-color-default); --preview-contextmenu-link-color-hover: var(--preview-text-color-default); --preview-contextmenu-link-background-hover: #ddddde; --preview-header-text-color-default: #1b1e23; --preview-header-text-color-discrete: #5f6165; --preview-header-background-color: transparent; --preview-header-border-color: #ddddde; --preview-footer-text-color-default: var(--preview-text-color-default); --preview-footer-text-color-discrete: var(--preview-text-color-discrete); --preview-footer-text-color-link: var(--preview-text-color-link); --preview-footer-text-color-link-hover: CanvasText; --preview-footer-background-color: var(--preview-tertiary-surface); --preview-footer-border-color: var(--preview-tertiary-surface); --preview-menu-background-color: transparent; --preview-messagebox-details-border: var(--preview-subtle-border); --preview-messagebox-details-background: var(--preview-secondary-surface); --preview-messagebox-info-border: var(--preview-info-color); --preview-messagebox-info-background: var(--preview-info-background); --preview-messagebox-warning-border: var(--preview-warning-color); --preview-messagebox-warning-background: var(--preview-warning-background); --preview-messagebox-danger-border: var(--preview-error-color); --preview-messagebox-danger-background: var(--preview-error-background); --preview-motd-text-color: var(--preview-text-color-discrete); --preview-motd-info-accent-color: var(--preview-info-color); --preview-motd-info-background-color: var(--preview-info-background); --preview-motd-link-color: var(--preview-text-color-discrete); --preview-motd-hover-color: var(--preview-text-color-default); --preview-outline-heading-heading-color: #5f6165; --preview-outline-list-border-color: #ddddde; --preview-outline-active-border-color: #116a3e; --preview-outline-hover-background-color: #ddddde; --preview-tags-optional-background-color: transparent; --preview-tags-optional-border-color: var(--preview-border-color); --preview-tags-optional-text-color: var(--preview-text-color-discrete); --preview-tags-deprecated-background-color: var(--preview-error-background); --preview-tags-deprecated-border-color: var(--preview-error-color); --preview-tags-deprecated-text-color: var(--preview-error-text-color); --preview-topnav-background-color: transparent; --preview-topnav-link-color-default: var(--preview-text-color-default); --preview-topnav-link-color-hover: var(--preview-text-color-link-hover); --preview-topnav-link-color-highlight: var(--preview-text-color-link-hover); --preview-topnav-border-color-hover: #afcfb5; --preview-topnav-border-color-highlight: #116a3e; --preview-search-text-color: inherit; --preview-search-background-color: var(--preview-background-color); --preview-search-border-color: #000; --preview-search-button-color-hover: #f4f4f4; --preview-version-text-color: var(--preview-text-color-discrete); --preview-version-link-color: var(--preview-text-color-discrete); --preview-version-hover-color: var(--preview-text-color-default); --preview-version-background-color: var(--preview-background-color); --preview-version-border-color: #000; --preview-cookie-background-color: #f5f6fa; --preview-cookie-border-color: #4a52b6; --preview-code-background-color: #f4f4f4; --preview-code-border-color: #ddddde; --preview-code-optional-background-color: #e5e5e5; --preview-navigation-active-background: #ddd; --preview-navigation-highlight-color: #116a3e; --preview-navigation-hover-color: #ddd; --preview-tab-hover-border: var(--preview-tab-hover-border-color); --preview-tab-border-color: var(--preview-tab-active-border-color)">
+<h2 id="global" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#global">Global</a></h2><p class="docs-paragraph">Global styling, e.g. default values.</p>
 <table class="table">
 <thead>
 <tr class="table__row">
@@ -1548,8 +1638,108 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-background-color)">#ffffff</code></td>
-<td class="table__column table__column--text">Default background color</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: Canvas">Canvas</code></td>
+<td class="table__column table__column--text">Default background color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-subtle-surface</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, Canvas 98%, CanvasText)">Subtle surface</code></td>
+<td class="table__column table__column--text">Shared surface color for feedback backgrounds.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-secondary-surface</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, Canvas 96%, CanvasText)">Secondary surface</code></td>
+<td class="table__column table__column--text">Shared surface color for status badges and details.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-tertiary-surface</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, Canvas 92%, CanvasText)">Tertiary surface</code></td>
+<td class="table__column table__column--text">Shared surface color for component badges, the footer and checkerboard examples.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-subtle-border</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, var(--preview-secondary-surface) 92%, CanvasText)">Subtle border</code></td>
+<td class="table__column table__column--text">Subtle border color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, Canvas 84%, CanvasText)">Standard border</code></td>
+<td class="table__column table__column--text">Standard border color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-text-color-default</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: CanvasText">CanvasText</code></td>
+<td class="table__column table__column--text">Default text color for regular text.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-text-color-discrete</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, CanvasText 64%, Canvas)">Secondary text</code></td>
+<td class="table__column table__column--text">Default color for secondary text.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-text-color-link</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: LinkText">LinkText</code></td>
+<td class="table__column table__column--text">Link text color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-text-color-link-hover</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
+<td class="table__column table__column--text">Link text color on hover.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-info-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: AccentColor">AccentColor</code></td>
+<td class="table__column table__column--text">Default info color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-info-background</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-surface)">--docs-subtle-surface</code></td>
+<td class="table__column table__column--text">Default info background.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-warning-base-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ffbe10">#ffbe10</code></td>
+<td class="table__column table__column--text">Base color for warning feedback.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-warning-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: light-dark(var(--preview-warning-base-color), color-mix(in srgb, var(--preview-warning-base-color) 75%, Canvas))">Warning border</code></td>
+<td class="table__column table__column--text">Default warning border color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-warning-background</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-surface)">--docs-subtle-surface</code></td>
+<td class="table__column table__column--text">Default warning background.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-error-base-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #e53935">#e53935</code></td>
+<td class="table__column table__column--text">Base color for error feedback.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-error-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: light-dark(var(--preview-error-base-color), color-mix(in srgb, var(--preview-error-base-color) 90%, CanvasText))">Error border</code></td>
+<td class="table__column table__column--text">Default error border color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-error-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: light-dark(color-mix(in srgb, var(--preview-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--preview-error-base-color) 75%, CanvasText))">Error text</code></td>
+<td class="table__column table__column--text">Default error text color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-error-background</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-surface)">--docs-subtle-surface</code></td>
+<td class="table__column table__column--text">Default error background.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-success-base-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #008d57">#008d57</code></td>
+<td class="table__column table__column--text">Base color for success feedback.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-success-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: light-dark(var(--preview-success-base-color), color-mix(in srgb, var(--preview-success-base-color) 75%, CanvasText))">Success border</code></td>
+<td class="table__column table__column--text">Default success border color.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-font-family</code></td>
@@ -1563,7 +1753,7 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-font-line-height</code></td>
-<td class="table__column table__column--text"><code>var(--docs-line-height)</code></td>
+<td class="table__column table__column--text"><code>--docs-line-height</code></td>
 <td class="table__column table__column--text">Deprecated alias for <code>--docs-line-height</code>. Set <code>--docs-line-height</code> to customize line height.</td>
 </tr>
 <tr class="table__row">
@@ -1576,55 +1766,27 @@
 <td class="table__column table__column--text"><code>normal</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code>.</td>
 </tr>
+</tbody>
+</table>
+<h2 id="selection" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#selection">Selection</a></h2><p class="docs-paragraph">Shared colors for selected items.</p>
+<table class="table">
+<thead>
 <tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-text-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-text-color-default)">#1b1e23</code></td>
-<td class="table__column table__column--text">Default text color for regular text.</td>
+<th class="table__column table__column--text" scope="col">Variable</th>
+<th class="table__column table__column--text" scope="col">Default value</th>
+<th class="table__column table__column--text" scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-selection-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: SelectedItem">SelectedItem</code></td>
+<td class="table__column table__column--text">Background color for selected items.</td>
 </tr>
 <tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-text-color-discrete</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-text-color-discrete)">#5f6165</code></td>
-<td class="table__column table__column--text">Default text color for discrete text (text that is less important, usually appears a bit dimmer than regular text</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-text-color-link</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-text-color-link)">#4a52b6</code></td>
-<td class="table__column table__column--text">Link text color.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-text-color-link-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-text-color-link-hover)">#1b1e23</code></td>
-<td class="table__column table__column--text">Link text color.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-info-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-info-color)">#4a52b6</code></td>
-<td class="table__column table__column--text">Default info color.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-info-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-info-background)">#f5f6fa</code></td>
-<td class="table__column table__column--text">Default info background.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-warning-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-warning-color)">#ffbe10</code></td>
-<td class="table__column table__column--text">Default warning color.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-warning-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-warning-background)">#fffcf3</code></td>
-<td class="table__column table__column--text">Default warning background.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-error-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-error-color)">#ca1515</code></td>
-<td class="table__column table__column--text">Default warning color.</td>
-</tr>
-<tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-error-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-error-background)">#fcf3f3</code></td>
-<td class="table__column table__column--text">Default warning background.</td>
+<td class="table__column table__column--text"><code>--docs-selection-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: SelectedItemText">SelectedItemText</code></td>
+<td class="table__column table__column--text">Text color on the selected background.</td>
 </tr>
 </tbody>
 </table>
@@ -1640,18 +1802,23 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-badge-component-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-badge-component-color)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Component badge text color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-badge-component-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-badge-component-background)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-tertiary-surface)">--docs-tertiary-surface</code></td>
 <td class="table__column table__column--text">Component badge background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-badge-component-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-badge-component-border)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-tertiary-surface)">--docs-tertiary-surface</code></td>
 <td class="table__column table__column--text">Component badge border color</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-badge-status-background</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
+<td class="table__column table__column--text">Status badge background color</td>
 </tr>
 </tbody>
 </table>
@@ -1667,32 +1834,32 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-background-color)">#ffffff</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ffffff">#ffffff</code></td>
 <td class="table__column table__column--text">Context menu background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-border-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Context menu border color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-highlight-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-highlight-color)">#e7f0e9</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #e7f0e9">#e7f0e9</code></td>
 <td class="table__column table__column--text">Context menu highlight color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-link-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-link-color-default)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Context menu link default color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-link-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-link-color-hover)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Context menu link hover color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-link-background-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-contextmenu-link-background-hover)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Context menu link hover background color</td>
 </tr>
 </tbody>
@@ -1709,42 +1876,42 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-family</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-family)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-family</code></td>
 <td class="table__column table__column--text">-</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">-</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h1</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h1</code> headings.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h2</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h2</code> headings.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h3</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h3</code> headings.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h4</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h4</code> headings.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h5</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h5</code> headings.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-heading-font-weight-h6</code></td>
-<td class="table__column table__column--text"><code>var(--docs-font-weight)</code></td>
+<td class="table__column table__column--text"><code>--docs-font-weight</code></td>
 <td class="table__column table__column--text">Default <code>font-weight</code> for <code>h6</code> headings.</td>
 </tr>
 <tr class="table__row">
@@ -1816,22 +1983,22 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-text-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-header-text-color-default)">#1b1e23</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-default</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #1b1e23">#1b1e23</code></td>
+<td class="table__column table__column--text">Default text color in the page header.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-text-color-discrete</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-header-text-color-discrete)">#5f6165</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-discrete</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #5f6165">#5f6165</code></td>
+<td class="table__column table__column--text">Secondary text color in the page header.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-header-background-color)">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
 <td class="table__column table__column--text">Background color for page header.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-header-border-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Border color for page header.</td>
 </tr>
 </tbody>
@@ -1848,8 +2015,8 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-focus-box-shadow</code></td>
-<td class="table__column table__column--text"><code>0 0 0 2px #ffffff, 0 0 0 4px #1b1e23, 0 0 0 6px #ffffff</code></td>
-<td class="table__column table__column--text">Triple-layer focus ring for accessibility.</td>
+<td class="table__column table__column--text"><code>none</code></td>
+<td class="table__column table__column--text">Optional focus shadow. Use <code>--docs-focus-outline</code> to customize the accompanying outline.</td>
 </tr>
 </tbody>
 </table>
@@ -1865,32 +2032,32 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-text-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-text-color-default)">#1b1e23</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-default</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
+<td class="table__column table__column--text">Default text color in the page footer.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-text-color-discrete</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-text-color-discrete)">#5f6165</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-discrete</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
+<td class="table__column table__column--text">Secondary text color in the page footer.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-text-color-link</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-text-color-link)">#4a52b6</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-link)">--docs-text-color-link</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-text-color-link-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-text-color-link-hover)">#1b1e23</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: CanvasText">CanvasText</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-background-color)">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-tertiary-surface)">--docs-tertiary-surface</code></td>
 <td class="table__column table__column--text">Background color for page footer.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-footer-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-footer-border-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-tertiary-surface)">--docs-tertiary-surface</code></td>
 <td class="table__column table__column--text">Border color for page footer.</td>
 </tr>
 </tbody>
@@ -1907,7 +2074,7 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-menu-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-menu-background-color)">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
 <td class="table__column table__column--text">Background color for sidebar.</td>
 </tr>
 <tr class="table__row">
@@ -1929,42 +2096,42 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-details-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-details-border)">#bbbbbd</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-border)">--docs-subtle-border</code></td>
 <td class="table__column table__column--text">Border color for details variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-details-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-details-background)">#f4f4f4</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-secondary-surface)">--docs-secondary-surface</code></td>
 <td class="table__column table__column--text">Background color for details variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-info-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-info-border)">var(--docs-info-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-info-color)">--docs-info-color</code></td>
 <td class="table__column table__column--text">Border color for info variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-info-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-info-background)">var(--docs-info-background)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-info-background)">--docs-info-background</code></td>
 <td class="table__column table__column--text">Background color for info variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-warning-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-warning-border)">var(--docs-warning-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-warning-color)">--docs-warning-color</code></td>
 <td class="table__column table__column--text">Border color for warning variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-warning-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-warning-background)">var(--docs-warning-background)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-warning-background)">--docs-warning-background</code></td>
 <td class="table__column table__column--text">Background color for warning variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-danger-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-danger-border)">var(--docs-error-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-error-color)">--docs-error-color</code></td>
 <td class="table__column table__column--text">Border color for danger variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-messagebox-danger-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-messagebox-danger-background)">var(--docs-error-background)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-error-background)">--docs-error-background</code></td>
 <td class="table__column table__column--text">Background color for danger variant</td>
 </tr>
 </tbody>
@@ -1981,27 +2148,27 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-motd-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-motd-text-color)">var(--docs-text-color-discrete)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Text color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-motd-info-accent-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-motd-info-accent-color)">#4a52b6</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-info-color)">--docs-info-color</code></td>
 <td class="table__column table__column--text">Accent color, info variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-motd-info-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-motd-info-background-color)">#f5f6fa</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-info-background)">--docs-info-background</code></td>
 <td class="table__column table__column--text">background color, info variant</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-motd-link-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-motd-link-color)">var(--docs-text-color-discrete)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-motd-hover-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-motd-hover-color)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 </tbody>
@@ -2018,22 +2185,22 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-heading-heading-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-outline-heading-heading-color)">#5f6165</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #5f6165">#5f6165</code></td>
 <td class="table__column table__column--text">Header color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-list-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-outline-list-border-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Outline border color in small device mode</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-active-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-outline-active-border-color)">#116a3e</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
 <td class="table__column table__column--text">Border color for the current active item</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-hover-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-outline-hover-background-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Background color during hover</td>
 </tr>
 </tbody>
@@ -2050,32 +2217,32 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-optional-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-optional-background-color)">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
 <td class="table__column table__column--text">Optional tag background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-optional-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-optional-border-color)">#5f6165</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-border-color)">--docs-border-color</code></td>
 <td class="table__column table__column--text">Optional tag border color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-optional-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-optional-text-color)">var(--docs-text-color-discrete)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Optional tag text color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-deprecated-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-deprecated-background-color)">var(--docs-error-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-error-background)">--docs-error-background</code></td>
 <td class="table__column table__column--text">Deprecated tag background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-deprecated-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-deprecated-border-color)">#1b1e23</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-error-color)">--docs-error-color</code></td>
 <td class="table__column table__column--text">Deprecated tag border color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tags-deprecated-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tags-deprecated-text-color)">var(--docs-error-background)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-error-text-color)">--docs-error-text-color</code></td>
 <td class="table__column table__column--text">Deprecated tag text color</td>
 </tr>
 </tbody>
@@ -2092,32 +2259,32 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-background-color)">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
 <td class="table__column table__column--text">Background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-link-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-link-color-default)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-link-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-link-color-hover)">var(--docs-text-color-link-hover)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-link-hover)">--docs-text-color-link-hover</code></td>
 <td class="table__column table__column--text">Link hover color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-link-color-highlight</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-link-color-highlight)">var(--docs-text-color-link-hover)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-link-hover)">--docs-text-color-link-hover</code></td>
 <td class="table__column table__column--text">Link highlight color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-border-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-border-color-hover)">#afcfb5</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #afcfb5">#afcfb5</code></td>
 <td class="table__column table__column--text">Border hover color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-border-color-highlight</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-topnav-border-color-highlight)">#116a3e</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
 <td class="table__column table__column--text">Border highlight color</td>
 </tr>
 </tbody>
@@ -2134,22 +2301,22 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-search-text-color)">inherit</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-default</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code>inherit</code></td>
+<td class="table__column table__column--text">Text color in the search dialog.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-search-background-color)">var(--docs-background-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
 <td class="table__column table__column--text">Background color for search dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-search-border-color)">#000</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #000">#000</code></td>
 <td class="table__column table__column--text">Border color for search dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-button-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-search-button-color-hover)">#f4f4f4</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #f4f4f4">#f4f4f4</code></td>
 <td class="table__column table__column--text">Button hover in top navigation</td>
 </tr>
 </tbody>
@@ -2166,27 +2333,27 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-version-text-color)">var(--docs-text-color-discrete)</code></td>
-<td class="table__column table__column--text"><code>--docs-text-color-default</code> is overridden with this value.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
+<td class="table__column table__column--text">Unused by the version dialog, which uses <code>--docs-text-color-default</code>.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-link-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-version-link-color)">var(--docs-text-color-discrete)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-hover-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-version-hover-color)">var(--docs-text-color-default)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Link color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-version-background-color)">var(--docs-background-color)</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
 <td class="table__column table__column--text">Background color for version dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-version-border-color)">#000</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #000">#000</code></td>
 <td class="table__column table__column--text">Border color for version dialog</td>
 </tr>
 </tbody>
@@ -2203,12 +2370,12 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-cookie-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-cookie-background-color)">#f5f6fa</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #f5f6fa">#f5f6fa</code></td>
 <td class="table__column table__column--text">Background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-cookie-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-cookie-border-color)">#4a52b6</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #4a52b6">#4a52b6</code></td>
 <td class="table__column table__column--text">Border color</td>
 </tr>
 </tbody>
@@ -2225,17 +2392,17 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-code-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-code-background-color)">#f4f4f4</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #f4f4f4">#f4f4f4</code></td>
 <td class="table__column table__column--text">Default code background.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-code-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-code-border-color)">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
 <td class="table__column table__column--text">Default code border.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-code-optional-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-code-optional-background-color)">#e5e5e5</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #e5e5e5">#e5e5e5</code></td>
 <td class="table__column table__column--text">darker code background.</td>
 </tr>
 </tbody>
@@ -2252,17 +2419,17 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-active-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-navigation-active-background)">#ddd</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddd">#ddd</code></td>
 <td class="table__column table__column--text">Link active background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-highlight-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-navigation-highlight-color)">#116a3e</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
 <td class="table__column table__column--text">Link highlight color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-hover-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-navigation-hover-color)">#ddd</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddd">#ddd</code></td>
 <td class="table__column table__column--text">Link hover color</td>
 </tr>
 </tbody>
@@ -2279,17 +2446,17 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tab-hover-border</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tab-hover-border)">var(--docs-tab-hover-border-color)</code></td>
+<td class="table__column table__column--text"><code>--docs-tab-hover-border-color</code></td>
 <td class="table__column table__column--text">Tab hover color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tab-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--docs-tab-border-color)">var(--docs-tab-active-border-color)</code></td>
+<td class="table__column table__column--text"><code>--docs-tab-active-border-color</code></td>
 <td class="table__column table__column--text">Tab active color</td>
 </tr>
 </tbody>
 </table>
-</div> 
+</div></div> 
 
                     </div>
                 </main>
@@ -2388,9 +2555,7 @@
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-close"></use>
-            </svg>
+            <docs-icon name="close" aria-hidden="true"></docs-icon>
         </button>
     </div>
 
@@ -2423,9 +2588,7 @@
         <h1 class="docs-modal__title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
-            <svg class="icon" focusable="false" aria-hidden="true">
-                <use xlink:href="#docs-icon-close"></use>
-            </svg>
+            <docs-icon name="close" aria-hidden="true"></docs-icon>
         </button>
     </div>
     <div class="docs-modal__body" id="version-list">
@@ -2456,16 +2619,16 @@
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../assets/processors_selectable-version_select-version-ac4f67.js"
+            src="../assets/processors_selectable-version_select-version-9586f3.js"
             type="module"
             crossorigin
-            integrity="sha384-iKnlBzZMOMhTyWE5+m1Daa5JghSeLH08GE8s66h1JnzC0nQ15Inf+jPKQiS6sJ+h"
+            integrity="sha384-W5V9865qCQ9cczUhGHWPLx7SeVk58pPptZ90EKvpH/jWf2eiMPefpfwM4whqG2pU"
             
         ></script><script
-            src="../assets/runtime-a62603.js"
+            src="../assets/runtime-20c132.js"
             type="module"
             crossorigin
-            integrity="sha384-D9hcmcgBefP5yMtat5r4cBjvdp0hun5VaUCqFGng67T2lGWkrL+nTgXD5EozKaCt"
+            integrity="sha384-AZlCbldZtqye2PD0M4MFxiHTlaPuPKd22q5p1OrW3oEQZVdKV5x2cEGl/4+XYG4e"
             
         ></script>
     </body>
