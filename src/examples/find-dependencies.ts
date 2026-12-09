@@ -1,5 +1,8 @@
 import path from "node:path";
 import { type Metafile } from "esbuild";
+import { babelSpecifiers } from "./dependencies/babel-specifiers";
+import { resolveRelative } from "./dependencies/resolve-relative";
+import { walkDependencies } from "./dependencies/walk-dependencies";
 import { type ExampleCompileTask } from "./example-task";
 
 /**
@@ -38,9 +41,12 @@ export function normalizeDependencies(filenames: Iterable<string>): string[] {
  * @internal
  * @returns Filenames relative to the project root.
  */
-export function findDependencies(
+export async function findDependencies(
     task: ExampleCompileTask,
     _options: FindDependenciesOptions,
 ): Promise<string[]> {
-    return Promise.resolve(normalizeDependencies([task.sourceFile]));
+    return await walkDependencies(task.sourceFile, {
+        getSpecifiers: babelSpecifiers,
+        resolve: resolveRelative,
+    });
 }
