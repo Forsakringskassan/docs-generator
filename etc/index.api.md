@@ -59,6 +59,8 @@ export type CacheKey = keyof CacheProperties;
 export interface CacheProperties {
     dependencies: string[];
     // @internal
+    outline: DocumentOutline;
+    // @internal
     output: string[];
 }
 
@@ -214,13 +216,14 @@ export type FileReaderFactory<T extends Document_2 = Document_2> = (options: Fil
 
 // @public
 export interface FileReaderOptions {
+    readonly cache: Cache_2;
 }
 
 // @public
 export function fileResource(filePath: string): string;
 
 // @public
-export function frontMatterFileReader(filePath: string, basePath?: string): Promise<DocumentPage[]>;
+export function frontMatterFileReader(filePath: string, basePath?: string): FileReaderFactory<DocumentPage>;
 
 // @public (undocumented)
 class Generator_2 {

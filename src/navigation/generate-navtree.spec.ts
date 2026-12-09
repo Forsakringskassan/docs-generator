@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { expect, it } from "vitest";
+import { NullCache } from "../cache";
 import { type DocumentPage } from "../document";
 import { frontMatterFileReader } from "../file-reader";
 import { generateNavtree } from "./generate-navtree";
@@ -475,7 +476,8 @@ async function* getDocsFromGlob(
         }
         const filePath = path.join(dirent.parentPath, dirent.name);
         const relativePath = path.relative(cwd, filePath);
-        const documents = await frontMatterFileReader(relativePath, basePath);
+        const reader = frontMatterFileReader(relativePath, basePath);
+        const documents = await reader({ cache: new NullCache() });
         for (const doc of documents) {
             yield doc;
         }

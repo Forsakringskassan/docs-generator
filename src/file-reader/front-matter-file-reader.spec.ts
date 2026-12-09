@@ -1,6 +1,23 @@
-import { describe, expect, it } from "vitest";
-import { type DocumentAttributes } from "../document";
-import { getDocumentAlias, parseFile } from "./front-matter-file-reader";
+import { fs, vol } from "memfs";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { type Cache, NullCache } from "../cache";
+import { type DocumentAttributes, type DocumentOutline } from "../document";
+import {
+    frontMatterFileReader,
+    getDocumentAlias,
+    parseFile,
+} from "./front-matter-file-reader";
+
+/* @ts-expect-error -- technical debt: memfs is not 100% type compatible */
+vi.mock(import("node:fs/promises"), () => {
+    return {
+        default: fs.promises,
+    };
+});
+
+beforeEach(() => {
+    vol.reset();
+});
 
 describe("getDocumentAlias()", () => {
     it("should use explicit alias as alias (string)", () => {
@@ -268,5 +285,60 @@ describe("trailing newline", () => {
         const markdown = "foo\n";
         const { body } = parseFile("foo.md", "", markdown);
         expect(body).toBe("foo\n");
+    });
+});
+
+describe("frontMatterFileReader()", () => {
+    const cachedOutline: DocumentOutline = [
+        { title: "Cached", rank: 1, anchor: "cached", subheadings: [] },
+    ];
+    const generatedOutline: DocumentOutline = [
+        { title: "Heading", rank: 1, anchor: "heading", subheadings: [] },
+    ];
+
+    beforeEach(() => {
+        vol.fromJSON({
+            "docs/foo.md": "---\ntitle: Foo\n---\n\n# Heading\n",
+        });
+    });
+
+    it("should read document", async () => {
+        expect.assertions(4);
+        const cache = new NullCache();
+        const reader = frontMatterFileReader("docs/foo.md", "docs");
+        const docs = await reader({ cache });
+        expect(docs).toHaveLength(1);
+        expect(docs[0].id).toBe("fs:docs/foo.md");
+        expect(docs[0].attributes.title).toBe("Foo");
+        expect(docs[0].body).toBe("# Heading\n");
+    });
+
+    it("should generate and store outline when missing from the cache", async () => {
+        expect.assertions(2);
+        const cache: Cache = new NullCache();
+        const set = vi.spyOn(cache, "set");
+        const reader = frontMatterFileReader("docs/foo.md");
+        const docs = await reader({ cache });
+        expect(docs[0].outline).toEqual(generatedOutline);
+        expect(set).toHaveBeenCalledExactlyOnceWith(
+            "fs:docs/foo.md",
+            "outline",
+            generatedOutline,
+            expect.any(Number),
+        );
+    });
+
+    it("should use outline from the cache", async () => {
+        expect.assertions(2);
+        const cache: Cache = new NullCache();
+        const get = vi.spyOn(cache, "get").mockResolvedValue(cachedOutline);
+        const reader = frontMatterFileReader("docs/foo.md");
+        const docs = await reader({ cache });
+        expect(docs[0].outline).toEqual(cachedOutline);
+        expect(get).toHaveBeenCalledExactlyOnceWith(
+            "fs:docs/foo.md",
+            "outline",
+            { deep: true },
+        );
     });
 });

@@ -1,3 +1,4 @@
+import { type DocumentOutline } from "../document";
 import { type DependencyLookupOptions } from "./dependency-graph";
 
 /**
@@ -23,6 +24,13 @@ export interface CacheProperties {
      * @internal
      */
     output: string[];
+
+    /**
+     * The document outline of this resource.
+     *
+     * @internal
+     */
+    outline: DocumentOutline;
 }
 
 /**

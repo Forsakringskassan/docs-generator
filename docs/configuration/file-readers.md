@@ -10,10 +10,11 @@ A reader can return zero, one, or several documents for each file.
 ## Implement a reader
 
 ```ts
-import { type Document } from "@forsakringskassan/docs-generator";
+import { type Cache, type Document } from "@forsakringskassan/docs-generator";
 
-/* eslint-disable-next-line @typescript-eslint/no-empty-object-type -- reserved for future reader options */
-export interface FileReaderOptions {}
+export interface FileReaderOptions {
+    readonly cache: Cache;
+}
 
 export type FileReader = (
     filePath: string,
@@ -76,6 +77,50 @@ export async function customFileReader(
 `id` must uniquely identify the document, and `fileInfo` determines its output location relative to `basePath`.
 This example leaves `outline` empty, so it does not provide a table of contents.
 Let read and parse errors propagate so generation fails rather than silently omitting a document.
+
+## Use the cache
+
+The options passed to the factory holds the {@link cache cache} of the generator.
+Use it to store the result of expensive operations between builds:
+
+```ts
+import fs from "node:fs/promises";
+import {
+    type Document,
+    type FileReaderOptions,
+    fileResource,
+} from "@forsakringskassan/docs-generator";
+
+declare module "@forsakringskassan/docs-generator" {
+    interface CacheProperties {
+        wordCount: number;
+    }
+}
+
+declare function createDocuments(
+    filePath: string,
+    wordCount: number,
+): Document[];
+
+/* --- cut above --- */
+
+export function customFileReader(
+    filePath: string,
+): (options: FileReaderOptions) => Promise<Document[]> {
+    return async ({ cache }) => {
+        const resource = fileResource(filePath);
+        const wordCount = await cache.getOrInsertComputed(
+            resource,
+            "wordCount",
+            async () => {
+                const content = await fs.readFile(filePath, "utf8");
+                return content.split(/\s+/).length;
+            },
+        );
+        return createDocuments(filePath, wordCount);
+    };
+}
+```
 
 ## Register the reader
 
