@@ -146,10 +146,14 @@ export function versionProcessor(
                 scm: scmData,
                 build: buildData,
             };
-            context.addTemplateBlock(container, "version", {
-                filename: "partials/version.njk.html",
-                data,
-            });
+            /* the block contains the build time: marked as volatile or every
+             * document would be rendered on every build */
+            context.addTemplateBlock(
+                container,
+                "version",
+                { filename: "partials/version.njk.html", data },
+                { volatile: true },
+            );
         },
     };
 }

@@ -25,12 +25,31 @@ export type TemplateBlockRenderer<T> =
     { filename: string; data?: T } | { render(): string };
 
 /**
+ * Options for a template block.
+ *
+ * @public
+ */
+export interface TemplateBlockOptions {
+    /**
+     * Set this for a block with content that changes on every build, such as
+     * the build time.
+     *
+     * Changes to a volatile block does not cause documents to be rendered
+     * again. A document rendered for another reason gets the current content
+     * but a document without changes keeps the content from when it was last
+     * rendered.
+     */
+    volatile?: boolean;
+}
+
+/**
  * @internal
  */
 export interface TemplateBlockData<T> {
     container: string;
     id: string;
     renderer: TemplateBlockRenderer<T>;
+    volatile?: boolean;
 }
 
 /**
@@ -65,11 +84,13 @@ export interface ProcessorContext {
      * container must exist in the template or nothing will be rendered.
      * @param id - A unique identifier for this block.
      * @param renderer - Describes how to render the block content.
+     * @param options - Optional options for the block.
      */
     addTemplateBlock<T>(
         container: string,
         id: string,
         renderer: TemplateBlockRenderer<T>,
+        options?: TemplateBlockOptions,
     ): void;
 
     /**

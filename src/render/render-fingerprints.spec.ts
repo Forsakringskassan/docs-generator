@@ -32,6 +32,15 @@ function createOptions(
     };
 }
 
+function createTimeBlock(
+    time: string,
+    volatile: boolean,
+): RenderFingerprintOptions["templateBlocks"] {
+    const renderer = { filename: "time.html", data: { time } };
+    const block = { container: "footer", id: "time", renderer, volatile };
+    return new Map([["footer", [block]]]);
+}
+
 /**
  * Get the fingerprints set with given options.
  */
@@ -108,22 +117,35 @@ describe("setRenderFingerprints()", () => {
         expect(second["virtual:site"]).not.toBe(first["virtual:site"]);
     });
 
-    it("should ignore the version template block", async () => {
+    it("should ignore the content of a volatile template block", async () => {
         expect.assertions(1);
-        const createBlocks = (
-            time: string,
-        ): RenderFingerprintOptions["templateBlocks"] => {
-            const renderer = { filename: "version.html", data: { time } };
-            const block = { container: "footer", id: "version", renderer };
-            return new Map([["footer", [block]]]);
-        };
         const first = await getFingerprints(
-            createOptions({ templateBlocks: createBlocks("12:00") }),
+            createOptions({ templateBlocks: createTimeBlock("12:00", true) }),
         );
         const second = await getFingerprints(
-            createOptions({ templateBlocks: createBlocks("12:01") }),
+            createOptions({ templateBlocks: createTimeBlock("12:01", true) }),
         );
         expect(second["virtual:site"]).toBe(first["virtual:site"]);
+    });
+
+    it("should not ignore the content of a block unless volatile", async () => {
+        expect.assertions(1);
+        const first = await getFingerprints(
+            createOptions({ templateBlocks: createTimeBlock("12:00", false) }),
+        );
+        const second = await getFingerprints(
+            createOptions({ templateBlocks: createTimeBlock("12:01", false) }),
+        );
+        expect(second["virtual:site"]).not.toBe(first["virtual:site"]);
+    });
+
+    it("should change site fingerprint when a volatile template block is added", async () => {
+        expect.assertions(1);
+        const first = await getFingerprints(createOptions());
+        const second = await getFingerprints(
+            createOptions({ templateBlocks: createTimeBlock("12:00", true) }),
+        );
+        expect(second["virtual:site"]).not.toBe(first["virtual:site"]);
     });
 
     it("should always change site fingerprint when site data cannot be serialized", async () => {

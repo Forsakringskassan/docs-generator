@@ -67,6 +67,7 @@ export {
 export {
     type ProcessorContext,
     type TemplateBlockData,
+    type TemplateBlockOptions,
     type TemplateBlockRenderer,
     type TemplateData,
 } from "./processor-context";

@@ -44,24 +44,22 @@ function fingerprint(value: unknown): string {
 }
 
 /**
- * Template blocks which are not included in the fingerprint.
+ * Get the content of the template blocks to include in the fingerprint.
  *
- * The block from `versionProcessor` contains the build time and commit, if
- * included every document would have to be rendered on every build. A
- * document without changes instead keeps the values from when it was last
- * rendered.
+ * For a volatile block only the id is included, the content is expected to
+ * differ on every build and if included every document would have to be
+ * rendered on every build.
  */
-const ignoredBlocks = new Set(["version"]);
-
 function renderBlocks(
     templateBlocks: RenderFingerprintOptions["templateBlocks"],
 ): unknown[] {
     return Array.from(templateBlocks, ([container, blocks]) => {
-        const rendered = blocks
-            .filter((it) => !ignoredBlocks.has(it.id))
-            .map(({ renderer }) => {
-                return "render" in renderer ? renderer.render() : renderer;
-            });
+        const rendered = blocks.map(({ id, renderer, volatile }) => {
+            if (volatile) {
+                return { id };
+            }
+            return "render" in renderer ? renderer.render() : renderer;
+        });
         return [container, rendered];
     });
 }
