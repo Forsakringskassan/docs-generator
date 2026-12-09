@@ -51,16 +51,22 @@ export function generateExample(options: ExampleOptions): ExampleResult {
 }
 
 function generateVueExample(options: ExampleOptions): ExampleResult {
-    const { filename, source, parent, setupPath, tags } = options;
+    const { filename, source, parent, setupPath, tags, page, occurrences } =
+        options;
     const fn = vueGenerator();
     const slug = getExampleName(filename);
     const fingerprint = getFingerprint(source);
+    const key = `${slug}:${fingerprint}`;
+    const occurrence = (occurrences.get(key) ?? 0) + 1;
+    occurrences.set(key, occurrence);
     const { markup, sourcecode, output } = fn({
         filename,
         slug,
         fingerprint,
         code: source,
         setupPath,
+        page,
+        occurrence,
     });
     if (output) {
         return {
