@@ -39,6 +39,14 @@ export interface CacheProperties {
      * @internal
      */
     componentApi: ComponentAPI;
+
+    /**
+     * Fingerprint of the source this resource (a compiled example) was
+     * compiled from.
+     *
+     * @internal
+     */
+    compiledFrom: string;
 }
 
 /**

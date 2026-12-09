@@ -6,12 +6,12 @@ import { promisify, styleText } from "node:util";
 import { Worker } from "node:worker_threads";
 import isCI from "is-ci";
 import nunjucks from "nunjucks";
-import { type AssetInfo } from "../assets";
 import { fileResource } from "../cache";
 import { type Document, type DocumentPage, type FileInfo } from "../document";
 import {
     type CompileMessage,
     type CompileResponse,
+    type CompileResult,
     type ExampleCompileTask,
     type ExampleStandaloneTask,
     generateExample,
@@ -27,6 +27,7 @@ import {
 } from "../navigation";
 import { type FileMatcher, getFingerprint, getOutputFilePath } from "../utils";
 import { type VendorAsset } from "../vendor";
+import { compileExamples } from "./compile-examples";
 import { createMarkdownRenderer } from "./create-markdown-renderer";
 import * as filter from "./filter";
 import { findTemplate } from "./find-template";
@@ -106,24 +107,18 @@ function findSidenav(
     }
 }
 
-async function compileExamples(options: {
-    fileInfo: FileInfo;
+/**
+ * Compile examples in the worker.
+ *
+ * @returns The compiled examples, including the files each example was
+ * compiled from.
+ */
+function runCompileWorker(options: {
     outputFolder: string;
+    external: string[];
     tasks: ExampleCompileTask[];
-    assets: AssetInfo[];
-    vendors: VendorAsset[];
-}): Promise<void> {
-    const { fileInfo, tasks, assets, vendors } = options;
-    if (tasks.length === 0) {
-        return;
-    }
-
-    const external = [
-        ...assets.map((it) => it.name),
-        ...vendors.map((it) => it.package),
-    ];
-    const outputFolder = path.posix.join(options.outputFolder, fileInfo.path);
-
+}): Promise<CompileResult[]> {
+    const { outputFolder, external, tasks } = options;
     const ref = taskRef++;
     const message: CompileMessage = {
         message: "compile",
@@ -141,7 +136,7 @@ async function compileExamples(options: {
 
             exampleWorker.off("message", onmessage);
             exampleWorker.off("error", onerror);
-            resolve();
+            resolve(message.results);
         }
 
         function onerror(err: Error): void {
@@ -437,13 +432,22 @@ export async function render(
         const assets = Object.values(templateData.assets).filter(
             (it) => it.importmap,
         );
-        await compileExamples({
-            fileInfo,
-            outputFolder,
+        const compiled = await compileExamples({
+            cache,
+            outputFolder: path.posix.join(outputFolder, fileInfo.path),
+            external: [
+                ...assets.map((it) => it.name),
+                ...vendors.map((it) => it.package),
+            ],
             tasks: generatedExamples,
-            assets,
-            vendors,
+            compile: runCompileWorker,
         });
+
+        /* depending on the compiled examples makes the files each example was
+         * compiled from indirect dependencies of the document */
+        for (const resource of compiled) {
+            dependencies.add(resource);
+        }
     } catch (err: unknown) {
         const prefix = `Failed to compile examples from "${fileInfo.fullPath}"`;
         const message = err instanceof Error ? err.message : String(err);

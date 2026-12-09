@@ -58,6 +58,8 @@ export type CacheKey = keyof CacheProperties;
 // @public
 export interface CacheProperties {
     // @internal
+    compiledFrom: string;
+    // @internal
     componentApi: ComponentAPI;
     dependencies: string[];
     // @internal
