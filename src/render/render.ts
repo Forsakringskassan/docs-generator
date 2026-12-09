@@ -7,6 +7,7 @@ import { Worker } from "node:worker_threads";
 import isCI from "is-ci";
 import nunjucks from "nunjucks";
 import { type AssetInfo } from "../assets";
+import { fileResource } from "../cache";
 import { type Document, type DocumentPage, type FileInfo } from "../document";
 import {
     type CompileMessage,
@@ -29,6 +30,7 @@ import { type VendorAsset } from "../vendor";
 import { createMarkdownRenderer } from "./create-markdown-renderer";
 import * as filter from "./filter";
 import { findTemplate } from "./find-template";
+import { renderDependencies } from "./render-fingerprints";
 import { type RenderOptions } from "./render-options";
 import { TemplateLoader } from "./template-loader";
 import { TemplateRenderError } from "./template-render-error";
@@ -215,6 +217,7 @@ export async function render(
     const {
         i18n,
         outputFolder,
+        cache,
         exampleFileMatcher,
         nav,
         templateFolders,
@@ -282,6 +285,7 @@ export async function render(
         },
     };
 
+    const dependencies = new Set<string>(renderDependencies);
     const generatedExamples: ExampleCompileTask[] = [];
     const generatedStandalone: ExampleStandaloneTask[] = [];
     const page = pathPosix.join(fileInfo.path, fileInfo.outputName);
@@ -319,13 +323,21 @@ export async function render(
         getImportedSource(filename) {
             const context = `when importing example from "${fileInfo.fullPath}"`;
             const match = exampleFileMatcher(filename, context);
+            dependencies.add(fileResource(match));
             return readFileSync(match, "utf8");
         },
         addResource(dst, src) {
             if (!existsSync(src)) {
                 throw new Error(`Failed to find image "${src}"`);
             }
+            dependencies.add(fileResource(src));
             options.addResource(dst, src);
+        },
+        onInclude(document) {
+            const { fullPath } = document.fileInfo;
+            if (fullPath) {
+                dependencies.add(fileResource(fullPath));
+            }
         },
         handleSoftError(error) {
             /* rethrow error so we get hard fails on everything */
@@ -454,5 +466,16 @@ export async function render(
     }
 
     await writeFile;
+
+    const exampleFolder = path.posix.join(outputFolder, fileInfo.path);
+    const examples = [...generatedExamples, ...generatedStandalone];
+    const output = [
+        expandedDst,
+        ...examples.map((it) => path.posix.join(exampleFolder, it.outputFile)),
+    ];
+    const resource = fileResource(fileInfo.fullPath);
+    await cache.set(resource, "dependencies", Array.from(dependencies));
+    await cache.set(resource, "output", output);
+
     return dst;
 }

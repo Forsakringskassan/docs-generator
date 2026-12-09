@@ -1,4 +1,5 @@
 import { type i18n } from "i18next";
+import { type Cache } from "../cache";
 import { type LinkResolver } from "../link-resolver";
 import {
     type TemplateBlockData,
@@ -14,6 +15,7 @@ export interface RenderOptions {
         lang: string;
     };
     outputFolder: string;
+    cache: Cache;
     exampleFolders: string[];
     i18n: i18n;
     templateFolders: string[];

@@ -142,6 +142,8 @@ export interface MarkdownOptions {
     messagebox?: {
         title?: Record<string, string>;
     };
+    // @internal
+    onInclude?(this: void, document: Document_2): void;
     // (undocumented)
     templateData?: Record<string, unknown>;
 }

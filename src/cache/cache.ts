@@ -16,6 +16,13 @@ import { type DependencyLookupOptions } from "./dependency-graph";
 export interface CacheProperties {
     /** The resources required to build this resource. */
     dependencies: string[];
+
+    /**
+     * The files generated when rendering this resource.
+     *
+     * @internal
+     */
+    output: string[];
 }
 
 /**

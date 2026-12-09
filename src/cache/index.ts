@@ -12,5 +12,6 @@ export {
     type DependencyLookupOptions,
     DependencyGraph,
 } from "./dependency-graph";
+export { fileResource } from "./file-resource";
 export { FileSystemCache } from "./file-system-cache";
 export { NullCache } from "./null-cache";

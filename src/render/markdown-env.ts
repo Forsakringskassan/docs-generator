@@ -1,5 +1,5 @@
 import { type Env } from "markdown-it";
-import { type FileInfo } from "../document";
+import { type Document, type FileInfo } from "../document";
 
 /**
  * @internal
@@ -28,4 +28,7 @@ export interface MarkdownEnv extends Env {
 
     /** The current heading level */
     currentHeading: number;
+
+    /** The documents which content has been included from (so far) */
+    includedDocuments?: Set<Document>;
 }

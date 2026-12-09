@@ -11,6 +11,7 @@ export {
     type CacheValue,
     type DependencyLookupOptions,
     type Serializable,
+    fileResource,
 } from "./cache";
 export { defineSources } from "./define-sources";
 export {

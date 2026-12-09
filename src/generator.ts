@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -331,6 +332,7 @@ export class Generator {
     private bundleDefaultFont: boolean;
     private outputFolder: string;
     private readonly cache: FileSystemCache;
+    private cacheFolder: string;
     private assetFolder: string;
     private exampleFolders: string[];
     private templateFolders: string[];
@@ -385,7 +387,8 @@ export class Generator {
         this.site = options.site;
         this.bundleDefaultFont = options.bundleDefaultFont ?? true;
         this.outputFolder = options.outputFolder ?? "./public";
-        this.cache = new FileSystemCache(options.cacheFolder ?? "./temp/docs");
+        this.cacheFolder = options.cacheFolder ?? "./temp/docs";
+        this.cache = new FileSystemCache(this.cacheFolder);
         this.assetFolder = path.posix.join(this.outputFolder, "assets");
         this.exampleFolders = options.exampleFolders ?? [];
         this.templateFolders = options.templateFolders ?? [];
@@ -647,6 +650,7 @@ export class Generator {
                     ...site,
                 },
                 outputFolder,
+                cache: this.cache,
                 i18n,
                 exampleFolders,
                 templateFolders,
@@ -709,8 +713,14 @@ export class Generator {
     }
 
     private async _prepareFolders(): Promise<void> {
-        const { outputFolder, assetFolder } = this;
-        await fs.rm(outputFolder, { force: true, recursive: true });
+        const { outputFolder, cacheFolder, assetFolder } = this;
+
+        /* the output folder is kept between builds so documents without
+         * changes does not have to be rendered again, without a cache we start
+         * over with an empty folder */
+        if (!existsSync(cacheFolder)) {
+            await fs.rm(outputFolder, { force: true, recursive: true });
+        }
         await fs.mkdir(outputFolder, { recursive: true });
         await fs.mkdir(assetFolder, { recursive: true });
         await fs.mkdir("temp", { recursive: true });
