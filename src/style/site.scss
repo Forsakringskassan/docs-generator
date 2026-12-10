@@ -17,10 +17,6 @@
 
 @layer components;
 
-:where(:root) {
-    color-scheme: light dark;
-}
-
 html {
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
