@@ -25,12 +25,34 @@ export type TemplateBlockRenderer<T> =
     { filename: string; data?: T } | { render(): string };
 
 /**
+ * Options for a template block.
+ *
+ * @public
+ * @since %version%
+ */
+export interface TemplateBlockOptions {
+    /**
+     * Set this for a block with content that changes on every build, such as
+     * the build time.
+     *
+     * As of %version% this setting is unused internally but it is recommended
+     * to start setting this property for future versions.
+     *
+     *
+     * @public
+     * @since %version%
+     */
+    readonly volatile?: boolean;
+}
+
+/**
  * @internal
  */
 export interface TemplateBlockData<T> {
     container: string;
     id: string;
     renderer: TemplateBlockRenderer<T>;
+    readonly volatile: boolean;
 }
 
 /**
@@ -65,11 +87,13 @@ export interface ProcessorContext {
      * container must exist in the template or nothing will be rendered.
      * @param id - A unique identifier for this block.
      * @param renderer - Describes how to render the block content.
+     * @param options - Optional options for the block.
      */
     addTemplateBlock<T>(
         container: string,
         id: string,
         renderer: TemplateBlockRenderer<T>,
+        options?: TemplateBlockOptions,
     ): void;
 
     /**

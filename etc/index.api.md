@@ -426,7 +426,7 @@ export interface ProcessorContext {
     // (undocumented)
     addDocument(document: Document_2 | Document_2[]): void;
     addResource(dst: string, src: string): void;
-    addTemplateBlock<T>(container: string, id: string, renderer: TemplateBlockRenderer<T>): void;
+    addTemplateBlock<T>(container: string, id: string, renderer: TemplateBlockRenderer<T>, options?: TemplateBlockOptions): void;
     // (undocumented)
     addVendorAsset(asset: VendorAsset | VendorAsset[]): void;
     // (undocumented)
@@ -587,6 +587,13 @@ export interface TemplateBlockData<T> {
     id: string;
     // (undocumented)
     renderer: TemplateBlockRenderer<T>;
+    // (undocumented)
+    readonly volatile: boolean;
+}
+
+// @public
+export interface TemplateBlockOptions {
+    readonly volatile?: boolean;
 }
 
 // @public
