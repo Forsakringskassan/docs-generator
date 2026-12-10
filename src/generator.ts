@@ -261,11 +261,12 @@ function createContext(options: {
             });
         },
 
-        addTemplateBlock(container, id, renderer): void {
+        addTemplateBlock(container, id, renderer, options = {}): void {
             const block: TemplateBlockData<unknown> = {
                 container,
                 id,
                 renderer,
+                volatile: options.volatile ?? false,
             };
             const list = templateBlocks.get(container) ?? [];
             templateBlocks.set(container, [...list, block]);
