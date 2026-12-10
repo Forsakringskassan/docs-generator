@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import pathPosix from "node:path/posix";
@@ -6,11 +6,12 @@ import { promisify, styleText } from "node:util";
 import { Worker } from "node:worker_threads";
 import isCI from "is-ci";
 import nunjucks from "nunjucks";
-import { type AssetInfo } from "../assets";
+import { fileResource } from "../cache";
 import { type Document, type DocumentPage, type FileInfo } from "../document";
 import {
     type CompileMessage,
     type CompileResponse,
+    type CompileResult,
     type ExampleCompileTask,
     type ExampleStandaloneTask,
     generateExample,
@@ -26,9 +27,11 @@ import {
 } from "../navigation";
 import { type FileMatcher, getFingerprint, getOutputFilePath } from "../utils";
 import { type VendorAsset } from "../vendor";
+import { compileExamples } from "./compile-examples";
 import { createMarkdownRenderer } from "./create-markdown-renderer";
 import * as filter from "./filter";
 import { findTemplate } from "./find-template";
+import { renderDependencies } from "./render-fingerprints";
 import { type RenderOptions } from "./render-options";
 import { TemplateLoader } from "./template-loader";
 import { TemplateRenderError } from "./template-render-error";
@@ -104,56 +107,25 @@ function findSidenav(
     }
 }
 
-function cache(
-    cacheFolder: string,
-    outputFolder: string,
-): (it: { outputFile: string }) => boolean {
-    return (it: { outputFile: string }) => {
-        const cacheFile = path.join(cacheFolder, it.outputFile);
-        const outputFile = path.join(outputFolder, it.outputFile);
-        /* @todo technical debt: shame on me, doing side-effects in a filter function :( and not even async */
-        if (existsSync(cacheFile)) {
-            copyFileSync(cacheFile, outputFile);
-            return false;
-        }
-        return true;
-    };
-}
-
-async function compileExamples(options: {
-    fileInfo: FileInfo;
-    cacheFolder: string;
+/**
+ * Compile examples in the worker.
+ *
+ * @returns The compiled examples, including the files each example was
+ * compiled from.
+ */
+function runCompileWorker(options: {
     outputFolder: string;
+    external: string[];
     tasks: ExampleCompileTask[];
-    assets: AssetInfo[];
-    vendors: VendorAsset[];
-}): Promise<void> {
-    const { fileInfo, tasks, assets, vendors } = options;
-    if (tasks.length === 0) {
-        return;
-    }
-
-    const external = [
-        ...assets.map((it) => it.name),
-        ...vendors.map((it) => it.package),
-    ];
-    const cacheFolder = path.posix.join(options.cacheFolder, fileInfo.path);
-    const outputFolder = path.posix.join(options.outputFolder, fileInfo.path);
-    const cacheMiss = cache(cacheFolder, outputFolder);
-    const dirtyTasks = tasks.filter(cacheMiss);
-
-    /* skip forking if there are no tasks to be run anyway */
-    if (dirtyTasks.length === 0) {
-        return;
-    }
-
+}): Promise<CompileResult[]> {
+    const { outputFolder, external, tasks } = options;
     const ref = taskRef++;
     const message: CompileMessage = {
         message: "compile",
         ref,
         outputFolder,
         external,
-        tasks: dirtyTasks,
+        tasks,
     };
 
     return new Promise((resolve, reject) => {
@@ -164,7 +136,7 @@ async function compileExamples(options: {
 
             exampleWorker.off("message", onmessage);
             exampleWorker.off("error", onerror);
-            resolve();
+            resolve(message.results);
         }
 
         function onerror(err: Error): void {
@@ -179,7 +151,6 @@ async function compileExamples(options: {
 
 async function compileStandalones(options: {
     fileInfo: FileInfo;
-    cacheFolder: string;
     outputFolder: string;
     templateFolders: string[];
     tasks: ExampleStandaloneTask[];
@@ -192,17 +163,14 @@ async function compileStandalones(options: {
         return;
     }
 
-    const cacheFolder = path.posix.join(options.cacheFolder, fileInfo.path);
     const outputFolder = path.posix.join(options.outputFolder, fileInfo.path);
-    const cacheMiss = cache(cacheFolder, outputFolder);
-    const dirtyTasks = tasks.filter(cacheMiss);
 
     const standaloneTemplate = findTemplate(
         templateFolders,
         fileInfo,
         "example",
     );
-    for (const task of dirtyTasks) {
+    for (const task of tasks) {
         const outputFile = path.join(outputFolder, task.outputFile);
         const content = await renderTemplate(standaloneTemplate, {
             ...templateData,
@@ -244,7 +212,7 @@ export async function render(
     const {
         i18n,
         outputFolder,
-        cacheFolder,
+        cache,
         exampleFileMatcher,
         nav,
         templateFolders,
@@ -312,8 +280,11 @@ export async function render(
         },
     };
 
+    const dependencies = new Set<string>(renderDependencies);
     const generatedExamples: ExampleCompileTask[] = [];
     const generatedStandalone: ExampleStandaloneTask[] = [];
+    const page = pathPosix.join(fileInfo.path, fileInfo.outputName);
+    const occurrences = new Map<string, number>();
 
     const markdownRenderer = createMarkdownRenderer({
         docs,
@@ -323,6 +294,8 @@ export async function render(
                 language,
                 filename,
                 parent: fileInfo.fullPath,
+                page,
+                occurrences,
                 setupPath: options.setupPath,
                 exampleFolders: options.exampleFolders,
                 tags,
@@ -345,13 +318,21 @@ export async function render(
         getImportedSource(filename) {
             const context = `when importing example from "${fileInfo.fullPath}"`;
             const match = exampleFileMatcher(filename, context);
+            dependencies.add(fileResource(match));
             return readFileSync(match, "utf8");
         },
         addResource(dst, src) {
             if (!existsSync(src)) {
                 throw new Error(`Failed to find image "${src}"`);
             }
+            dependencies.add(fileResource(src));
             options.addResource(dst, src);
+        },
+        onInclude(document) {
+            const { fullPath } = document.fileInfo;
+            if (fullPath) {
+                dependencies.add(fileResource(fullPath));
+            }
         },
         handleSoftError(error) {
             /* rethrow error so we get hard fails on everything */
@@ -451,14 +432,22 @@ export async function render(
         const assets = Object.values(templateData.assets).filter(
             (it) => it.importmap,
         );
-        await compileExamples({
-            fileInfo,
-            cacheFolder,
-            outputFolder,
+        const compiled = await compileExamples({
+            cache,
+            outputFolder: path.posix.join(outputFolder, fileInfo.path),
+            external: [
+                ...assets.map((it) => it.name),
+                ...vendors.map((it) => it.package),
+            ],
             tasks: generatedExamples,
-            assets,
-            vendors,
+            compile: runCompileWorker,
         });
+
+        /* depending on the compiled examples makes the files each example was
+         * compiled from indirect dependencies of the document */
+        for (const resource of compiled) {
+            dependencies.add(resource);
+        }
     } catch (err: unknown) {
         const prefix = `Failed to compile examples from "${fileInfo.fullPath}"`;
         const message = err instanceof Error ? err.message : String(err);
@@ -468,7 +457,6 @@ export async function render(
     try {
         await compileStandalones({
             fileInfo,
-            cacheFolder,
             outputFolder,
             templateFolders,
             tasks: generatedStandalone,
@@ -482,5 +470,16 @@ export async function render(
     }
 
     await writeFile;
+
+    const exampleFolder = path.posix.join(outputFolder, fileInfo.path);
+    const examples = [...generatedExamples, ...generatedStandalone];
+    const output = [
+        expandedDst,
+        ...examples.map((it) => path.posix.join(exampleFolder, it.outputFile)),
+    ];
+    const resource = fileResource(fileInfo.fullPath);
+    await cache.set(resource, "dependencies", Array.from(dependencies));
+    await cache.set(resource, "output", output);
+
     return dst;
 }

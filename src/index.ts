@@ -2,6 +2,17 @@
 
 export { type CompileOptions, type ResourceTask } from "./assets";
 export { availableProcessors } from "./available-processors";
+export {
+    type Cache,
+    type CacheFlushFilter,
+    type CacheGetOptions,
+    type CacheKey,
+    type CacheProperties,
+    type CacheValue,
+    type DependencyLookupOptions,
+    type Serializable,
+    fileResource,
+} from "./cache";
 export { defineSources } from "./define-sources";
 export {
     type ComponentAttribute,
@@ -26,6 +37,7 @@ export {
     partialFileReader,
     vueFileReader,
 } from "./file-reader";
+export type * from "./file-reader/vue-file-reader/component-api";
 export {
     type GeneratorOptions,
     type GeneratorSiteOptions,
@@ -55,6 +67,7 @@ export {
 export {
     type ProcessorContext,
     type TemplateBlockData,
+    type TemplateBlockOptions,
     type TemplateBlockRenderer,
     type TemplateData,
 } from "./processor-context";

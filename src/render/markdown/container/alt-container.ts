@@ -22,6 +22,7 @@ export function altContainer(context: ContainerContext): ContainerCallback {
 
         const { document, kind, reference } = result;
         if (result.document.format === "markdown") {
+            env.includedDocuments?.add(document);
             const body = getDocumentBody(document, tags, { kind, reference });
             return md.render(body, env);
         }

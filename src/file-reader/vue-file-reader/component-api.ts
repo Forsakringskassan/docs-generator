@@ -34,6 +34,9 @@ export interface ComponentProp {
     readonly deprecated: string | null;
 }
 
+/**
+ * @internal
+ */
 export interface ComponentSlot {
     readonly name: string;
     readonly description: string | null;
@@ -45,6 +48,9 @@ export interface ComponentSlot {
     readonly deprecated: string | null;
 }
 
+/**
+ * @internal
+ */
 export interface ComponentEvent {
     readonly name: string;
     readonly description: string | null;

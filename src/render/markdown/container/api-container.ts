@@ -42,6 +42,7 @@ export function apiContainer(context: ContainerContext): ContainerCallback {
             );
         }
         included.set(key, context.doc.id);
+        env.includedDocuments?.add(document);
 
         const body = getDocumentBody(document, tags, { kind, reference });
 

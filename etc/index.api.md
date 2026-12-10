@@ -26,11 +26,74 @@ export type AttributeValue = string | number | boolean | null | {
 // @internal
 export const availableProcessors: ProcessorHandler[];
 
+// @public
+interface Cache_2 {
+    // @internal
+    flush(filter?: CacheFlushFilter): Promise<void>;
+    get<K extends CacheKey>(resource: string, key: K, options?: CacheGetOptions): Promise<CacheValue<K> | undefined>;
+    getDependencies(resource: string, options?: DependencyLookupOptions): Promise<string[]>;
+    getDependents(resource: string, options?: DependencyLookupOptions): Promise<string[]>;
+    getOrInsert<K extends CacheKey>(resource: string, key: K, value: CacheValue<K>, options?: CacheGetOptions): Promise<CacheValue<K>>;
+    getOrInsertComputed<K extends CacheKey>(resource: string, key: K, compute: () => CacheValue<K> | Promise<CacheValue<K>>, options?: CacheGetOptions): Promise<CacheValue<K>>;
+    set<K extends CacheKey>(resource: string, key: K, value: CacheValue<K>): Promise<void>;
+    // @internal
+    setFingerprint(resource: string, fingerprint: string): Promise<void>;
+}
+export { Cache_2 as Cache }
+
+// @internal (undocumented)
+export interface CacheFlushFilter {
+    key?: CacheKey;
+    resource?: string;
+}
+
+// @public
+export interface CacheGetOptions {
+    deep?: boolean;
+}
+
+// @public
+export type CacheKey = keyof CacheProperties;
+
+// @public
+export interface CacheProperties {
+    // @internal
+    compiledFrom: string;
+    // @internal
+    componentApi: ComponentAPI;
+    dependencies: string[];
+    // @internal
+    lockfile: string;
+    // @internal
+    outline: DocumentOutline;
+    // @internal
+    output: string[];
+}
+
+// @public
+export type CacheValue<K extends CacheKey> = Serializable<CacheProperties[K]>;
+
 // @public (undocumented)
 export interface CompileOptions {
     appendTo: "none" | "head" | "body";
     attributes: AttributeTable;
     priority: number;
+}
+
+// @internal (undocumented)
+export interface ComponentAPI {
+    // (undocumented)
+    readonly events: ComponentEvent[];
+    // (undocumented)
+    readonly models: ComponentModel[];
+    // (undocumented)
+    readonly name: string;
+    // (undocumented)
+    readonly props: ComponentProp[];
+    // (undocumented)
+    readonly slots: ComponentSlot[];
+    // (undocumented)
+    readonly slug: string;
 }
 
 // @public (undocumented)
@@ -39,11 +102,84 @@ export interface ComponentAttribute {
     source?: string;
 }
 
+// @internal (undocumented)
+export interface ComponentEvent {
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    readonly name: string;
+    // (undocumented)
+    readonly properties: Array<{
+        name: string;
+        type: string;
+        description: string | null;
+    }>;
+}
+
+// @internal (undocumented)
+export interface ComponentModel {
+    // (undocumented)
+    readonly default: {
+        value: string;
+    } | null;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    readonly required: boolean;
+    // (undocumented)
+    readonly type: string | null;
+}
+
+// @internal (undocumented)
+export interface ComponentProp {
+    // (undocumented)
+    readonly default: {
+        value: string;
+    } | null;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    name: string;
+    // (undocumented)
+    readonly required: boolean;
+    // (undocumented)
+    readonly type: string | null;
+}
+
+// @internal (undocumented)
+export interface ComponentSlot {
+    // (undocumented)
+    readonly bindings: Array<{
+        name: string;
+        type: string;
+        description: string | null;
+    }>;
+    // (undocumented)
+    readonly deprecated: string | null;
+    // (undocumented)
+    readonly description: string | null;
+    // (undocumented)
+    readonly name: string;
+}
+
 // @public
 export function cookieProcessor(options?: ProcessorOptions): Processor;
 
 // @public
 export function defineSources(sources: SourceFiles[]): SourceFiles[];
+
+// @public
+export interface DependencyLookupOptions {
+    recursive?: boolean;
+}
 
 // @public (undocumented)
 type Document_2 = DocumentPage | DocumentPartial;
@@ -170,10 +306,14 @@ export type FileReaderFactory<T extends Document_2 = Document_2> = (options: Fil
 
 // @public
 export interface FileReaderOptions {
+    readonly cache: Cache_2;
 }
 
 // @public
-export function frontMatterFileReader(filePath: string, basePath?: string): Promise<DocumentPage[]>;
+export function fileResource(filePath: string): string;
+
+// @public
+export function frontMatterFileReader(filePath: string, basePath?: string): FileReaderFactory<DocumentPage>;
 
 // @public (undocumented)
 class Generator_2 {
@@ -426,7 +566,7 @@ export interface ProcessorContext {
     // (undocumented)
     addDocument(document: Document_2 | Document_2[]): void;
     addResource(dst: string, src: string): void;
-    addTemplateBlock<T>(container: string, id: string, renderer: TemplateBlockRenderer<T>): void;
+    addTemplateBlock<T>(container: string, id: string, renderer: TemplateBlockRenderer<T>, options?: TemplateBlockOptions): void;
     // (undocumented)
     addVendorAsset(asset: VendorAsset | VendorAsset[]): void;
     // (undocumented)
@@ -542,6 +682,11 @@ export interface SelectableVersionProcessorOptions extends ProcessorOptions {
 }
 
 // @public
+export type Serializable<T> = T extends string | number | boolean | null ? T : T extends (...args: never[]) => unknown ? never : T extends object ? {
+    [K in keyof T]: Serializable<T[K]>;
+} : never;
+
+// @public
 export interface SetupOptions {
     rootComponent: Component;
     selector: string;
@@ -587,6 +732,13 @@ export interface TemplateBlockData<T> {
     id: string;
     // (undocumented)
     renderer: TemplateBlockRenderer<T>;
+    // (undocumented)
+    volatile?: boolean;
+}
+
+// @public
+export interface TemplateBlockOptions {
+    volatile?: boolean;
 }
 
 // @public
@@ -655,7 +807,7 @@ export interface VersionProcessorOptions extends ProcessorOptions {
 }
 
 // @public
-export function vueFileReader(filePath: string): Promise<DocumentPartial[]>;
+export function vueFileReader(filePath: string): FileReaderFactory<DocumentPartial>;
 
 // (No @packageDocumentation comment for this package)
 

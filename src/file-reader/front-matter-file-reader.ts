@@ -1,15 +1,18 @@
 import fs from "node:fs/promises";
 import path, { type ParsedPath } from "node:path";
 import fm from "front-matter";
+import { fileResource } from "../cache";
 import {
     type ComponentAttribute,
     type DocumentAttributes,
     type DocumentBadge,
+    type DocumentOutline,
     type DocumentPage,
     documentAttributeKeys,
 } from "../document";
 import { getDocumentOutline, normalizePath } from "../utils";
 import { AttributeError } from "./attribute-error";
+import { type FileReaderFactory } from "./file-reader";
 
 function toArray<T>(value: T | T[]): T[] {
     return Array.isArray(value) ? value : [value];
@@ -128,11 +131,14 @@ function normalizeBody(text: string): string {
 
 /**
  * @internal
+ * @param outline - The document outline if already known, by default it is
+ * generated from the content.
  */
 export function parseFile(
     filePath: string,
     basePath: string | undefined,
     content: string,
+    outline?: DocumentOutline,
 ): DocumentPage {
     const relative = basePath
         ? path.relative(basePath, normalizePath(filePath))
@@ -144,7 +150,6 @@ export function parseFile(
     const filename = isIndex ? "index" : parsed.name.toLowerCase();
     const name = attributes.name ?? parsed.name;
     const urlpath = parsed.dir;
-    const outline = getDocumentOutline(blocks.body, "markdown");
     const include = attributes.include ?? true;
 
     validateAttributes(attributes, filePath, content);
@@ -169,7 +174,7 @@ export function parseFile(
             sortorder: attributes.sortorder ?? Infinity,
         },
         body: normalizeBody(blocks.body),
-        outline,
+        outline: outline ?? getDocumentOutline(blocks.body, "markdown"),
         format: "markdown",
         tags: [],
         template: blocks.attributes.layout ?? "default",
@@ -189,11 +194,19 @@ export function parseFile(
  *
  * @public
  */
-export async function frontMatterFileReader(
+export function frontMatterFileReader(
     filePath: string,
     basePath?: string,
-): Promise<DocumentPage[]> {
-    const content = await fs.readFile(filePath, "utf8");
-    const doc = parseFile(filePath, basePath, content);
-    return [doc];
+): FileReaderFactory<DocumentPage> {
+    return async ({ cache }) => {
+        const content = await fs.readFile(filePath, "utf8");
+        const outline = await cache.getOrInsertComputed(
+            fileResource(filePath),
+            "outline",
+            () => getDocumentOutline(fm(content).body, "markdown"),
+            { deep: true },
+        );
+        const doc = parseFile(filePath, basePath, content, outline);
+        return [doc];
+    };
 }

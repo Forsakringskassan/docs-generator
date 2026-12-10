@@ -1,8 +1,17 @@
+import { fileURLToPath } from "node:url";
 import { defineTestConfig as nodeConfig } from "@forsakringskassan/vitest-config";
 import { defineTestConfig as browserConfig } from "@forsakringskassan/vitest-config-jsdom";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+    resolve: {
+        alias: {
+            /* use sources directly, the package is only built by `npm run build` */
+            "plugin-vue3": fileURLToPath(
+                new URL("internal/plugin-vue3/src/index.ts", import.meta.url),
+            ),
+        },
+    },
     test: {
         coverage: {
             enabled: true,

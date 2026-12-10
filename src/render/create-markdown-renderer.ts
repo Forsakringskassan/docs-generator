@@ -69,6 +69,13 @@ export interface MarkdownOptions {
     readonly linkResolvers?: LinkResolver[] | undefined;
 
     templateData?: Record<string, unknown>;
+
+    /**
+     * Callback when content from another document has been included.
+     *
+     * @internal
+     */
+    onInclude?(this: void, document: Document): void;
 }
 
 /**
@@ -169,7 +176,11 @@ export function createMarkdownRenderer(
             env.fileInfo = doc.fileInfo;
             env.ids = new Set();
             env.idDuplicateSuffix = 1;
+            env.includedDocuments = new Set();
             const html = md.render(content, env);
+            for (const document of env.includedDocuments) {
+                options.onInclude?.(document);
+            }
             return processInlineTags(
                 inlineTags(linkResolvers ?? [], options.templateData ?? {}),
                 doc,

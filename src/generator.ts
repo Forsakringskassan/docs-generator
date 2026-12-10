@@ -4,7 +4,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { styleText } from "node:util";
 import inter from "@fontsource-variable/inter/metadata.json";
-import fse from "fs-extra";
 import { createInstance as i18next } from "i18next";
 import {
     type CSSAsset,
@@ -15,6 +14,7 @@ import {
     jsAssetProcessor,
     staticResourcesProcessor,
 } from "./assets";
+import { FileSystemCache, flushOnLockfileChange } from "./cache";
 import { compileProcessorRuntime } from "./compile-processor-runtime";
 import { type Document, isDocumentPage } from "./document";
 import { type SourceFiles, fileReaderProcessor } from "./file-reader";
@@ -35,7 +35,7 @@ import { type ProcessorStage } from "./processor-stage";
 import { redirectProcessor } from "./processors";
 import { type TemplateLoader, nunjucksProcessor } from "./render";
 import { createTemplateLoader } from "./render/render";
-import { serve } from "./serve";
+import { invalidate, serve } from "./serve";
 import { sortProcessors } from "./sort-processors";
 import { type StateMap } from "./state-map";
 import {
@@ -76,7 +76,10 @@ export interface GeneratorOptions {
     /** Output folder. Default: `public` */
     outputFolder?: string;
 
-    /** Where cached content is stored. Default: `temp/docs` */
+    /**
+     * Where the cache is stored. The cache is persistent between builds, remove
+     * the folder to discard the cache. Default: `temp/docs`
+     */
     cacheFolder?: string;
 
     /** List of folders to search when locating examples (searched recursively). Default: `[]` */
@@ -261,11 +264,12 @@ function createContext(options: {
             });
         },
 
-        addTemplateBlock(container, id, renderer): void {
+        addTemplateBlock(container, id, renderer, options = {}): void {
             const block: TemplateBlockData<unknown> = {
                 container,
                 id,
                 renderer,
+                volatile: options.volatile,
             };
             const list = templateBlocks.get(container) ?? [];
             templateBlocks.set(container, [...list, block]);
@@ -328,6 +332,7 @@ export class Generator {
     private site: GeneratorSiteOptions;
     private bundleDefaultFont: boolean;
     private outputFolder: string;
+    private readonly cache: FileSystemCache;
     private cacheFolder: string;
     private assetFolder: string;
     private exampleFolders: string[];
@@ -340,6 +345,7 @@ export class Generator {
     private resources: ResourceTask[];
     private sourceFiles: SourceFiles[];
     private markdownOptions: GeneratorOptions["markdown"];
+    private runtimeCompiled = false;
 
     /**
      * @deprecated Pass in `import.meta.dirname` as first argument instead.
@@ -384,6 +390,7 @@ export class Generator {
         this.bundleDefaultFont = options.bundleDefaultFont ?? true;
         this.outputFolder = options.outputFolder ?? "./public";
         this.cacheFolder = options.cacheFolder ?? "./temp/docs";
+        this.cache = new FileSystemCache(this.cacheFolder);
         this.assetFolder = path.posix.join(this.outputFolder, "assets");
         this.exampleFolders = options.exampleFolders ?? [];
         this.templateFolders = options.templateFolders ?? [];
@@ -548,7 +555,7 @@ export class Generator {
         const { sourceFiles } = this;
 
         const processors: Processor[] = [
-            fileReaderProcessor(sourceFiles, {}),
+            fileReaderProcessor(sourceFiles, { cache: this.cache }),
             redirectProcessor(),
             ...this.processors,
         ];
@@ -605,7 +612,6 @@ export class Generator {
         const {
             site,
             outputFolder,
-            cacheFolder,
             assetFolder,
             exampleFolders,
             templateFolders,
@@ -628,12 +634,13 @@ export class Generator {
 
         await this._prepareFolders();
         await this._copyFonts();
+        await flushOnLockfileChange(this.cache);
 
         const linkResolvers = this.processors
             .map((it) => (it.enabled !== false ? it.resolveLink : undefined))
             .filter((it): it is LinkResolver => Boolean(it));
         const processors: Processor[] = [
-            fileReaderProcessor(sourceFiles, {}),
+            fileReaderProcessor(sourceFiles, { cache: this.cache }),
             redirectProcessor(),
             vendorProcessor(assetFolder, this.vendor),
             cssAssetProcessor(assetFolder, this.styles),
@@ -646,7 +653,7 @@ export class Generator {
                     ...site,
                 },
                 outputFolder,
-                cacheFolder,
+                cache: this.cache,
                 i18n,
                 exampleFolders,
                 templateFolders,
@@ -657,7 +664,12 @@ export class Generator {
             ...this.processors,
         ];
 
-        compileProcessorRuntime(this, import.meta.url, processors);
+        /* only queue the runtime scripts once or each rebuild (e.g. when
+         * serving) adds the same scripts again */
+        if (!this.runtimeCompiled) {
+            compileProcessorRuntime(this, import.meta.url, processors);
+            this.runtimeCompiled = true;
+        }
 
         const exampleFileMatcher = await fileMatcher(examplePatterns, {
             ignore: [],
@@ -686,35 +698,63 @@ export class Generator {
             filename: "partials/component-aside.html",
         });
 
-        return runProcessors(context, processors);
+        try {
+            return await runProcessors(context, processors);
+        } finally {
+            await this.cache.save();
+        }
     }
 
     /**
      * Start a development server hosting the generated documentation.
      */
     public serve(): Promise<void> {
-        const { outputFolder, sourceFiles } = this;
-        const watch = sourceFiles.flatMap((it) => it.include);
+        const { outputFolder, sourceFiles, exampleFolders } = this;
+        const watch = [
+            ...sourceFiles.flatMap((it) => it.include),
+            ...exampleFolders,
+        ];
         return serve({
             outputFolder,
             watch,
-            rebuild: (_filePath: string[]) => {
-                return this.build();
+            rebuild: (filePaths: string[]) => {
+                return this.rebuild(filePaths);
             },
         });
     }
 
+    /**
+     * Rebuild the documents affected by changes to the given files.
+     */
+    private async rebuild(filePaths: string[]): Promise<string[]> {
+        const patterns = this.sourceFiles.flatMap((it) => it.include);
+        const isSourceFile = (filePath: string): boolean => {
+            return patterns.some((it) => path.matchesGlob(filePath, it));
+        };
+        const dependents = await invalidate(this.cache, filePaths);
+
+        /* a file which is not a source file and nothing depends on does not
+         * affect the output, e.g. files written to an example folder by a
+         * processor during the build */
+        if (dependents.length === 0 && !filePaths.some(isSourceFile)) {
+            return [];
+        }
+
+        /* eslint-disable-next-line no-console -- expected to log */
+        console.log(
+            `${String(filePaths.length)} file(s) changed, ${String(dependents.length)} dependent resource(s) affected`,
+        );
+        return this.build();
+    }
+
     private async _prepareFolders(): Promise<void> {
         const { outputFolder, cacheFolder, assetFolder } = this;
-        await fs.rm(cacheFolder, { force: true, recursive: true });
-        if (existsSync(outputFolder)) {
-            await fs.mkdir(path.dirname(cacheFolder), { recursive: true });
 
-            /* `fs.rename(..)` does not work on windows when subdirectories are
-             * involved, these two operations are ofcourse much slower and not
-             * atomic but better than crashing */
-            await fse.copy(outputFolder, cacheFolder);
-            await fs.rm(outputFolder, { recursive: true });
+        /* the output folder is kept between builds so documents without
+         * changes does not have to be rendered again, without a cache we start
+         * over with an empty folder */
+        if (!existsSync(cacheFolder)) {
+            await fs.rm(outputFolder, { force: true, recursive: true });
         }
         await fs.mkdir(outputFolder, { recursive: true });
         await fs.mkdir(assetFolder, { recursive: true });
