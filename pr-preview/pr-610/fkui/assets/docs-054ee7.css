@@ -9048,7 +9048,7 @@ textarea {
   margin-top: 0.25rem;
 }
 
-.cookie-warning__button {
+.cookie-button {
   background-color: var(--docs-cookie-button-background-color, var(--cookie-button-background, ButtonFace));
   color: var(--docs-cookie-button-text-color, var(--cookie-button-text, ButtonText));
   border: 2px solid var(--docs-cookie-button-border-color, var(--cookie-button-border, ButtonBorder));
@@ -9066,12 +9066,12 @@ textarea {
 }
 
 @media (width >= 768px) {
-  .cookie-warning__button {
+  .cookie-button {
     max-width: none;
     width: auto;
   }
 }
-.cookie-warning__button:focus-visible {
+.cookie-button:focus-visible {
   box-shadow: var(--docs-focus-box-shadow);
   outline: var(--docs-focus-outline, revert);
   background-color: var(--docs-cookie-button-background-color, var(--cookie-button-focus-background, var(--cookie-button-background, ButtonFace)));
@@ -9079,12 +9079,12 @@ textarea {
 }
 
 @media (hover: hover) {
-  .cookie-warning__button:hover {
+  .cookie-button:hover {
     background-color: var(--docs-cookie-button-hover-background-color, var(--cookie-button-hover-background, color-mix(in srgb, var(--docs-cookie-button-background-color, var(--cookie-button-background, ButtonFace)) 92.5%, var(--docs-cookie-button-text-color, var(--cookie-button-text, ButtonText)))));
     color: var(--docs-cookie-button-text-color, var(--cookie-button-text, ButtonText));
   }
 }
-.cookie-warning__button:active {
+.cookie-button:active {
   background-color: var(--docs-cookie-button-hover-background-color, var(--cookie-button-active-background, var(--cookie-button-hover-background, color-mix(in srgb, var(--docs-cookie-button-background-color, var(--cookie-button-background, ButtonFace)) 92.5%, var(--docs-cookie-button-text-color, var(--cookie-button-text, ButtonText))))));
   color: var(--docs-cookie-button-text-color, var(--cookie-button-text, ButtonText));
 }
@@ -9875,16 +9875,7 @@ body:has(#mobile-toggle:checked) {
   --docs-selection-text-color: var(--docs-version-text-color);
 }
 
-.cookie-warning__button--primary {
-  --cookie-button-background: var(--fkds-color-action-background-primary-default);
-  --cookie-button-border: transparent;
-  --cookie-button-text: var(--fkds-color-action-text-inverted-default);
-  --cookie-button-focus-background: var(--fkds-color-action-background-primary-focus);
-  --cookie-button-hover-background: var(--fkds-color-action-background-primary-hover);
-  --cookie-button-active-background: var(--fkds-color-action-background-primary-active);
-}
-
-.cookie-warning__button--secondary {
+.cookie-button {
   --cookie-button-background: var(--fkds-color-action-background-secondary-default);
   --cookie-button-border: var(--fkds-color-action-border-primary-default);
   --cookie-button-text: var(--fkds-color-action-text-primary-default);
