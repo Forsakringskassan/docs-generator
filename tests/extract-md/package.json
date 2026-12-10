@@ -5,7 +5,7 @@
   "homepage": "https://example.net",
   "type": "module",
   "scripts": {
-    "build": "node build.mts",
+    "build": "fk-docs-generator build",
     "postbuild": "tsc && vitest run"
   },
   "dependencies": {

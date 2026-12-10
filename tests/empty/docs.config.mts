@@ -13,4 +13,4 @@ const docs = new Generator(import.meta.url, {
     sourceFiles: [],
 });
 
-await docs.build();
+export default docs;
