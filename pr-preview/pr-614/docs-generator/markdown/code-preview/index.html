@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Code preview - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../../assets/docs-f89e0d.css"
+            href="../../assets/docs-78c115.css"
             crossorigin
-            integrity="sha384-I78IO7n1nzz8XDNsbbqmbaTaS02txBkX5Nz8/0gWuJj3A+ltlksXRdKgJN3/z3lC"
+            integrity="sha384-RXzq8FQLLPbTI7+mMWW46X8++sZD1NTclxfpgZWoenGj3YnQGK96UTUwk6E/D3+v"
             
         />
 
@@ -31,10 +31,10 @@
             
         ></script><link
     rel="preload"
-    href="../../search-data-96a7d4.json"
+    href="../../search-data-8c030c.json"
     as="fetch"
     crossorigin
-    integrity="sha384-kILGz0grCc/OycGAl6eR0H0VMdeODOzvh5vJdIAGldC+u9b8cgoEjVFFP3O+MjfN"
+    integrity="sha384-RXvKwE5fKk1ihrppNRG5aRDCG1v9ohXShtPtTdJcOFOJeM76fZ06zCTm8C5c1CFq"
     id="search-data"
 />
 
@@ -46,14 +46,10 @@
     <p>Do you also accept cookies for web analytics?</p>
 
     <div class="cookie-warning__button-group">
-        <button id="consent-all-button" class="cookie-warning__button cookie-warning__button--primary" type="button">
+        <button id="consent-all-button" class="cookie-button" type="button">
             Yes, I accept all cookies
         </button>
-        <button
-            id="consent-functional-button"
-            class="cookie-warning__button cookie-warning__button--secondary"
-            type="button"
-        >
+        <button id="consent-functional-button" class="cookie-button" type="button">
             No, I only accept necessary cookies
         </button>
     </div>
@@ -1056,6 +1052,8 @@
                 
                     
                 
+                    
+                
 
                 
                 
@@ -1102,6 +1100,51 @@
             Cookie
         </a>
     </li>
+
+
+
+    
+  
+
+    <li class="expandable">
+        <details >
+            <summary>
+                Custom processor
+                <docs-icon name="arrow-down" aria-hidden="true"></docs-icon>
+            </summary>
+
+            
+
+            
+               
+                
+                    
+                
+
+                
+                
+
+
+            
+<ul class="docs-mobile-nav__list">
+
+<li class="link ">
+        <a
+            href="../../processors/custom/template-blocks.html"
+            
+            
+            
+            data-path="processors/custom/template-blocks.html"
+            
+        >
+            Template blocks
+        </a>
+    </li></ul>
+
+            
+        </details>
+    </li>
+    
 
 <li class="link ">
         <a
@@ -1507,9 +1550,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/enable-system-theme</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/14378a4f1cfc60f39b9b774b30bf1ab82d0cea00">14378a4</a>)<br />
+        <span class="version-text-block">feature/enable-system-theme</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/9c7c5bfdbc6554a06868a7a41577df387fa4f3df">9c7c5bf</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/614">PR 614</a><br />
-       <span class="version-text-block">2026-12-07 20:35</span>
+       <span class="version-text-block">2026-12-10 22:03</span>
     </span>
 </div>
 </div>
@@ -2107,7 +2150,7 @@ my-file.html
                     </div>
                 </div>
             <h3 id="background" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#background"><code>background</code></a></h3><p class="docs-paragraph">Rendered examples use a checkered background by default.
-The background follows the user's light or dark color-scheme preference.
+The background follows the site's color scheme. To let the base theme follow the user's system preference, set <code>color-scheme: light dark</code> on <code>:root</code> in your site stylesheet.
 This applies to both regular examples and imports tagged with <code>live-example</code>.</p>
 <h4 id="checkered_background" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#checkered_background">Checkered background</a></h4><p class="docs-paragraph">Omit <code>background</code> to use the default background:</p>
 
@@ -2141,7 +2184,7 @@ This applies to both regular examples and imports tagged with <code>live-example
                 </div>
             </div>
         <h4 id="solid_background" class="docs-heading docs-heading--h4"><a class="header-anchor" href="#solid_background">Solid background</a></h4><p class="docs-paragraph">Use <code>background=solid</code> to use a solid background instead.
-It follows the same light or dark color-scheme preference as the checkered background:</p>
+It follows the same color scheme as the checkered background:</p>
 
                 <div
                     id="example-fc7de6"
@@ -2231,13 +2274,13 @@ Implies the <code>nomarkup</code> tag.</p>
                 
                 <div class="code-preview__preview user-background">
                     
-        <div id="example-151039"></div>
+        <div id="example-5c699e"></div>
         <!-- [html-validate-disable-next element-permitted-content -- technical debt, should be inserted into <head>] -->
         <style>
             
         </style>
         <!-- [html-validate-disable-next require-sri -- technical debt, should generate integrity but we don't know the hash of the compiled file yet] -->
-        <script type="module" src="./MyFile-151039.js"></script>
+        <script type="module" src="./MyFile-5c699e.js"></script>
     
                 </div>
                 <div>
@@ -2491,10 +2534,10 @@ Moving examples around on the same page will change the order this selector retu
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../../assets/processors_selectable-version_select-version-4b730b.js"
+            src="../../assets/processors_selectable-version_select-version-9586f3.js"
             type="module"
             crossorigin
-            integrity="sha384-BuT8WBUy1Ezxlgv/xn60BpR64hWv8E9Hh64QB/FVr/TvSAKsUu2WREHqPsr7j1vZ"
+            integrity="sha384-W5V9865qCQ9cczUhGHWPLx7SeVk58pPptZ90EKvpH/jWf2eiMPefpfwM4whqG2pU"
             
         ></script><script
             src="../../assets/runtime-491a90.js"
