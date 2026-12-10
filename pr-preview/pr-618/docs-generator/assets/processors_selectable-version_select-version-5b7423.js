@@ -2224,12 +2224,13 @@ async function initVersionProcessor() {
   const dialog = document.querySelector("#version-dialog");
   const form = document.querySelector(".docs-selectable-version__form");
   const dialogCloseButton = dialog?.querySelector("button");
+  console.log("initVersionProcessor");
   const { latest } = await getVersions();
   if (motdProxy.enabled && latest !== current) {
     const container = document.querySelector("#motd-container");
     const alreadyShown = Array.from(
-      container?.querySelectorAll("[data-bind='message']") ?? []
-    ).some((el) => el.textContent === message);
+      container?.querySelectorAll(".docs-motd--info") ?? []
+    ).some((el) => el.textContent.trim() === message);
     console.log("alreadyShown", alreadyShown);
     if (!alreadyShown) {
       motdProxy.showMessage({ message });

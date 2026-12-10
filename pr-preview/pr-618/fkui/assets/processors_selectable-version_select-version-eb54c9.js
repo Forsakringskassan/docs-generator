@@ -1,4 +1,4 @@
-// ../../dist/processors/selectable-version.mjs
+// node_modules/@forsakringskassan/docs-generator/dist/processors/selectable-version.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2186,7 +2186,7 @@ function memoize(callback) {
     return cache.get(key);
   };
 }
-var current = "v0.0.0";
+var current = "v7.0.1";
 var message = "Det finns en nyare version";
 function isOutside(rect, point) {
   if (point.y < rect.top || point.y > rect.top + rect.height) {
@@ -2224,12 +2224,13 @@ async function initVersionProcessor() {
   const dialog = document.querySelector("#version-dialog");
   const form = document.querySelector(".docs-selectable-version__form");
   const dialogCloseButton = dialog?.querySelector("button");
+  console.log("initVersionProcessor");
   const { latest } = await getVersions();
   if (motdProxy.enabled && latest !== current) {
     const container = document.querySelector("#motd-container");
     const alreadyShown = Array.from(
-      container?.querySelectorAll("[data-bind='message']") ?? []
-    ).some((el) => el.textContent === message);
+      container?.querySelectorAll(".docs-motd--info") ?? []
+    ).some((el) => el.textContent.trim() === message);
     console.log("alreadyShown", alreadyShown);
     if (!alreadyShown) {
       motdProxy.showMessage({ message });
