@@ -2230,6 +2230,7 @@ async function initVersionProcessor() {
     const alreadyShown = Array.from(
       container?.querySelectorAll("[data-bind='message']") ?? []
     ).some((el) => el.textContent === message);
+    console.log("alreadyShown", alreadyShown);
     if (!alreadyShown) {
       motdProxy.showMessage({ message });
     }

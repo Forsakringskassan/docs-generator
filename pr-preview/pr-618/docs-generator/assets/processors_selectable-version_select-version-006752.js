@@ -1,4 +1,4 @@
-// node_modules/@forsakringskassan/docs-generator/dist/processors/selectable-version.mjs
+// dist/processors/selectable-version.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2186,7 +2186,7 @@ function memoize(callback) {
     return cache.get(key);
   };
 }
-var current = "v7.0.1";
+var current = "v3.30.0";
 var message = "Det finns en nyare version";
 function isOutside(rect, point) {
   if (point.y < rect.top || point.y > rect.top + rect.height) {
@@ -2230,6 +2230,7 @@ async function initVersionProcessor() {
     const alreadyShown = Array.from(
       container?.querySelectorAll("[data-bind='message']") ?? []
     ).some((el) => el.textContent === message);
+    console.log("alreadyShown", alreadyShown);
     if (!alreadyShown) {
       motdProxy.showMessage({ message });
     }
