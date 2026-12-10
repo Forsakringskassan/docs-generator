@@ -102,7 +102,7 @@ async function build() {
 
     const packageJson = fileURLToPath(import.meta.resolve("./package.json"));
     const options = defineConfig({
-        input: ["src/index.ts", "src/markdown.ts"],
+        input: ["src/index.ts", "src/markdown.ts", "src/cli/cli.ts"],
         external: [
             "@babel/core",
             "express",

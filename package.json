@@ -41,7 +41,11 @@
   },
   "main": "dist/index.mjs",
   "types": "dist/index.d.mts",
+  "bin": {
+    "fk-docs-generator": "bin/fk-docs-generator.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "tsconfig-examples.json",
     "templates"

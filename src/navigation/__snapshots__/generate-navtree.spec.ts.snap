@@ -486,6 +486,13 @@ exports[`smoketest 1`] = `
       "children": [
         {
           "external": false,
+          "id": "fs:docs/configuration/cli.md",
+          "path": "./configuration/cli.html",
+          "sortorder": Infinity,
+          "title": "Command line interface",
+        },
+        {
+          "external": false,
           "id": "fs:docs/configuration/index.md",
           "path": "./configuration/",
           "sortorder": Infinity,
