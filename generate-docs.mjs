@@ -81,10 +81,6 @@ docs.compileStyle("docs", "./docs/src/docs-theme.scss", {
     appendTo: "head",
 });
 
-docs.compileStyle("fkui", "./docs/src/fkui.css", {
-    appendTo: "head",
-});
-
 try {
     await docs.build();
 } catch (err) {
