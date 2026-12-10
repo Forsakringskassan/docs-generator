@@ -745,6 +745,30 @@ export default {
                 type: "color",
                 value: "var(--docs-subtle-border)",
             },
+            "button-background-color": {
+                description:
+                    "Optional background color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-text-color": {
+                description:
+                    "Optional text color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-border-color": {
+                description:
+                    "Optional border color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-hover-background-color": {
+                description:
+                    "Optional background for hovered and pressed cookie buttons. Defaults to a mix of the button background and text.",
+                type: "color",
+                value: "initial",
+            },
         },
     },
 

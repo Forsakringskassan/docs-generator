@@ -98,6 +98,7 @@
     // Cookie banner
     --docs-cookie-background-color: var(--fkds-color-background-secondary);
     --docs-cookie-border-color: var(--fkds-color-border-weak);
+    --docs-cookie-button-box-shadow: var(--f-button-shadow);
 
     // dialogs
     --docs-modal-backdrop-color: var(--f-background-overlay);
@@ -163,6 +164,16 @@
 .docs-selectable-version__item {
     --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
     --docs-selection-text-color: var(--docs-version-text-color);
+}
+
+.cookie-button {
+    --cookie-button-background: var(--fkds-color-action-background-secondary-default);
+    --cookie-button-border: var(--fkds-color-action-border-primary-default);
+    --cookie-button-text: var(--fkds-color-action-text-primary-default);
+    --cookie-button-focus-background: var(--fkds-color-action-background-secondary-focus);
+    --cookie-button-focus-text: var(--fkds-color-action-text-primary-focus);
+    --cookie-button-hover-background: var(--fkds-color-action-background-secondary-hover);
+    --cookie-button-active-background: var(--fkds-color-action-background-secondary-active);
 }
 
 .user-background {
