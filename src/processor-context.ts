@@ -33,11 +33,11 @@ export type TemplateBlockRenderer<T> =
 export interface TemplateBlockOptions {
     /**
      * Set this for a block with content that changes on every build, such as
-     * the build time.
+     * the build time. Defaults to `false`.
      *
+     * @remarks
      * As of %version% this setting is unused internally but it is recommended
      * to start setting this property for future versions.
-     *
      *
      * @public
      * @since %version%

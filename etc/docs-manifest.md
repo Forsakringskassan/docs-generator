@@ -55,6 +55,7 @@ navigation/sorted-group/sorted-page-3.html
 navigation/sorted-group/top-page.html
 processors/api-extractor.html
 processors/cookie.html
+processors/custom/template-blocks.html
 processors/extract-examples.html
 processors/extract-markdown.html
 processors/index.html

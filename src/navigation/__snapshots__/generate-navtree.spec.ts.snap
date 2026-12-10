@@ -353,6 +353,22 @@ exports[`smoketest 1`] = `
           "title": "Cookie",
         },
         {
+          "children": [
+            {
+              "external": false,
+              "id": "fs:docs/processors/custom/template-blocks.md",
+              "path": "./processors/custom/template-blocks.html",
+              "sortorder": Infinity,
+              "title": "Template blocks",
+            },
+          ],
+          "key": "./processors/custom",
+          "path": "",
+          "sortorder": Infinity,
+          "title": "custom",
+          "visible": true,
+        },
+        {
           "external": false,
           "id": "fs:docs/processors/extract-examples.md",
           "path": "./processors/extract-examples.html",
