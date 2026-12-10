@@ -26,4 +26,4 @@ docs.compileStyle("main", "./docs/src/main.scss", {
     appendTo: "head",
 });
 
-await docs.build();
+export default docs;

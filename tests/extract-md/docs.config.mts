@@ -41,4 +41,4 @@ const docs = new Generator(import.meta.url, {
     ],
 });
 
-await docs.build();
+export default docs;

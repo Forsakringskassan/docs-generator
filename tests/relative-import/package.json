@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "prebuild": "tsc",
-    "build": "node build.mts"
+    "build": "fk-docs-generator build"
   },
   "dependencies": {
     "@forsakringskassan/docs-generator": "file:../.."
