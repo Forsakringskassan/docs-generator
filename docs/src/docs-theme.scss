@@ -12,10 +12,13 @@ $use-fkui: false !default;
 
 @if $use-fkui {
     @include meta.load-css("@forsakringskassan/docs-generator/theme/fkui");
-    @include meta.load-css("fkui.css");
 
     :root {
         @include fkui.light;
+    }
+} @else {
+    :root {
+        color-scheme: light dark;
     }
 }
 
