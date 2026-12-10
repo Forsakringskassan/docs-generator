@@ -29,6 +29,7 @@
   --f-font-weight-normal: 400;
   --f-font-weight-medium: 600;
   --f-font-weight-bold: 700;
+  font-family: var(--f-font-family);
 }
 
 .docs-api dt code {
@@ -2874,7 +2875,6 @@ body:has(#mobile-toggle:checked) {
   --f-background-sidepanel-button-tertiary-hover: var(--fkds-color-action-background-secondary-hover);
   --f-box-modal-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
   --f-input-shadow-inset: inset 0 2px 3px rgba(0, 0, 0, 0.1);
-  --f-font-family: "ExpFont", "NeueHass", "Helvetica Neue", "Helvetica", "Roboto", "Arial", sans-serif;
   --f-font-family-code: "Consolas", "Liberation Mono", "Courier", monospace;
   --f-font-size-default-rem: 16px;
   --f-font-size-default-large-up-rem: 16px;
@@ -3048,7 +3048,7 @@ body:has(#mobile-toggle:checked) {
   --fkds-color-footer-text-primary: var(--fkds-palette-color-neutral-0);
   --fkds-focus-indicator-color: var(--fkds-palette-color-neutral-900);
   --fkds-focus-indicator-color-background: var(--fkds-palette-color-neutral-0);
-  --fkui-theme-default-version: "7.0.0";
+  --fkui-theme-default-version: "7.0.1";
 }
 
 .mermaid p {
