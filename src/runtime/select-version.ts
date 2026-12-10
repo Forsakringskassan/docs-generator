@@ -63,11 +63,21 @@ async function initVersionProcessor(): Promise<void> {
     const dialog = document.querySelector<HTMLDialogElement>("#version-dialog");
     const form = document.querySelector(".docs-selectable-version__form");
     const dialogCloseButton = dialog?.querySelector("button");
-
+    // eslint-disable-next-line no-console -- expected to log
+    console.log("initVersionProcessor");
     const { latest } = await getVersions();
 
     if (motd.enabled && latest !== current) {
-        motd.showMessage({ message });
+        const container = document.querySelector("#motd-container");
+        const alreadyShown = Array.from(
+            container?.querySelectorAll(".docs-motd--info") ?? [],
+        ).some((el) => el.textContent.trim() === message);
+        // eslint-disable-next-line no-console -- expected to log
+        console.log("alreadyShown", alreadyShown);
+
+        if (!alreadyShown) {
+            motd.showMessage({ message });
+        }
     }
 
     if (!dialog || !dialogCloseButton || !form) {
