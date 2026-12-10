@@ -47,6 +47,13 @@ export interface CacheProperties {
      * @internal
      */
     compiledFrom: string;
+
+    /**
+     * Fingerprint of the lockfile the cache was created with.
+     *
+     * @internal
+     */
+    lockfile: string;
 }
 
 /**

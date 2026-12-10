@@ -14,7 +14,7 @@ import {
     jsAssetProcessor,
     staticResourcesProcessor,
 } from "./assets";
-import { FileSystemCache } from "./cache";
+import { FileSystemCache, flushOnLockfileChange } from "./cache";
 import { compileProcessorRuntime } from "./compile-processor-runtime";
 import { type Document, isDocumentPage } from "./document";
 import { type SourceFiles, fileReaderProcessor } from "./file-reader";
@@ -634,6 +634,7 @@ export class Generator {
 
         await this._prepareFolders();
         await this._copyFonts();
+        await flushOnLockfileChange(this.cache);
 
         const linkResolvers = this.processors
             .map((it) => (it.enabled !== false ? it.resolveLink : undefined))

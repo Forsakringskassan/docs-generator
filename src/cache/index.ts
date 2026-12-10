@@ -14,4 +14,5 @@ export {
 } from "./dependency-graph";
 export { fileResource } from "./file-resource";
 export { FileSystemCache } from "./file-system-cache";
+export { flushOnLockfileChange } from "./flush-on-lockfile-change";
 export { NullCache } from "./null-cache";

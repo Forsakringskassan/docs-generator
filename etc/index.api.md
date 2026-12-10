@@ -63,6 +63,8 @@ export interface CacheProperties {
     componentApi: ComponentAPI;
     dependencies: string[];
     // @internal
+    lockfile: string;
+    // @internal
     outline: DocumentOutline;
     // @internal
     output: string[];
