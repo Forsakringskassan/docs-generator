@@ -9012,9 +9012,6 @@ textarea {
   font-weight: 600;
 }
 
-/* When scrolling to the bottom on mobile browsers and pulling past the edge
-   (overscroll / rubber-band effect), the entire .layout-wrapper shifts upward,
-   exposing the background behind it. */
 .cookie-warning {
   background: var(--docs-cookie-background-color);
   border-bottom: 2px solid var(--docs-cookie-border-color);
@@ -9696,6 +9693,7 @@ html {
 html,
 body {
   min-width: 320px;
+  overscroll-behavior-y: none;
 }
 
 body {
