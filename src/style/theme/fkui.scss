@@ -54,11 +54,16 @@
     --docs-contextmenu-link-color-hover: var(--fkds-color-text-primary);
     --docs-contextmenu-link-background-hover: var(--fkds-color-select-background-secondary-active); // Needs to be updated once navigation colors exists in FKUI
 
-    // header
+    // Header
     --docs-header-text-color-default: var(--fkds-color-text-primary);
     --docs-header-text-color-discrete: var(--fkds-color-text-secondary);
+    --docs-header-controls-font-size: var(--f-font-size-standard);
     --docs-header-background-color: var(--fkds-color-background-primary);
     --docs-header-border-color: var(--fkds-color-border-weak);
+    --docs-header-brand-text-color: light-dark(#116a3e, var(--fkds-color-text-primary));
+    --docs-header-brand-font-size: var(--f-font-size-h3);
+    --docs-header-brand-font-weight: var(--f-font-weight-medium);
+    --docs-header-button-hover-background-color: light-dark(var(--fkds-color-background-secondary), var(--fkds-color-action-background-secondary-hover));
 
     // footer
     --docs-footer-text-color-default: var(--fkds-color-footer-text-primary);
@@ -73,23 +78,43 @@
     --docs-topnav-link-color-default: var(--fkds-color-text-primary);
     --docs-topnav-link-color-hover: var(--fkds-color-text-primary);
     --docs-topnav-link-color-highlight: var(--fkds-color-text-primary);
-    --docs-topnav-border-color-hover: var(--fkds-color-select-background-secondary-hover);
-    --docs-topnav-border-color-highlight: var(--fkds-color-select-background-secondary-default);
+    --docs-topnav-border-color-hover: var(--fkds-color-navigation-border-hover);
     --docs-topnav-border-color-highlight-background-color: var(--fkds-color-background-tertiary);
 
     // menu
     --docs-menu-background-color: var(--fkds-color-background-secondary);
+
+    // mobile navigation
+    --docs-mobile-navigation-background-color: var(--fkds-color-background-primary);
+    --docs-mobile-navigation-text-color: var(--fkds-color-text-primary);
+    --docs-mobile-navigation-selected-text-color: var(--fkds-color-text-primary);
+    --docs-mobile-navigation-selected-border-color: var(--fkds-color-navigation-border-selected);
 
     // code
     --docs-code-background-color: var(--fkds-color-background-secondary);
     --docs-code-border-color: var(--fkds-color-border-weak);
     --docs-code-optional-background-color: var(--fkds-color-background-tertiary);
 
+    // Cookie banner
+    --docs-cookie-background-color: var(--fkds-color-background-secondary);
+    --docs-cookie-border-color: var(--fkds-color-border-weak);
+    --docs-cookie-button-box-shadow: var(--f-button-shadow);
+
+    // dialogs
+    --docs-modal-backdrop-color: var(--f-background-overlay);
+    --docs-modal-control-border-color: var(--fkds-color-border-primary);
+
     // search
-    --docs-search-border-color: var(--fkds-color-border-primary);
     --docs-search-background-color: var(--fkds-color-background-primary);
+    --docs-search-border-color: var(--fkds-color-border-primary);
     --docs-search-text-color: var(--fkds-color-text-primary);
-    --docs-search-button-color-hover: var(--fkds-color-background-secondary);
+    --docs-search-field-background-color: var(--fkds-color-background-primary);
+    --docs-search-field-text-color: var(--fkds-color-text-primary);
+    --docs-search-kbd-border-color: var(--fkds-color-border-weak);
+
+    // version
+    --docs-version-background-color: var(--fkds-color-background-primary);
+    --docs-version-text-color: var(--fkds-color-text-primary);
 
     // outline
     --docs-outline-hover-background-color: var(--fkds-color-background-tertiary);
@@ -98,11 +123,14 @@
     --docs-outline-list-border-color: var(--fkds-color-border-weak);
 
     // navigation
-    --docs-navigation-hover-color: var(--fkds-color-background-tertiary);
+    --docs-navigation-hover-color: var(--fkds-color-navigation-background-hover);
     --docs-navigation-active-background: var(--fkds-color-background-secondary);
-    --docs-navigation-highlight-color: var(--fkds-color-select-background-secondary-default);
+    --docs-navigation-active-text-color: var(--fkds-color-text-primary);
+    --docs-navigation-active-hover-background: var(--fkds-color-navigation-background-hover);
+    --docs-navigation-highlight-color: var(--fkds-color-navigation-border-selected);
 
     // tabs
+    --docs-tab-list-border-color: var(--fkds-color-border-weak);
     --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
     --docs-tab-active-border-color: var(--fkds-color-navigation-border-selected);
 }
@@ -124,18 +152,41 @@
     --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
 }
 
+.docs-search-result__item,
+.docs-selectable-version__item {
+    --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
+    --docs-selection-text-color: var(--fkds-color-text-primary);
+}
+
+.docs-search-result__item--active {
+    --docs-selection-background-color: var(--fkds-color-select-background-primary-active);
+}
+
+.cookie-button {
+    --cookie-button-background: var(--fkds-color-action-background-secondary-default);
+    --cookie-button-border: var(--fkds-color-action-border-primary-default);
+    --cookie-button-text: var(--fkds-color-action-text-primary-default);
+    --cookie-button-focus-background: var(--fkds-color-action-background-secondary-focus);
+    --cookie-button-focus-text: var(--fkds-color-action-text-primary-focus);
+    --cookie-button-hover-background: var(--fkds-color-action-background-secondary-hover);
+    --cookie-button-active-background: var(--fkds-color-action-background-secondary-active);
+}
+
 .user-background {
     color: var(--fkds-color-text-primary, var(--docs-text-color-default, CanvasText));
 }
 
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
-.docs-footer,
 :where(.user-background a[href]) {
-    --docs-link-hover-color: var(--docs-text-color-link);
+    --docs-link-hover-color: var(--fkds-color-action-text-primary-default);
 }
 
 :where(.user-background a[href]) {
     color: var(--fkds-color-action-text-primary-default, var(--docs-text-color-link));
+}
+
+.docs-footer {
+    --docs-link-hover-color: var(--fkds-color-footer-text-primary);
 }
 
 // reset overflow set from @fkui/design
@@ -147,4 +198,8 @@
 .code-preview,
 .user-theme {
     font-family: var(--f-font-family);
+}
+
+.docs-page-header {
+    color-scheme: light;
 }

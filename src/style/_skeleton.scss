@@ -8,9 +8,9 @@
 }
 
 @mixin skeleton-element {
-    border: 1px solid #f4f4f4;
+    border: 1px solid var(--docs-subtle-border, color-mix(in srgb, var(--docs-secondary-surface, color-mix(in srgb, Canvas 96%, CanvasText)) 92%, CanvasText));
     border-radius: 4px;
-    background: #ccc;
+    background: var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText));
     display: inline-block;
     filter: blur(1px);
     user-select: none;
@@ -26,7 +26,7 @@
         inset: 0;
         position: absolute;
         transform: translateX(-100%);
-        background: linear-gradient(90deg, transparent, hsl(0deg 0% 100% / 30%), transparent);
+        background: linear-gradient(90deg, transparent, var(--docs-subtle-overlay, color-mix(in srgb, CanvasText 8%, transparent)), transparent);
         pointer-events: none;
 
         @media not (prefers-reduced-motion: reduce) {

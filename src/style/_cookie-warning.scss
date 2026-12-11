@@ -14,60 +14,51 @@
         margin-bottom: 1.5rem;
         margin-top: 0.25rem;
     }
+}
 
-    &__button {
-        border: 2px solid transparent;
-        border-radius: 4px;
-        box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-        cursor: pointer;
-        font-weight: 600;
-        letter-spacing: 0.01rem;
-        line-height: 1.5rem;
-        max-width: 100%;
-        width: 100%;
-        text-align: center;
-        transition: background-color 350ms ease-out;
-        padding: 1rem 1.5rem;
+.cookie-button {
+    $background: var(--cookie-button-background, ButtonFace);
+    $text: var(--cookie-button-text, ButtonText);
+    $button-background: var(--docs-cookie-button-background-color, $background);
+    $button-text: var(--docs-cookie-button-text-color, $text);
+    $hover: var(--cookie-button-hover-background, color-mix(in srgb, $button-background 92.5%, $button-text));
 
-        @media (width >= 768px) {
-            max-width: none;
-            width: auto;
+    background-color: $button-background;
+    color: $button-text;
+    border: 2px solid var(--docs-cookie-button-border-color, var(--cookie-button-border, ButtonBorder));
+    border-radius: 4px;
+    box-shadow: var(--docs-cookie-button-box-shadow);
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 0.01rem;
+    line-height: 1.5rem;
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+    transition: background-color 350ms ease-out;
+    padding: 1rem 1.5rem;
+
+    @media (width >= 768px) {
+        max-width: none;
+        width: auto;
+    }
+
+    &:focus-visible {
+        @include focus-indicator;
+
+        background-color: var(--docs-cookie-button-background-color, var(--cookie-button-focus-background, $background));
+        color: var(--docs-cookie-button-text-color, var(--cookie-button-focus-text, $text));
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background-color: var(--docs-cookie-button-hover-background-color, $hover);
+            color: $button-text;
         }
+    }
 
-        &:focus-visible {
-            @include focus-indicator;
-        }
-
-        &--primary {
-            background-color: #4a52b6;
-            border-color: transparent;
-            color: #fff;
-
-            @media (hover: hover) {
-                &:hover {
-                    background-color: #3b4292;
-                }
-            }
-
-            &:active {
-                background-color: #3b4292;
-            }
-        }
-
-        &--secondary {
-            background-color: #f5f6fa;
-            border-color: #4a52b6;
-            color: #4a52b6;
-
-            @media (hover: hover) {
-                &:hover {
-                    background-color: #e5e5f5;
-                }
-            }
-
-            &:active {
-                background-color: #e5e5f5;
-            }
-        }
+    &:active {
+        background-color: var(--docs-cookie-button-hover-background-color, var(--cookie-button-active-background, $hover));
+        color: $button-text;
     }
 }
