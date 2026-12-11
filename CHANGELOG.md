@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [3.31.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.30.0...v3.31.0) (2026-12-11)
+
+### Features
+
+* add `volatile` option to `addTemplateBlock` ([5d53313](https://github.com/Forsakringskassan/docs-generator/commit/5d53313e6a92a15da87b895b92c6e882979d1573))
+
+### Bug Fixes
+
+* add my self to codeowners ([2eaeeae](https://github.com/Forsakringskassan/docs-generator/commit/2eaeeaef6c56af99838b110adb402bbaf10873cd))
+* **deps:** update dependency @fontsource-variable/inter to v5.3.1 ([9b97956](https://github.com/Forsakringskassan/docs-generator/commit/9b979564391765fe18771f6db9bf3e37d7373da8))
+* **deps:** update dependency fflate to v0.8.4 ([9836cc4](https://github.com/Forsakringskassan/docs-generator/commit/9836cc4826e179a1977ca73c5c900918b5fc7082))
+* generate deterministic ids for vue examples ([2bdc6bd](https://github.com/Forsakringskassan/docs-generator/commit/2bdc6bd7a6a44e422623d3653b47d9b815148889))
+
 ## [3.30.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.29.0...v3.30.0) (2026-12-08)
 
 ### Features
