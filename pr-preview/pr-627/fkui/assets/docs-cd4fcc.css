@@ -9692,6 +9692,7 @@ html {
 html,
 body {
   min-width: 320px;
+  background-color: var(--docs-footer-background-color);
 }
 
 body {
