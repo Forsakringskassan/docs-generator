@@ -6,7 +6,7 @@
 @use "footer";
 @use "cookie-warning";
 @use "motd";
-@use "breakpoints" as *;
+@use "breakpoints" as bp;
 @use "search";
 @use "header";
 @use "mobile-nav";
@@ -25,6 +25,7 @@ html {
 html,
 body {
     min-width: 320px;
+    overscroll-behavior-y: none;
 }
 
 body {
