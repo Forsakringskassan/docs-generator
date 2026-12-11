@@ -2379,6 +2379,11 @@ html {
 html,
 body {
   min-width: 320px;
+  /*
+  När du scrollar längst ner på en iPhone (iOS Safari) och "drar" lite extra
+  (elastic/rubber-band scroll), dras hela .layout-wrapper uppåt.
+  Då syns bakgrunden bakom
+  */
   background-color: var(--docs-footer-background-color);
 }
 
