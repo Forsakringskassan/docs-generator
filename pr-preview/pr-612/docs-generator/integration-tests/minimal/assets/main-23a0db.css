@@ -627,12 +627,12 @@ main {
 }
 
 .navigation li.link.active > a {
-  color: var(--docs-navigation-active-text-color, var(--docs-navigation-text-color, var(--docs-text-color-default)));
+  color: var(--docs-navigation-active-text-color, var(--docs-text-color-default));
 }
 
 .navigation li.link a {
   display: block;
-  color: var(--docs-navigation-text-color, var(--docs-text-color-default));
+  color: var(--docs-text-color-default);
   padding: 0.5rem calc(0.25rem + var(--highlight-width)) 0.5rem 0.25rem;
   line-height: 1.2;
   text-decoration: none;
@@ -1456,8 +1456,8 @@ pre.mermaid:not([data-processed])::after {
   --docs-footer-border-color: var(--docs-tertiary-surface);
   --docs-menu-background-color: var(--docs-background-color);
   --docs-menu-width-expanded: 230px;
-  --docs-mobile-navigation-background-color: var(--docs-navigation-background-color, var(--docs-menu-background-color));
-  --docs-mobile-navigation-text-color: var(--docs-navigation-text-color);
+  --docs-mobile-navigation-background-color: var(--docs-menu-background-color);
+  --docs-mobile-navigation-text-color: initial;
   --docs-mobile-navigation-selected-background-color: initial;
   --docs-mobile-navigation-selected-text-color: var(--docs-navigation-active-text-color);
   --docs-mobile-navigation-selected-border-color: var(--docs-mobile-navigation-selected-background-color);
@@ -1493,12 +1493,10 @@ pre.mermaid:not([data-processed])::after {
   --docs-modal-background-color: var(--docs-background-color);
   --docs-modal-text-color: var(--docs-text-color-default);
   --docs-modal-border-color: var(--docs-border-color);
-  --docs-modal-list-border-color: var(--docs-border-color);
   --docs-modal-backdrop-color: color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent);
   --docs-search-text-color: var(--docs-modal-text-color);
   --docs-search-background-color: var(--docs-modal-background-color);
   --docs-search-border-color: var(--docs-modal-border-color);
-  --docs-search-field-placeholder-color: var(--docs-text-color-discrete);
   --docs-search-kbd-border-color: var(--docs-border-color);
   --docs-search-button-color-hover: var(--docs-header-button-hover-background-color);
   --docs-version-text-color: var(--docs-modal-text-color);
@@ -1515,8 +1513,6 @@ pre.mermaid:not([data-processed])::after {
   --docs-code-background-color: #f4f4f4;
   --docs-code-border-color: #ddddde;
   --docs-code-optional-background-color: #e5e5e5;
-  --docs-navigation-background-color: initial;
-  --docs-navigation-text-color: initial;
   --docs-navigation-active-background: var(--docs-selection-background-color);
   --docs-navigation-active-text-color: var(--docs-selection-text-color);
   --docs-navigation-active-hover-background: transparent;
@@ -1977,7 +1973,7 @@ kbd {
 }
 
 .docs-search-dialog__input::placeholder {
-  color: var(--docs-search-field-placeholder-color, revert);
+  color: var(--docs-text-color-discrete);
   opacity: 1;
 }
 
@@ -2012,7 +2008,7 @@ kbd {
 
 .docs-search-result__item {
   display: flex;
-  border: 2px solid var(--docs-modal-list-border-color);
+  border: 2px solid var(--docs-border-color);
 }
 
 .docs-search-result__item:not(:last-child) {
@@ -2208,7 +2204,7 @@ header .docs-page-header__logo > a {
 
 @media (hover: hover) {
   .docs-mobile-nav-label:hover {
-    background-color: var(--docs-header-button-hover-background-color, var(--docs-search-button-color-hover));
+    background-color: var(--docs-header-button-hover-background-color);
   }
 }
 .docs-mobile-nav-label docs-icon {
@@ -2277,8 +2273,8 @@ header .docs-page-header__logo > a {
 }
 /* navigering vänster */
 #docs-sidenav {
-  background-color: var(--docs-navigation-background-color, var(--docs-menu-background-color));
-  color: var(--docs-navigation-text-color, var(--docs-text-color-default));
+  background-color: var(--docs-menu-background-color);
+  color: var(--docs-text-color-default);
   width: auto;
   display: flex;
   justify-content: space-between;
@@ -2397,7 +2393,7 @@ header .docs-page-header__logo > a {
 }
 .docs-selectable-version__item {
   display: flex;
-  border: 2px solid var(--docs-modal-list-border-color);
+  border: 2px solid var(--docs-border-color);
 }
 
 .docs-selectable-version__item:not(:last-child) {
