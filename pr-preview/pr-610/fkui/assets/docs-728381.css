@@ -7938,12 +7938,12 @@ main {
 }
 
 .navigation li.link.active > a {
-  color: var(--docs-navigation-active-text-color, var(--docs-navigation-text-color, var(--docs-text-color-default)));
+  color: var(--docs-navigation-active-text-color, var(--docs-text-color-default));
 }
 
 .navigation li.link a {
   display: block;
-  color: var(--docs-navigation-text-color, var(--docs-text-color-default));
+  color: var(--docs-text-color-default);
   padding: 0.5rem calc(0.25rem + var(--highlight-width)) 0.5rem 0.25rem;
   line-height: 1.2;
   text-decoration: none;
@@ -8733,8 +8733,8 @@ pre.mermaid:not([data-processed])::after {
   --docs-footer-border-color: var(--docs-tertiary-surface);
   --docs-menu-background-color: var(--docs-background-color);
   --docs-menu-width-expanded: 230px;
-  --docs-mobile-navigation-background-color: var(--docs-navigation-background-color, var(--docs-menu-background-color));
-  --docs-mobile-navigation-text-color: var(--docs-navigation-text-color);
+  --docs-mobile-navigation-background-color: var(--docs-menu-background-color);
+  --docs-mobile-navigation-text-color: initial;
   --docs-mobile-navigation-selected-background-color: initial;
   --docs-mobile-navigation-selected-text-color: var(--docs-navigation-active-text-color);
   --docs-mobile-navigation-selected-border-color: var(--docs-mobile-navigation-selected-background-color);
@@ -8770,12 +8770,10 @@ pre.mermaid:not([data-processed])::after {
   --docs-modal-background-color: var(--docs-background-color);
   --docs-modal-text-color: var(--docs-text-color-default);
   --docs-modal-border-color: var(--docs-border-color);
-  --docs-modal-list-border-color: var(--docs-border-color);
   --docs-modal-backdrop-color: color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent);
   --docs-search-text-color: var(--docs-modal-text-color);
   --docs-search-background-color: var(--docs-modal-background-color);
   --docs-search-border-color: var(--docs-modal-border-color);
-  --docs-search-field-placeholder-color: var(--docs-text-color-discrete);
   --docs-search-kbd-border-color: var(--docs-border-color);
   --docs-search-button-color-hover: var(--docs-header-button-hover-background-color);
   --docs-version-text-color: var(--docs-modal-text-color);
@@ -8792,8 +8790,6 @@ pre.mermaid:not([data-processed])::after {
   --docs-code-background-color: #f4f4f4;
   --docs-code-border-color: #ddddde;
   --docs-code-optional-background-color: #e5e5e5;
-  --docs-navigation-background-color: initial;
-  --docs-navigation-text-color: initial;
   --docs-navigation-active-background: var(--docs-selection-background-color);
   --docs-navigation-active-text-color: var(--docs-selection-text-color);
   --docs-navigation-active-hover-background: transparent;
@@ -9257,7 +9253,7 @@ kbd {
 }
 
 .docs-search-dialog__input::placeholder {
-  color: var(--docs-search-field-placeholder-color, revert);
+  color: var(--docs-text-color-discrete);
   opacity: 1;
 }
 
@@ -9292,7 +9288,7 @@ kbd {
 
 .docs-search-result__item {
   display: flex;
-  border: 2px solid var(--docs-modal-list-border-color);
+  border: 2px solid var(--docs-border-color);
 }
 
 .docs-search-result__item:not(:last-child) {
@@ -9530,8 +9526,8 @@ header .docs-page-header__logo > a {
 }
 /* navigering vänster */
 #docs-sidenav {
-  background-color: var(--docs-navigation-background-color, var(--docs-menu-background-color));
-  color: var(--docs-navigation-text-color, var(--docs-text-color-default));
+  background-color: var(--docs-menu-background-color);
+  color: var(--docs-text-color-default);
   width: auto;
   display: flex;
   justify-content: space-between;
@@ -9650,7 +9646,7 @@ header .docs-page-header__logo > a {
 }
 .docs-selectable-version__item {
   display: flex;
-  border: 2px solid var(--docs-modal-list-border-color);
+  border: 2px solid var(--docs-border-color);
 }
 
 .docs-selectable-version__item:not(:last-child) {
@@ -9793,7 +9789,7 @@ body:has(#mobile-toggle:checked) {
   --docs-header-controls-font-size: var(--f-font-size-standard);
   --docs-header-background-color: var(--fkds-color-background-primary);
   --docs-header-border-color: var(--fkds-color-border-weak);
-  --docs-header-brand-text-color: light-dark(#116a3e, var(--docs-header-text-color-default));
+  --docs-header-brand-text-color: light-dark(#116a3e, var(--fkds-color-text-primary));
   --docs-header-brand-font-size: var(--f-font-size-h3);
   --docs-header-brand-font-weight: var(--f-font-weight-medium);
   --docs-header-button-hover-background-color: light-dark(var(--fkds-color-background-secondary), var(--fkds-color-action-background-secondary-hover));
@@ -9810,10 +9806,10 @@ body:has(#mobile-toggle:checked) {
   --docs-topnav-border-color-hover: var(--fkds-color-navigation-border-hover);
   --docs-topnav-border-color-highlight-background-color: var(--fkds-color-background-tertiary);
   --docs-menu-background-color: var(--fkds-color-background-secondary);
-  --docs-mobile-navigation-background-color: var(--docs-background-color);
-  --docs-mobile-navigation-text-color: var(--docs-text-color-default);
-  --docs-mobile-navigation-selected-text-color: var(--docs-mobile-navigation-text-color);
-  --docs-mobile-navigation-selected-border-color: initial;
+  --docs-mobile-navigation-background-color: var(--fkds-color-background-primary);
+  --docs-mobile-navigation-text-color: var(--fkds-color-text-primary);
+  --docs-mobile-navigation-selected-text-color: var(--fkds-color-text-primary);
+  --docs-mobile-navigation-selected-border-color: var(--fkds-color-navigation-border-selected);
   --docs-code-background-color: var(--fkds-color-background-secondary);
   --docs-code-border-color: var(--fkds-color-border-weak);
   --docs-code-optional-background-color: var(--fkds-color-background-tertiary);
@@ -9836,8 +9832,8 @@ body:has(#mobile-toggle:checked) {
   --docs-outline-list-border-color: var(--fkds-color-border-weak);
   --docs-navigation-hover-color: var(--fkds-color-navigation-background-hover);
   --docs-navigation-active-background: var(--fkds-color-background-secondary);
-  --docs-navigation-active-text-color: var(--docs-navigation-text-color);
-  --docs-navigation-active-hover-background: var(--docs-navigation-hover-color);
+  --docs-navigation-active-text-color: var(--fkds-color-text-primary);
+  --docs-navigation-active-hover-background: var(--fkds-color-navigation-background-hover);
   --docs-navigation-highlight-color: var(--fkds-color-navigation-border-selected);
   --docs-tab-list-border-color: var(--fkds-color-border-weak);
   --docs-tab-hover-border-color: var(--fkds-color-navigation-border-hover);
@@ -9861,18 +9857,14 @@ body:has(#mobile-toggle:checked) {
   --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
 }
 
-.docs-search-result__item {
+.docs-search-result__item,
+.docs-selectable-version__item {
   --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
-  --docs-selection-text-color: var(--docs-search-text-color);
+  --docs-selection-text-color: var(--fkds-color-text-primary);
 }
 
 .docs-search-result__item--active {
   --docs-selection-background-color: var(--fkds-color-select-background-primary-active);
-}
-
-.docs-selectable-version__item {
-  --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
-  --docs-selection-text-color: var(--docs-version-text-color);
 }
 
 .cookie-button {
@@ -9890,13 +9882,16 @@ body:has(#mobile-toggle:checked) {
 }
 
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
-.docs-footer,
 :where(.user-background a[href]) {
-  --docs-link-hover-color: var(--docs-text-color-link);
+  --docs-link-hover-color: var(--fkds-color-action-text-primary-default);
 }
 
 :where(.user-background a[href]) {
   color: var(--fkds-color-action-text-primary-default, var(--docs-text-color-link));
+}
+
+.docs-footer {
+  --docs-link-hover-color: var(--fkds-color-footer-text-primary);
 }
 
 :root {
