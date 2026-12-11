@@ -26,7 +26,6 @@ const docs = new Generator(import.meta.dirname, {
         name: "FK Documentation generator",
         lang: "en",
     },
-    bundleDefaultFont: false,
     outputFolder: "./public",
     cacheFolder: "./temp/docs",
     exampleFolders: ["./docs", "./src"],

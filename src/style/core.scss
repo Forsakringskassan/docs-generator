@@ -12,7 +12,7 @@
 @use "tabs";
 @use "tags";
 @use "version_banner";
-@use "highlight.js/styles/default";
+@use "syntax-highlighting";
 
 $code-preview-border-width: 1px;
 $code-preview-border-radius: 4px;
@@ -105,8 +105,7 @@ main #docs-aside dd {
 }
 
 .user-background {
-    color-scheme: light dark;
-    color: CanvasText;
+    color: var(--docs-text-color-default, CanvasText);
     background: repeating-conic-gradient(Canvas 0 90deg, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)) 0 180deg) 0 0 / 20px 20px
         round;
 }
@@ -158,7 +157,7 @@ main #docs-aside dd {
     }
 
     .live-example__controls {
-        background-color: var(--docs-code-background-color);
+        background-color: var(--live-example-controls-background, var(--docs-code-background-color));
     }
 }
 
@@ -225,6 +224,15 @@ main #docs-aside dd {
 
 .code-preview code {
     margin: 0;
+}
+
+.code-preview__markup > code,
+pre code.hljs {
+    background-color: var(--docs-code-block-background-color, Canvas);
+}
+
+.code-preview__markup > code:where(:not(.hljs)) {
+    color: CanvasText;
 }
 
 pre.mermaid:not([data-processed]) {
