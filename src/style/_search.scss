@@ -67,7 +67,7 @@ kbd {
         margin: 0 0 1.5rem;
 
         &::placeholder {
-            color: var(--docs-search-field-placeholder-color, revert);
+            color: var(--docs-text-color-discrete);
             opacity: 1;
         }
 

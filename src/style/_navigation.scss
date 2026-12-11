@@ -26,13 +26,13 @@
             background: var(--docs-navigation-active-background);
 
             > a {
-                color: var(--docs-navigation-active-text-color, var(--docs-navigation-text-color, var(--docs-text-color-default)));
+                color: var(--docs-navigation-active-text-color, var(--docs-text-color-default));
             }
         }
 
         &.link a {
             display: block;
-            color: var(--docs-navigation-text-color, var(--docs-text-color-default));
+            color: var(--docs-text-color-default);
             padding: 0.5rem calc(0.25rem + var(--highlight-width)) 0.5rem 0.25rem;
             line-height: 1.2;
             text-decoration: none;

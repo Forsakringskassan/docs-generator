@@ -60,7 +60,7 @@
     --docs-header-controls-font-size: var(--f-font-size-standard);
     --docs-header-background-color: var(--fkds-color-background-primary);
     --docs-header-border-color: var(--fkds-color-border-weak);
-    --docs-header-brand-text-color: light-dark(#116a3e, var(--docs-header-text-color-default));
+    --docs-header-brand-text-color: light-dark(#116a3e, var(--fkds-color-text-primary));
     --docs-header-brand-font-size: var(--f-font-size-h3);
     --docs-header-brand-font-weight: var(--f-font-weight-medium);
     --docs-header-button-hover-background-color: light-dark(var(--fkds-color-background-secondary), var(--fkds-color-action-background-secondary-hover));
@@ -85,10 +85,10 @@
     --docs-menu-background-color: var(--fkds-color-background-secondary);
 
     // mobile navigation
-    --docs-mobile-navigation-background-color: var(--docs-background-color);
-    --docs-mobile-navigation-text-color: var(--docs-text-color-default);
-    --docs-mobile-navigation-selected-text-color: var(--docs-mobile-navigation-text-color);
-    --docs-mobile-navigation-selected-border-color: initial; // Use the navigation highlight independently of the selected background.
+    --docs-mobile-navigation-background-color: var(--fkds-color-background-primary);
+    --docs-mobile-navigation-text-color: var(--fkds-color-text-primary);
+    --docs-mobile-navigation-selected-text-color: var(--fkds-color-text-primary);
+    --docs-mobile-navigation-selected-border-color: var(--fkds-color-navigation-border-selected);
 
     // code
     --docs-code-background-color: var(--fkds-color-background-secondary);
@@ -125,8 +125,8 @@
     // navigation
     --docs-navigation-hover-color: var(--fkds-color-navigation-background-hover);
     --docs-navigation-active-background: var(--fkds-color-background-secondary);
-    --docs-navigation-active-text-color: var(--docs-navigation-text-color);
-    --docs-navigation-active-hover-background: var(--docs-navigation-hover-color);
+    --docs-navigation-active-text-color: var(--fkds-color-text-primary);
+    --docs-navigation-active-hover-background: var(--fkds-color-navigation-background-hover);
     --docs-navigation-highlight-color: var(--fkds-color-navigation-border-selected);
 
     // tabs
@@ -152,18 +152,14 @@
     --docs-badge-status-background: var(--fkds-color-feedback-background-positive-strong);
 }
 
-.docs-search-result__item {
-    --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
-    --docs-selection-text-color: var(--docs-search-text-color);
-
-    &--active {
-        --docs-selection-background-color: var(--fkds-color-select-background-primary-active);
-    }
-}
-
+.docs-search-result__item,
 .docs-selectable-version__item {
     --docs-selection-background-color: var(--fkds-color-select-background-primary-hover);
-    --docs-selection-text-color: var(--docs-version-text-color);
+    --docs-selection-text-color: var(--fkds-color-text-primary);
+}
+
+.docs-search-result__item--active {
+    --docs-selection-background-color: var(--fkds-color-select-background-primary-active);
 }
 
 .cookie-button {
@@ -181,13 +177,16 @@
 }
 
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
-.docs-footer,
 :where(.user-background a[href]) {
-    --docs-link-hover-color: var(--docs-text-color-link);
+    --docs-link-hover-color: var(--fkds-color-action-text-primary-default);
 }
 
 :where(.user-background a[href]) {
     color: var(--fkds-color-action-text-primary-default, var(--docs-text-color-link));
+}
+
+.docs-footer {
+    --docs-link-hover-color: var(--fkds-color-footer-text-primary);
 }
 
 // reset overflow set from @fkui/design

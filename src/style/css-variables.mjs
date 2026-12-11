@@ -432,12 +432,12 @@ export default {
             "background-color": {
                 description: "Menu background color.",
                 type: "color",
-                value: "var(--docs-navigation-background-color, var(--docs-menu-background-color))",
+                value: "var(--docs-menu-background-color)",
             },
             "text-color": {
                 description: "Menu text and icon color.",
                 type: "color",
-                value: "var(--docs-navigation-text-color)",
+                value: "initial",
             },
             "selected-background-color": {
                 description:
@@ -651,11 +651,6 @@ export default {
                 type: "color",
                 value: "var(--docs-border-color)",
             },
-            "list-border-color": {
-                description: "Border and separator color for modal lists.",
-                type: "color",
-                value: "var(--docs-border-color)",
-            },
             "backdrop-color": {
                 description: "Color of the overlay behind modal dialogs",
                 type: "color",
@@ -682,11 +677,6 @@ export default {
                 description: "Border color for search dialog",
                 type: "color",
                 value: "var(--docs-modal-border-color)",
-            },
-            "field-placeholder-color": {
-                description: "Placeholder text color for the search input.",
-                type: "color",
-                value: "var(--docs-text-color-discrete)",
             },
             "kbd-border-color": {
                 description: "Border color for keyboard shortcut labels.",
@@ -796,18 +786,6 @@ export default {
     navigation: {
         description: "Style related to sidebar navigation.",
         variables: {
-            "background-color": {
-                description:
-                    "Background color for sidebar navigation. When unset, the sidebar uses `--docs-menu-background-color`.",
-                type: "color",
-                value: "initial",
-            },
-            "text-color": {
-                description:
-                    "Sidebar text and icon color. Defaults to the local `--docs-text-color-default`.",
-                type: "color",
-                value: "initial",
-            },
             "active-background": {
                 description: "Link active background color",
                 type: "color",
