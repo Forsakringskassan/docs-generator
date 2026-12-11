@@ -14,6 +14,7 @@ import { defineConfig, rollup } from "rollup";
 import esbuildPlugin from "rollup-plugin-esbuild";
 import { visualizer } from "rollup-plugin-visualizer";
 import * as sass from "sass";
+import cssVariables from "./src/style/css-variables.mjs";
 
 const { externalDependencies, peerDependencies } = JSON.parse(
     await fs.readFile("package.json", "utf8"),
@@ -38,7 +39,7 @@ const sassCSSVariableImporter = {
             return Object.entries(entry.variables).map(([variable, it]) => {
                 return {
                     variable: `${prefix}${variable}`,
-                    value: it.value,
+                    value: it.fallback ?? it.value,
                 };
             });
         });
@@ -50,19 +51,63 @@ const sassCSSVariableImporter = {
     },
 };
 
+function bundledFontStyles(name, css, variable, value) {
+    // Keep these comments through Sass imports so the generator can omit either font.
+    return `/*! docs-generator-font:${name}:start */
+${css}
+:root { ${variable}: ${value}; }
+/*! docs-generator-font:${name}:end */`;
+}
+
 async function buildFonts() {
-    const moduleId = "@fontsource-variable/inter";
-    const preamble = `// This file is generated from "${moduleId}", changes will be overwritten.\n// stylelint-disable`;
-    const url = import.meta.resolve(moduleId);
-    const src = fileURLToPath(url);
+    const inter = new URL(import.meta.resolve("@fontsource-variable/inter"));
+    const codeFont = new URL(
+        import.meta.resolve("@fontsource-variable/jetbrains-mono"),
+    );
+    const preamble =
+        "// This file is generated from Fontsource, changes will be overwritten.\n// stylelint-disable";
     const dst = "src/style/_fonts.scss";
+    const codeFontFolder = "jetbrains-mono";
+    const codeFontOutput = path.join("dist/style", codeFontFolder);
 
     console.log();
     console.log("Generating", dst);
 
-    const content = await fs.readFile(src, "utf8");
-    const updated = [preamble, content].join("\n\n").replaceAll("files/", "");
-    await fs.writeFile(dst, updated, "utf8");
+    const [interCss, codeNormal, codeItalic] = await Promise.all([
+        fs.readFile(inter, "utf8"),
+        fs.readFile(codeFont, "utf8"),
+        fs.readFile(new URL("wght-italic.css", codeFont), "utf8"),
+    ]);
+    const codeCss = [codeNormal, codeItalic]
+        .join("\n\n")
+        .replaceAll("url(./files/", () => `url(./${codeFontFolder}/files/`);
+    const content = [
+        preamble,
+        bundledFontStyles(
+            "inter",
+            interCss.replaceAll("files/", ""),
+            "--docs-font-family",
+            cssVariables["*"].variables["font-family"].value,
+        ),
+        bundledFontStyles(
+            "jetbrains-mono",
+            codeCss,
+            "--docs-code-font-family",
+            cssVariables.code.variables["font-family"].value,
+        ),
+    ].join("\n\n");
+
+    await fs.mkdir(codeFontOutput, { recursive: true });
+    await Promise.all([
+        fs.cp(new URL("files/", codeFont), path.join(codeFontOutput, "files"), {
+            recursive: true,
+        }),
+        fs.copyFile(
+            new URL("LICENSE", codeFont),
+            path.join(codeFontOutput, "LICENSE"),
+        ),
+        fs.writeFile(dst, content, "utf8"),
+    ]);
 }
 
 /**

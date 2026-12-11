@@ -164,10 +164,15 @@ strong {
     font-weight: 700;
 }
 
+:where(code),
+.code-preview__markup > code,
+.live-example__code pre > code {
+    font-size: var(--docs-code-font-size, var(--docs-font-size));
+    font-family: var(--docs-code-font-family, Consolas, "Liberation Mono", Menlo, Courier, monospace);
+}
+
 :where(code) {
-    font-size: var(--docs-font-size);
     border-radius: 2px;
-    font-family: Consolas, "Liberation Mono", Courier, monospace;
     background-color: var(--docs-code-background-color);
     display: inline-block;
     margin: 0 0.25rem;
