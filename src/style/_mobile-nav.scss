@@ -15,10 +15,15 @@
         }
     }
     &-label {
-        display: inline-flex;
-        align-items: center;
+        display: flex;
         cursor: pointer;
         gap: 8px;
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--docs-header-button-hover-background-color);
+            }
+        }
 
         docs-icon {
             min-width: var(--docs-icon-size);

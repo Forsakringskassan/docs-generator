@@ -68,8 +68,7 @@ $outline-border-duration: 300ms;
         padding-left: 4px;
         position: relative;
 
-        &::before,
-        &::after {
+        &::before {
             content: " ";
             display: block;
             position: absolute;
@@ -80,34 +79,22 @@ $outline-border-duration: 300ms;
             background: transparent;
         }
 
-        &::before {
-            transition: background-color $outline-border-duration ease-in;
+        &.active::before {
+            background: var(--docs-outline-active-border-color, var(--docs-navigation-highlight-color, var(--docs-selection-background-color, SelectedItem)));
         }
 
-        @media not (prefers-reduced-motion: reduce) {
-            &.active::before {
-                background: var(
-                    --docs-outline-active-border-color,
-                    var(--docs-navigation-highlight-color, var(--docs-selection-background-color, SelectedItem))
-                );
+        @media (prefers-reduced-motion: no-preference) {
+            &::before {
+                transition: background-color $outline-border-duration ease-in;
             }
         }
 
         @media (hover: hover) {
-            &:hover {
-                &::after {
-                    background: var(
-                        --docs-outline-active-border-color,
-                        var(--docs-navigation-highlight-color, var(--docs-selection-background-color, SelectedItem))
-                    );
-                }
-
-                a {
-                    background: var(
-                        --docs-outline-hover-background-color,
-                        var(--docs-navigation-hover-color, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)))
-                    );
-                }
+            &:hover a {
+                background: var(
+                    --docs-outline-hover-background-color,
+                    var(--docs-navigation-hover-color, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)))
+                );
             }
         }
     }
