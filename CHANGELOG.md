@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [3.32.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.31.0...v3.32.0) (2026-12-11)
+
+### Features
+
+* **cli:** add `fk-docs-generator` cli with `build` command ([f5d470c](https://github.com/Forsakringskassan/docs-generator/commit/f5d470cac9f2c878f21e71b94f0a4e05b60583bd))
+
 ## [3.31.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.30.0...v3.31.0) (2026-12-11)
 
 ### Features
