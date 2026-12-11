@@ -9693,14 +9693,19 @@ html {
 html,
 body {
   min-width: 320px;
-  /*
-  När du scrollar längst ner på en iPhone (iOS Safari) och "drar" lite extra
-  (elastic/rubber-band scroll), dras hela .layout-wrapper uppåt.
-  Då syns bakgrunden bakom
-  */
-  background-color: var(--docs-footer-background-color);
 }
 
+@media (width < 640px) {
+  html,
+  body {
+    /*
+        När du scrollar längst ner på en iPhone (iOS Safari) och "drar" lite extra
+        (elastic/rubber-band scroll), dras hela .layout-wrapper uppåt.
+        Då syns bakgrunden bakom
+        */
+    background-color: var(--docs-footer-background-color);
+  }
+}
 body {
   color: var(--docs-text-color-default);
   font-family: var(--docs-font-family);
