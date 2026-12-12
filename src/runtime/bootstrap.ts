@@ -1,5 +1,6 @@
 // bootstrap runtime: part of the runtime that is run before other scripts (placed in head)
 
+import "./topnav";
 import { withCookieConsent } from "./with-cookie-consent";
 
 declare global {

@@ -134,26 +134,22 @@ function checkLayout(nav: HTMLElement): void {
     setMenuItemVisibility(menuItems, topnavFit);
 }
 
-/**
- * Removes the loading class from the page to make the header visible.
- * Listens for new page selections from the side menu.
- * Attaches a mutation observer to the document.
- * Calls checkLayout to perform calculations for the header.
- */
-export function headerLayoutDetector(nav: HTMLElement): void {
-    const resizeObserver = new ResizeObserver(() => {
-        const nav = document.querySelector<HTMLElement>("#docs-topnav");
-        if (nav) {
-            checkLayout(nav);
+/** Measures the header on initial layout, font load, resize and navigation. */
+export function headerLayoutDetector(): void {
+    function updateLayout(): void {
+        const currentNav = document.querySelector<HTMLElement>("#docs-topnav");
+        if (currentNav) {
+            checkLayout(currentNav);
         }
-    });
+    }
+
+    if (!document.querySelector(".docs-page-header")) {
+        return;
+    }
+
+    updateLayout();
     document.documentElement.classList.remove("loading");
-    resizeObserver.observe(document.body);
-    window.addEventListener("docs:navigation", () => {
-        const nav = document.querySelector<HTMLElement>("#docs-topnav");
-        if (nav) {
-            checkLayout(nav);
-        }
-    });
-    checkLayout(nav);
+    void document.fonts.ready.then(updateLayout);
+    new ResizeObserver(updateLayout).observe(document.body);
+    window.addEventListener("docs:navigation", updateLayout);
 }
