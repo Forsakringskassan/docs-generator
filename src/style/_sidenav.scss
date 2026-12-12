@@ -5,6 +5,7 @@
 
 #docs-sidenav {
     background-color: var(--docs-menu-background-color);
+    color: var(--docs-text-color-default);
     width: auto;
     display: flex;
     justify-content: space-between;
@@ -52,7 +53,7 @@
 
     @media (hover: hover) {
         &-label:hover {
-            background-color: #ddddde;
+            background-color: var(--docs-navigation-hover-color);
         }
     }
 }
@@ -75,7 +76,7 @@
     margin-right: 0;
 }
 #nav-toggle:focus-visible + label {
-    @include focus-indicator;
+    @include focus-indicator(auto);
 }
 
 .sidenav__toggle:checked ~ .navigation {

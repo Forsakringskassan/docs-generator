@@ -31,7 +31,7 @@
     width: 100%;
     border-spacing: 0;
     border-collapse: separate;
-    border: 1px solid #eee;
+    border: 1px solid var(--docs-subtle-border);
 
     .table__column {
         padding: 0.25rem;
@@ -61,12 +61,11 @@
     }
 
     thead .table__row {
-        background: #000;
-        color: #fff;
+        background: var(--docs-tertiary-surface);
     }
 
     tbody .table__row:nth-child(2n) {
-        background: #eee;
+        background: var(--docs-secondary-surface);
     }
 
     code {
@@ -97,7 +96,7 @@
         flex-shrink: 0;
         margin-left: 1rem;
         background: var(--current-value);
-        border: 1px solid #000;
+        border: 1px solid currentcolor;
         border-radius: 3px;
         width: 1em;
         height: 1em;
