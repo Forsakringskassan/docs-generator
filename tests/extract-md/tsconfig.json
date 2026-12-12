@@ -9,5 +9,5 @@
         "noEmit": true,
         "types": ["node"]
     },
-    "include": ["./*.ts", "./*.mts", "docs/src/**/*.ts", "integration.spec.ts"]
+    "include": ["./*.ts", "./*.mts", "integration.spec.ts"]
 }
