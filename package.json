@@ -111,7 +111,7 @@
     "@leeoniya/ufuzzy": "1.0.19",
     "@microsoft/api-extractor-model": "7.33.18",
     "@microsoft/tsdoc": "0.17.1",
-    "chokidar": "6.0.0",
+    "chokidar": "6.0.1",
     "cli-progress": "3.12.0",
     "dedent": "1.7.2",
     "diff": "9.0.0",
