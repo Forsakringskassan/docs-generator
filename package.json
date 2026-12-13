@@ -152,7 +152,7 @@
     "@microsoft/api-extractor": "7.61.0",
     "@rollup/plugin-commonjs": "29.1.0",
     "@rollup/plugin-json": "6.2.0",
-    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-node-resolve": "16.1.0",
     "@sidvind/rollup-plugin-worker": "2.1.11",
     "@tsconfig/node22": "22.0.7",
     "@tsconfig/recommended": "1.0.14",
