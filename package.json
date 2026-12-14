@@ -154,7 +154,7 @@
     "@rollup/plugin-json": "6.2.0",
     "@rollup/plugin-node-resolve": "16.1.0",
     "@sidvind/rollup-plugin-worker": "2.1.11",
-    "@tsconfig/node22": "22.0.7",
+    "@tsconfig/node22": "22.0.8",
     "@tsconfig/recommended": "1.0.14",
     "@tsconfig/strictest": "2.0.9",
     "@types/babel__code-frame": "7.27.0",
