@@ -2401,6 +2401,18 @@ body:has(#mobile-toggle:checked) {
   touch-action: none;
 }
 
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px; /* Täcker adressfältet + ev. gummibands-scroll i botten */
+  background-color: #116a38; /* Samma gröna färg som din footer */
+  z-index: -1;
+  pointer-events: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
