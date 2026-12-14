@@ -369,6 +369,7 @@ header {
 footer {
   grid-area: footer;
   min-width: 0;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 main {
