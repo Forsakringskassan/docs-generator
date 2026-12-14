@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## [3.32.1](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.0...v3.32.1) (2026-12-14)
+
+### Bug Fixes
+
+* **deps:** update dependency @microsoft/api-extractor-model to v7.33.18 ([e6cd462](https://github.com/Forsakringskassan/docs-generator/commit/e6cd46272d194166607b845a89de68d6b3b2a3d0))
+* **deps:** update dependency chokidar to v6.0.1 ([d1afc64](https://github.com/Forsakringskassan/docs-generator/commit/d1afc640d518bc5feba790fa491f36ed29e157fb))
+* fix regression bug where images aren't copied any longer ([#630](https://github.com/Forsakringskassan/docs-generator/issues/630)) ([aa06d50](https://github.com/Forsakringskassan/docs-generator/commit/aa06d50ca3998d2982f5fdcda733aafd3c786c5b)), closes [Forsakringskassan/designsystem#1969](https://github.com/Forsakringskassan/designsystem/issues/1969)
+
 ## [3.32.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.31.0...v3.32.0) (2026-12-11)
 
 ### Features
