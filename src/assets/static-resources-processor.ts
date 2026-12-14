@@ -12,7 +12,7 @@ export function staticResourcesProcessor(
 ): Processor {
     return {
         name: "static-resources-processor",
-        after: "render",
+        after: ["render", "nunjucks-renderer"],
         async handler(context) {
             for (const resource of [...resources, ...context.resources]) {
                 const src = resource.from;
