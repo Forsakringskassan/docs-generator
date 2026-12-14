@@ -2520,8 +2520,8 @@ html {
 
 html,
 body {
-  min-width: 320px;
   overscroll-behavior-y: none;
+  min-width: 320px;
 }
 
 body {
