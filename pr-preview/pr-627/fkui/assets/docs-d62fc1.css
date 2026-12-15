@@ -9088,6 +9088,12 @@ textarea {
   background-color: #e5e5f5;
 }
 
+#motd-container {
+  background-color: var(--fkds-color-background-primary);
+  display: flow-root;
+  width: 100%;
+}
+
 .docs-motd {
   padding: 1.5rem;
   margin: 0.5rem;
