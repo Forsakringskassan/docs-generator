@@ -1811,6 +1811,8 @@ textarea {
   background-color: #e5e5f5;
 }
 
+/* Override the body background on top-level containers so the page content
+   and banners remain white instead of letting the footer color bleed through. */
 #motd-container {
   background-color: var(--fkds-color-background-primary);
   display: flow-root;
@@ -2529,6 +2531,8 @@ html,
 body {
   overscroll-behavior-y: none;
   min-width: 320px;
+  /* Match the footer background color so mobile browsers (iOS Safari and Android Chrome)
+  tint the bottom system bar and safe-area inset seamlessly instead of leaving a white gap. */
   background-color: var(--docs-footer-background-color);
 }
 
@@ -2547,18 +2551,6 @@ body:has(#mobile-toggle:checked) {
   height: 100vh;
   height: 100dvh;
   touch-action: none;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: env(safe-area-inset-top, 60px);
-  background-color: #ffffff;
-  z-index: 9999; /* Ligger överst i safe-area-top, men ändra till lägre om ni har en sticky header */
-  pointer-events: none;
 }
 
 .sr-only {
