@@ -2529,8 +2529,8 @@ html {
 
 html,
 body {
-  overscroll-behavior-y: none;
   min-width: 320px;
+  overscroll-behavior-y: none;
   /* Match the footer background color so mobile browsers (iOS Safari and Android Chrome)
   tint the bottom system bar and safe-area inset seamlessly instead of leaving a white gap. */
   background-color: var(--docs-footer-background-color);
