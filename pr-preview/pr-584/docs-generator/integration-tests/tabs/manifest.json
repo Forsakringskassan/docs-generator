@@ -35,7 +35,9 @@
         }
       ],
       "resources": [],
-      "inputs": []
+      "inputs": [
+        "docs/examples/cat-toys.html"
+      ]
     },
     {
       "path": "index.html",
