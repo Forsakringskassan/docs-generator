@@ -33,7 +33,8 @@
             "name=cat-toys"
           ]
         }
-      ]
+      ],
+      "resources": []
     },
     {
       "path": "index.html",
@@ -41,7 +42,8 @@
       "title": "Test: tabbar",
       "redirect": null,
       "outline": [],
-      "examples": []
+      "examples": [],
+      "resources": []
     }
   ]
 }
