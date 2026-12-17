@@ -218,9 +218,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/docs-code-diagrams</span>  (<a href="/commits/afc8cd9d55b89b77555e7416cbeb61ae3915ae38">afc8cd9</a>)<br />
+        <span class="version-text-block">feature/docs-code-diagrams</span>  (<a href="/commits/7c0c4051a3caff903702f72a2869d459375ad330">7c0c405</a>)<br />
         <a href="/pull/613">PR 613</a><br />
-       <span class="version-text-block">2026-12-17 13:47</span>
+       <span class="version-text-block">2026-12-17 19:58</span>
     </span>
 </div>
 </div>
@@ -598,7 +598,7 @@ If parsing or formatting fails along the way, the view value is set to the model
             />
         </symbol>
     </svg>
-</div><dialog class="docs-modal" id="search-dialog">
+</div><dialog class="docs-modal" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="docs-modal__header">
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
@@ -631,9 +631,9 @@ If parsing or formatting fails along the way, the view value is set to the model
         <a class="docs-search-result__link"></a>
     </li>
 </template>
-<dialog class="docs-modal" id="version-dialog">
+<dialog class="docs-modal" id="version-dialog" aria-labelledby="version-modal-title">
     <div class="docs-modal__header">
-        <h1 class="docs-modal__title">Select version</h1>
+        <h1 class="docs-modal__title" id="version-modal-title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
             <docs-icon name="close" aria-hidden="true"></docs-icon>
