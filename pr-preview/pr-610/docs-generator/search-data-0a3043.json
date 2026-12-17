@@ -59,6 +59,7 @@
     "Footer",
     "Header",
     "Custom layout",
+    "Command line interface",
     "Writing a file reader",
     "Configuration",
     "Scripts",
@@ -354,6 +355,11 @@
       "terms": []
     },
     {
+      "url": "configuration/cli.html",
+      "title": "Command line interface",
+      "terms": []
+    },
+    {
       "url": "configuration/file-readers.html",
       "title": "Writing a file reader",
       "terms": []
@@ -455,6 +461,7 @@
     "62": 59,
     "63": 60,
     "64": 61,
-    "65": 62
+    "65": 62,
+    "66": 63
   }
 }
