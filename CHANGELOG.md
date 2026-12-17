@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [3.32.2](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.1...v3.32.2) (2026-12-17)
+
+### Bug Fixes
+
+* overscroll and rubber-band effect (refs SFKUI-8274) ([ba1efee](https://github.com/Forsakringskassan/docs-generator/commit/ba1efee70e194d78b73e6a01ace53b67df75f3a9))
+* set accessible name on search and version modals ([ca79750](https://github.com/Forsakringskassan/docs-generator/commit/ca79750cd45f1cff43820f358de6948f6e253c7d))
+
 ## [3.32.1](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.0...v3.32.1) (2026-12-14)
 
 ### Bug Fixes
