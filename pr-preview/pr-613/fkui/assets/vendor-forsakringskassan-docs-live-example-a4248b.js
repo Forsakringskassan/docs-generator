@@ -5417,7 +5417,7 @@ var wf = h(["TSExternalModuleReference", "ExternalModuleReference"]);
 var Sf = h(["TSTypeAliasDeclaration", "TypeAlias"]);
 var Of = h(["ReturnStatement", "ThrowStatement"]);
 var Pf = h(["ReturnStatement", "ThrowStatement", "YieldExpression", "UnaryExpression"]);
-var bf = h(["ExportDefaultDeclaration", "DeclareExportDeclaration", "ExportNamedDeclaration", "ExportAllDeclaration", "DeclareExportAllDeclaration"]);
+var bf = h(["ExportDefaultDeclaration", "ExportNamedDeclaration", "ExportAllDeclaration", "DeclareExportDeclaration", "DeclareExportAllDeclaration"]);
 var Du = h(["TSExportAssignment", "ExportAssignment"]);
 var kf = h(["AbstractMethodDefinition", "TSAbstractMethodDefinition"]);
 var If = h(["AbstractPropertyDefinition", "TSAbstractPropertyDefinition"]);
@@ -5636,7 +5636,7 @@ xt2(lr2, { builders: () => Bi2, printer: () => wi2, utils: () => Si2 });
 var Bi2 = { join: Je2, line: et2, softline: jr2, hardline: $2, literalline: qe, group: Ot2, conditionalGroup: Lr2, fill: Rr2, lineSuffix: Ie2, lineSuffixBoundary: Ur2, cursor: te2, breakParent: ce2, ifBreak: vr2, trim: Vr2, indent: ie2, indentIfBreak: Mr2, align: De2, addAlignmentToDoc: Ze2, markAsRoot: Qe2, dedentToRoot: kr2, dedent: Ir2, hardlineWithoutBreakParent: ke2, literallineWithoutBreakParent: Pt2, label: Yr2, concat: (t) => t };
 var wi2 = { printDocToString: he2 };
 var Si2 = { willBreak: Nr2, traverseDoc: Oe2, findInDoc: Ke2, mapDoc: be2, removeLines: wr2, stripTrailingHardline: He2, replaceEndOfLine: Sr2, canBreak: Or2 };
-var Au = "3.10.2";
+var Au = "3.10.3";
 var pr2 = {};
 xt2(pr2, { addDanglingComment: () => ne2, addLeadingComment: () => le2, addTrailingComment: () => fe2, getAlignmentSize: () => ge2, getIndentSize: () => xu, getMaxContinuousCount: () => Tu, getNextNonSpaceNonCommentCharacter: () => Nu, getNextNonSpaceNonCommentCharacterIndex: () => Vi2, getPreferredQuote: () => Su, getStringWidth: () => Re2, hasNewline: () => J2, hasNewlineInRange: () => Ou, hasSpaces: () => Pu, isNextLineEmpty: () => Ki2, isNextLineEmptyAfterIndex: () => _t2, isPreviousLineEmpty: () => $i2, makeString: () => Gi2, skip: () => _e2, skipEverythingButNewLine: () => it2, skipInlineComment: () => Ne2, skipNewline: () => z, skipSpaces: () => U2, skipToLineEnd: () => ot, skipTrailingComment: () => Be3, skipWhitespace: () => on2 });
 function Oi2(t, e) {
@@ -7331,6 +7331,7 @@ var require_core = __commonJS({
 });
 var DURATION = 400;
 var ClassNames = {
+  EXPANDED: "expanded",
   EXPANDING: "expanding",
   COLLAPSING: "collapsing"
 };
@@ -7362,10 +7363,10 @@ function expandAnimation(element) {
       }
       if (isOpen.value) {
         isOpen.value = false;
-        element.setAttribute("aria-expanded", "false");
+        element.classList.remove(ClassNames.EXPANDED);
       } else {
         isOpen.value = true;
-        element.setAttribute("aria-expanded", "true");
+        element.classList.add(ClassNames.EXPANDED);
       }
     }
   };
@@ -7399,10 +7400,8 @@ function expandAnimation(element) {
     if (animation) {
       currentHeight = element.getBoundingClientRect().height;
     }
-    element.setAttribute("aria-expanded", "true");
-    window.requestAnimationFrame(() => {
-      expand(currentHeight);
-    });
+    element.classList.add(ClassNames.EXPANDED);
+    expand(currentHeight);
   }
   function expand(currentHeight) {
     isExpanding = true;
@@ -7431,7 +7430,7 @@ function expandAnimation(element) {
     });
   }
   function onAnimationFinish(open2) {
-    element.setAttribute("aria-expanded", open2 ? "true" : "false");
+    element.classList.toggle(ClassNames.EXPANDED, open2);
     animation = null;
     isClosing = false;
     isExpanding = false;

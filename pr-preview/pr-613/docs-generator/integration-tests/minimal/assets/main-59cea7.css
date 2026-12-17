@@ -359,6 +359,7 @@ button.docs-topnav__anchor svg {
   display: grid;
   grid-template: "header" auto "primary" 1fr "footer" auto/minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 header {
@@ -2175,29 +2176,18 @@ kbd {
 }
 
 header .docs-page-header {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   width: 100%;
   color: var(--docs-header-text-color-default);
-  padding-block: 1rem calc(1rem + 1px);
-  padding-inline: var(--docs-header-padding-inline);
+  padding: 1rem 2rem;
   align-items: center;
   overflow: hidden;
   background-color: var(--docs-header-background-color);
+  border-bottom: 1px solid var(--docs-header-border-color);
   gap: 1rem;
-  --docs-header-padding-inline: 2rem;
   --docs-text-color-default: var(--docs-header-text-color-default);
   --docs-text-color-discrete: var(--docs-header-text-color-discrete);
-}
-
-header .docs-page-header::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: var(--docs-header-border-inset, calc(var(--docs-header-padding-inline) - 8px));
-  border-block-end: 1px solid var(--docs-header-border-color);
-  pointer-events: none;
 }
 
 header .docs-page-header__left {
@@ -2305,7 +2295,7 @@ header .docs-page-header__logo > a {
 }
 @media (width < 640px) {
   header .docs-page-header {
-    --docs-header-padding-inline: 1rem;
+    padding: 1rem;
   }
   header .docs-page-header__right {
     width: auto;
@@ -2588,6 +2578,7 @@ html {
 html,
 body {
   min-width: 320px;
+  overscroll-behavior-y: none;
 }
 
 body {
