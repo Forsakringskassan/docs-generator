@@ -59,6 +59,9 @@
         @media (hover: hover) {
             &:hover {
                 color: var(--docs-topnav-link-color-hover);
+            }
+
+            :where(.docs-topnav__item:not(.highlight)) &:hover {
                 border-color: var(
                     --docs-topnav-border-color-hover,
                     var(--docs-navigation-hover-color, var(--docs-tertiary-surface, color-mix(in srgb, Canvas 92%, CanvasText)))

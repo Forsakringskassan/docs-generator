@@ -306,11 +306,7 @@ export function codePreview(
                     ${example.markup}
                 </div>
                 <div>${toggleMarkup} ${toggleFullscreen}</div>
-                <div
-                    class="code-preview__expand animate-expand"
-                    style="height: 0px;"
-                    hidden
-                >
+                <div class="code-preview__expand" hidden>
                     <pre class="code-preview__markup">${highlightedCode}</pre>
                 </div>
             </div>

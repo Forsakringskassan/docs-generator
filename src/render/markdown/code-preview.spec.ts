@@ -87,7 +87,7 @@ it("should render html", async () => {
                   Visa kod
               </button>
           </div>
-          <div class="code-preview__expand animate-expand" style="height: 0px" hidden>
+          <div class="code-preview__expand" hidden>
               <pre class="code-preview__markup">[ mocked code highlight ]</pre>
           </div>
       </div>
@@ -117,7 +117,7 @@ describe("background tag", () => {
                       Visa kod
                   </button>
               </div>
-              <div class="code-preview__expand animate-expand" style="height: 0px" hidden>
+              <div class="code-preview__expand" hidden>
                   <pre class="code-preview__markup">[ mocked code highlight ]</pre>
               </div>
           </div>
@@ -167,7 +167,7 @@ describe("background tag", () => {
                       Visa kod
                   </button>
               </div>
-              <div class="code-preview__expand animate-expand" style="height: 0px" hidden>
+              <div class="code-preview__expand" hidden>
                   <pre class="code-preview__markup">[ mocked code highlight ]</pre>
               </div>
           </div>
@@ -237,7 +237,7 @@ describe("background tag", () => {
                       Visa kod
                   </button>
               </div>
-              <div class="code-preview__expand animate-expand" style="height: 0px" hidden>
+              <div class="code-preview__expand" hidden>
                   <pre class="code-preview__markup">[ mocked code highlight ]</pre>
               </div>
           </div>

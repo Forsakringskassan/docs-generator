@@ -17,6 +17,7 @@
 $code-preview-border-width: 1px;
 $code-preview-border-radius: 4px;
 $code-preview-inner-border-radius: max(0px, $code-preview-border-radius - $code-preview-border-width);
+$header-anchor-marker-size: 0.75em;
 
 dd > dl {
     border-left: 2px solid var(--docs-text-color-discrete);
@@ -36,12 +37,26 @@ p:not(.code-preview p) {
 .header-anchor::before {
     content: "#";
     display: inline-block;
-    font-size: 0.75em;
+    font-size: $header-anchor-marker-size;
     margin-left: -1em;
     visibility: hidden;
     width: 1em;
     color: var(--docs-text-color-discrete);
     text-decoration: none;
+}
+
+.header-anchor:focus-visible {
+    display: inline-block;
+    margin-left: max(-#{$header-anchor-marker-size}, 4px - var(--docs-content-padding-inline, 0px));
+    padding-left: $header-anchor-marker-size;
+    padding-inline-end: 4px;
+
+    &::before {
+        line-height: 1;
+        text-align: center;
+        vertical-align: 0.12em;
+        visibility: visible;
+    }
 }
 
 @media (hover: hover) {
@@ -57,7 +72,7 @@ p:not(.code-preview p) {
 #docs-content a:where(:not(.code-preview a, .header-anchor)),
 footer a {
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--docs-link-underline-thickness, 1px);
     color: var(--docs-text-color-link);
     text-decoration-color: var(--docs-text-color-link);
     text-underline-offset: 0.15rem;
@@ -66,6 +81,7 @@ footer a {
         &:hover {
             color: var(--docs-link-hover-color, var(--docs-text-color-default));
             text-decoration-color: var(--docs-link-hover-color, var(--docs-text-color-default));
+            text-decoration-thickness: var(--docs-link-underline-thickness-hover, var(--docs-link-underline-thickness, 1px));
         }
     }
 }
@@ -148,6 +164,31 @@ main #docs-aside dd {
 
 .code-preview__preview {
     flex: 1 1 auto;
+}
+
+.code-preview__error {
+    border-inline-start: 2px solid var(--docs-error-color, currentColor);
+    padding-inline-start: 0.75rem;
+}
+
+@supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+        .code-preview__expand {
+            interpolate-size: allow-keywords;
+            overflow: clip;
+            transition:
+                height 200ms ease-in-out,
+                display 200ms allow-discrete;
+
+            &[hidden] {
+                height: 0;
+            }
+
+            @starting-style {
+                height: 0;
+            }
+        }
+    }
 }
 
 .code-preview__markup {
