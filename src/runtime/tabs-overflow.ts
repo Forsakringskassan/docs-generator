@@ -6,7 +6,7 @@ export function setupOverflow(
     leftButton.addEventListener("click", () => {
         scrollWithOverflowButton(tabList, "left");
     });
-    tablistWrapper.insertBefore(leftButton, tablistWrapper.firstChild);
+    tablistWrapper.prepend(leftButton);
 
     const rightButton = createOverflowArrowButton("right");
     rightButton.addEventListener("click", () => {

@@ -7,9 +7,9 @@ const defaultTemplate = /* HTML */ `
     </template>
 `;
 
-function createRoot(template?: string): HTMLElement {
+function createRoot(template: string = defaultTemplate): HTMLElement {
     const root = document.createElement("div");
-    root.innerHTML = template ?? defaultTemplate;
+    root.innerHTML = template;
     return root;
 }
 

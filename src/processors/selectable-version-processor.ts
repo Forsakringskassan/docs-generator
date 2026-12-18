@@ -18,10 +18,9 @@ export interface SelectableVersionProcessorOptions extends ProcessorOptions {
 export function selectableVersionProcessor(
     pkg: PackageJson,
     container: string,
-    options?: SelectableVersionProcessorOptions,
+    options: SelectableVersionProcessorOptions = {},
 ): Processor {
-    const { enabled = true, message = "Det finns en nyare version" } =
-        options ?? {};
+    const { enabled = true, message = "Det finns en nyare version" } = options;
 
     return {
         name: "selectable-version-processor",

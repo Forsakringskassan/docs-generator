@@ -15,6 +15,9 @@ import esbuildPlugin from "rollup-plugin-esbuild";
 import { visualizer } from "rollup-plugin-visualizer";
 import * as sass from "sass";
 
+/* rollup uses a null byte prefix for virtual modules */
+const NULL_BYTE = "\u{0}";
+
 const { externalDependencies, peerDependencies } = JSON.parse(
     await fs.readFile("package.json", "utf8"),
 );
@@ -150,7 +153,7 @@ async function build() {
             ``,
         ].join("\n"),
         manualChunks(id) {
-            const fullPath = id.replace(/\?.*/, "").replace("\u{0}", "");
+            const fullPath = id.replace(/\?.*/, "").replace(NULL_BYTE, "");
             const base = nativePath
                 .relative(rootDir, fullPath)
                 .replaceAll("\\", "/");

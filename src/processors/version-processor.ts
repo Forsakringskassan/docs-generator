@@ -129,9 +129,9 @@ function getBuildDatetime(): { date: string; time: string } {
 export function versionProcessor(
     pkg: { name: string; version: string; homepage: string },
     container: string,
-    options?: VersionProcessorOptions,
+    options: VersionProcessorOptions = {},
 ): Processor {
-    const { enabled = true, scm = false } = options ?? {};
+    const { enabled = true, scm = false } = options;
     return {
         name: "version-processor",
         after: "generate-docs",

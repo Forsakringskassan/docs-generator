@@ -43,6 +43,8 @@ interface ActiveNavigationSection extends NavigationSection {
 
 type ActiveNavigationNode = ActiveNavigationLeaf | ActiveNavigationSection;
 
+const BELL = "\u{7}";
+
 const exampleWorker = new Worker(exampleWorkerUrl);
 
 exampleWorker.unref();
@@ -364,7 +366,7 @@ export async function render(
             }
 
             /* eslint-disable no-console -- expected to log */
-            process.stdout.write("\u{7}"); // bell
+            process.stdout.write(BELL);
             console.warn("");
             console.warn(
                 styleText("yellow", `Warning ${error.code}: ${error.message}`),
