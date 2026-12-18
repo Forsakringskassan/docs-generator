@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// dist/runtime-internal.mjs
+// node_modules/@forsakringskassan/docs-generator/dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -313541,45 +313541,16 @@ var init_pegDiagram_D4NLKWP3 = __esm({
     };
   }
 });
-function getElements(element3) {
-  const root4 = element3.closest(".code-preview");
-  const preview = root4.querySelector(".code-preview__preview");
-  const markup = root4.querySelector(".code-preview__markup");
-  const expand3 = root4.querySelector(".code-preview__expand");
-  return {
-    root: root4,
-    preview,
-    markup,
-    expand: expand3
-  };
-}
 function toggleMarkup(button) {
-  const { expand: expand3, markup } = getElements(button);
-  const isOpen = !expand3.classList.contains("animate-expand");
-  expand3.hidden = false;
-  const rect2 = markup.getBoundingClientRect();
-  if (isOpen) {
-    button.setAttribute("aria-expanded", "false");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    queueMicrotask(() => {
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "0px";
-    });
-    setTimeout(() => {
-      expand3.hidden = true;
-    }, 500);
-  } else {
-    button.setAttribute("aria-expanded", "true");
-    expand3.style.height = `${String(rect2.height)}px`;
-    expand3.classList.add("animate-expand");
-    expand3.classList.add("animate-expand--expanded");
-    setTimeout(() => {
-      expand3.classList.remove("animate-expand");
-      expand3.classList.remove("animate-expand--expanded");
-      expand3.style.height = "";
-    }, 500);
+  const panel = button.closest(".code-preview")?.querySelector(".code-preview__expand");
+  if (!panel) {
+    return;
+  }
+  panel.hidden = !panel.hidden;
+  button.setAttribute("aria-expanded", String(!panel.hidden));
+  const label = button.lastChild;
+  if (label instanceof Text) {
+    label.data = panel.hidden ? "Visa kod" : "D\xF6lj kod";
   }
 }
 var svgNamespace = "http://www.w3.org/2000/svg";
@@ -316109,41 +316080,45 @@ export {
 };
 /*! Bundled license information:
 
-dompurify/dist/purify.es.mjs:
-  (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
-  (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
-
-lodash-es/lodash.js:
-  (**
-   * @license
-   * Lodash (Custom Build) <https://lodash.com/>
-   * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
-   * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-   * Released under MIT license <https://lodash.com/license>
-   * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
-   * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
-   *)
-
-cytoscape/dist/cytoscape.esm.mjs:
-  (*!
-  Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
-  Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
-  Licensed under The MIT License (http://opensource.org/licenses/MIT)
-  *)
-  (*!
-  Event object based on jQuery events, MIT license
+@forsakringskassan/docs-generator/dist/runtime-internal.mjs:
+  (*! Bundled license information:
   
-  https://jquery.org/license/
-  https://tldrlegal.com/license/mit-license
-  https://github.com/jquery/jquery/blob/master/src/event.js
+  dompurify/dist/purify.es.mjs:
+    (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
+    (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
+  
+  lodash-es/lodash.js:
+    (**
+     * @license
+     * Lodash (Custom Build) <https://lodash.com/>
+     * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
+     * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+     * Released under MIT license <https://lodash.com/license>
+     * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
+     * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+     *)
+  
+  cytoscape/dist/cytoscape.esm.mjs:
+    (*!
+    Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
+    Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
+    Licensed under The MIT License (http://opensource.org/licenses/MIT)
+    *)
+    (*!
+    Event object based on jQuery events, MIT license
+    
+    https://jquery.org/license/
+    https://tldrlegal.com/license/mit-license
+    https://github.com/jquery/jquery/blob/master/src/event.js
+    *)
+    (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
+     * https://github.com/gre/bezier-easing *)
+    (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
+  
+  mermaid/dist/mermaid.core.mjs:
+    (*! Check if previously processed *)
+    (*!
+     * Wait for document loaded before starting the execution
+     *)
   *)
-  (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
-   * https://github.com/gre/bezier-easing *)
-  (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
-
-mermaid/dist/mermaid.core.mjs:
-  (*! Check if previously processed *)
-  (*!
-   * Wait for document loaded before starting the execution
-   *)
 */
