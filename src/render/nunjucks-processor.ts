@@ -4,10 +4,13 @@ import { type Processor } from "../processor";
 import { render } from "./render";
 import { type RenderOptions } from "./render-options";
 
+const FULL_BLOCK = "\u{2588}";
+const LIGHT_SHADE = "\u{2591}";
+
 const progressbar = new cliProgress.SingleBar({
     format: " {bar} {percentage}% | {value}/{total} documents | {filename}",
-    barCompleteChar: "\u{2588}",
-    barIncompleteChar: "\u{2591}",
+    barCompleteChar: FULL_BLOCK,
+    barIncompleteChar: LIGHT_SHADE,
     hideCursor: true,
     clearOnComplete: true,
 });

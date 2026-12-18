@@ -140,9 +140,9 @@ function toArray<T>(value: T | T[]): T[] {
 async function runProcessors(
     context: Omit<ProcessorContext, "log" | "error">,
     processors: Processor[],
-    options?: { verbose?: boolean; stages?: readonly ProcessorStage[] },
+    options: { verbose?: boolean; stages?: readonly ProcessorStage[] } = {},
 ): Promise<string[]> {
-    const { verbose = true, stages } = options ?? {};
+    const { verbose = true, stages } = options;
     const normalizedProcessors = normalizeProcessors(processors);
     const sortedProcessors = sortProcessors(normalizedProcessors, {
         stages,
@@ -612,7 +612,7 @@ export class Generator {
             templateFolders,
             setupPath,
             sourceFiles,
-            markdownOptions,
+            markdownOptions = {},
         } = this;
         const examplePatterns = this.exampleFolders.map((it) => `${it}/**/*`);
 
@@ -653,7 +653,7 @@ export class Generator {
                 templateFolders,
                 setupPath,
                 linkResolvers,
-                markdown: markdownOptions ?? {},
+                markdown: markdownOptions,
             }),
             ...this.processors,
         ];

@@ -5,6 +5,8 @@ import tinylr from "tiny-lr";
 import { keypress } from "./keypress";
 import { printMenu } from "./print-menu";
 
+const CTRL_C = "\u{3}";
+
 /**
  * @internal
  */
@@ -115,7 +117,7 @@ export async function serve(options: ServeOptions): Promise<void> {
     for (;;) {
         const key = await keypress();
         switch (key) {
-            case "\u{3}": /* ctrl-c */
+            case CTRL_C:
             case "q":
                 /* eslint-disable-next-line no-console -- expected to log */
                 console.log("Shutting down gracefully");
