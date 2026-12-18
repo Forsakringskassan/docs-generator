@@ -6915,7 +6915,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm  install --save-dev @fkui/design
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm  install <span class="hljs-attr">--save-dev</span> @fkui/design
 </code></pre>
                 </div>
             <h2 id="kommandon" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#kommandon">Kommandon</a></h2><h3 id="installation--2" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#installation--2">Installation</a></h3><p class="docs-paragraph">För att ladda ner beroenden kör:</p>
@@ -7022,7 +7022,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit -- --project @fkui/logic
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit <span class="hljs-attr">--</span> <span class="hljs-attr">--project</span> @fkui/logic
 </code></pre>
                 </div>
             <p class="docs-paragraph">För att köra tester vars filnamn matchar ett mönster (fuzzy, case insensitive):</p>
@@ -7035,7 +7035,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit -- FBadge
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit <span class="hljs-attr">--</span> FBadge
 </code></pre>
                 </div>
             <p class="docs-paragraph">Om du vill köra test i watch mode:</p>
@@ -7048,7 +7048,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit -- --watch
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm run unit <span class="hljs-attr">--</span> <span class="hljs-attr">--watch</span>
 </code></pre>
                 </div>
             <h3 id="komponenttester" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#komponenttester">Komponenttester</a></h3><p class="docs-paragraph">För komponenttester använder vi Cypress.</p>
@@ -7062,7 +7062,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress -- open --component
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress <span class="hljs-attr">--</span> open <span class="hljs-attr">--component</span>
 </code></pre>
                 </div>
             <p class="docs-paragraph">Starta headless med:</p>
@@ -7075,7 +7075,7 @@ Till exempel, <code>npm test</code> kommer köra testerna i alla projekt.</p>
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress -- run --component
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress <span class="hljs-attr">--</span> run <span class="hljs-attr">--component</span>
 </code></pre>
                 </div>
             <h3 id="e2e" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#e2e">E2E</a></h3><p class="docs-paragraph">För E2E tester använder vi Cypress.
@@ -7105,7 +7105,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress -- open --e2e
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress <span class="hljs-attr">--</span> open <span class="hljs-attr">--e2e</span>
 </code></pre>
                 </div>
             <p class="docs-paragraph">Starta headless med:</p>
@@ -7118,7 +7118,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress -- run --e2e
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm <span class="hljs-built_in">exec</span> cypress <span class="hljs-attr">--</span> run <span class="hljs-attr">--e2e</span>
 </code></pre>
                 </div>
             <h3 id="lintning" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#lintning">Lintning</a></h3><p class="docs-paragraph">Du kör all lintning och konfiguration i rot-paketet genom att skriva:</p>
@@ -7157,7 +7157,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm pack --workspaces --pack-destination dist/
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">npm pack <span class="hljs-attr">--workspaces</span> <span class="hljs-attr">--pack-destination</span> dist/
 </code></pre>
                 </div>
             <h3 id="lankning" class="docs-heading docs-heading--h3"><a class="header-anchor" href="#lankning">Länkning</a></h3><p class="docs-paragraph">Länka alla paket (theme-default, logic, design, vue) så att de kan länkas till andra lokala repon genom att skriva:</p>
@@ -7207,7 +7207,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit -m <span class="hljs-string">&#x27;feat: new component (fixes issue number)&#x27;</span>
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&#x27;feat: new component (fixes issue number)&#x27;</span>
 </code></pre>
                 </div>
             <p class="docs-paragraph">Om inget scope är satt kommer det sättas automatiskt baserat på vilka paket som är påverkade.</p>
@@ -7221,7 +7221,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit -m <span class="hljs-string">&#x27;feat(fkui-vue): new component (fixes issue number)&#x27;</span>
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&#x27;feat(fkui-vue): new component (fixes issue number)&#x27;</span>
 </code></pre>
                 </div>
             <p class="docs-paragraph">För att sätta multipla scope separerar du dem i en lista med komma:</p>
@@ -7234,7 +7234,7 @@ npm start
                     data-language="bash"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit -m <span class="hljs-string">&#x27;fix(fkui-design,fkui-vue): update styling (fixes issue number)&#x27;</span>
+                    <pre class="code-preview__markup"><code class="hljs lang-bash" tabindex="0">git commit <span class="hljs-attr">-m</span> <span class="hljs-string">&#x27;fix(fkui-design,fkui-vue): update styling (fixes issue number)&#x27;</span>
 </code></pre>
                 </div>
             <p class="docs-paragraph">Du sätter en release som brytande (BREAKING) genom att lägga till orden <code>BREAKING CHANGE:</code> i sidfoten följt av en beskrivning av vad som har ändrats.
@@ -7409,7 +7409,7 @@ Du kan också använda ett utropstecken <code>!</code> efter type/scope för att
 </ul>
 <div class="version"><span class="version-text-block">renovate/eslint-config-monorepo</span>  (<a href="https://github.com/Forsakringskassan/designsystem/commits/4ec415a568c73b17856930aee82a4cbf20a45d5e">4ec415a</a>)<br />
         <a href="https://github.com/Forsakringskassan/designsystem/pull/633">PR 633</a><br />
-       <span class="version-text-block">2026-12-18 19:46</span>
+       <span class="version-text-block">2026-12-18 20:20</span>
 </div>
 <form class="docs-selectable-version__form">
     <button type="submit" class="docs-selectable-version__button">
