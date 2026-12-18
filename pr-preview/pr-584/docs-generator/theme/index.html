@@ -6,16 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Theme - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-b65fc2.css"
+            href="../assets/docs-ddc634.css"
             crossorigin
-            integrity="sha384-EWQLnWWacdVTyi1TcDekSzNFJQJmlYUbr8glOZpGhEStjRS3jxSw09x+7YCI/mnS"
-            
-        />
-        <link
-            rel="stylesheet"
-            href="../assets/fkui-3acf8a.css"
-            crossorigin
-            integrity="sha384-3X0t4KYQtMWc2hCpVCYm3U1dNec4Tdp3lliD3mUpwZ2DbATk35ZzDpA3HKEM9k39"
+            integrity="sha384-8NUKdvyP3IbouBXceKo4ecCt2su2faB0wbJUT9aKuhuR2bdmvNoJtPRnxOpomeBO"
             
         />
 
@@ -53,14 +46,10 @@
     <p>Do you also accept cookies for web analytics?</p>
 
     <div class="cookie-warning__button-group">
-        <button id="consent-all-button" class="cookie-warning__button cookie-warning__button--primary" type="button">
+        <button id="consent-all-button" class="cookie-button" type="button">
             Yes, I accept all cookies
         </button>
-        <button
-            id="consent-functional-button"
-            class="cookie-warning__button cookie-warning__button--secondary"
-            type="button"
-        >
+        <button id="consent-functional-button" class="cookie-button" type="button">
             No, I only accept necessary cookies
         </button>
     </div>
@@ -1576,9 +1565,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/input</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/93d3930bdbb6ae09d0facd0ac62a55fec0956776">93d3930</a>)<br />
+        <span class="version-text-block">feature/input</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/7dfd9184b62f16a77849e24089b297ca0b1349d8">7dfd918</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/584">PR 584</a><br />
-       <span class="version-text-block">2026-12-17 09:22</span>
+       <span class="version-text-block">2026-12-18 09:17</span>
     </span>
 </div>
 </div>
@@ -1674,6 +1663,8 @@
 <dd><code>color-mix(in srgb, var(--docs-secondary-surface) 92%, CanvasText)</code></dd>
 <dt>Standard border</dt>
 <dd><code>color-mix(in srgb, Canvas 84%, CanvasText)</code></dd>
+<dt>Subtle overlay</dt>
+<dd><code>color-mix(in srgb, CanvasText 8%, transparent)</code></dd>
 <dt>Secondary text</dt>
 <dd><code>color-mix(in srgb, CanvasText 64%, Canvas)</code></dd>
 <dt>Warning border</dt>
@@ -1684,10 +1675,12 @@
 <dd><code>light-dark(color-mix(in srgb, var(--docs-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--docs-error-base-color) 75%, CanvasText))</code></dd>
 <dt>Success border</dt>
 <dd><code>light-dark(var(--docs-success-base-color), color-mix(in srgb, var(--docs-success-base-color) 75%, CanvasText))</code></dd>
+<dt>Modal backdrop</dt>
+<dd><code>color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent)</code></dd>
 </dl>
 
             </details>
-        <div class="theme-variables" style="--preview-background-color: Canvas; --preview-subtle-surface: color-mix(in srgb, Canvas 98%, CanvasText); --preview-secondary-surface: color-mix(in srgb, Canvas 96%, CanvasText); --preview-tertiary-surface: color-mix(in srgb, Canvas 92%, CanvasText); --preview-subtle-border: color-mix(in srgb, var(--preview-secondary-surface) 92%, CanvasText); --preview-border-color: color-mix(in srgb, Canvas 84%, CanvasText); --preview-text-color-default: CanvasText; --preview-text-color-discrete: color-mix(in srgb, CanvasText 64%, Canvas); --preview-text-color-link: LinkText; --preview-text-color-link-hover: var(--preview-text-color-default); --preview-info-color: AccentColor; --preview-info-background: var(--preview-subtle-surface); --preview-warning-base-color: #ffbe10; --preview-warning-color: light-dark(var(--preview-warning-base-color), color-mix(in srgb, var(--preview-warning-base-color) 75%, Canvas)); --preview-warning-background: var(--preview-subtle-surface); --preview-error-base-color: #e53935; --preview-error-color: light-dark(var(--preview-error-base-color), color-mix(in srgb, var(--preview-error-base-color) 90%, CanvasText)); --preview-error-text-color: light-dark(color-mix(in srgb, var(--preview-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--preview-error-base-color) 75%, CanvasText)); --preview-error-background: var(--preview-subtle-surface); --preview-success-base-color: #008d57; --preview-success-color: light-dark(var(--preview-success-base-color), color-mix(in srgb, var(--preview-success-base-color) 75%, CanvasText)); --preview-selection-background-color: SelectedItem; --preview-selection-text-color: SelectedItemText; --preview-badge-component-color: var(--preview-text-color-default); --preview-badge-component-background: var(--preview-tertiary-surface); --preview-badge-component-border: var(--preview-tertiary-surface); --preview-badge-status-background: transparent; --preview-contextmenu-background-color: #ffffff; --preview-contextmenu-border-color: #ddddde; --preview-contextmenu-highlight-color: #e7f0e9; --preview-contextmenu-link-color-default: var(--preview-text-color-default); --preview-contextmenu-link-color-hover: var(--preview-text-color-default); --preview-contextmenu-link-background-hover: #ddddde; --preview-header-text-color-default: #1b1e23; --preview-header-text-color-discrete: #5f6165; --preview-header-background-color: transparent; --preview-header-border-color: #ddddde; --preview-footer-text-color-default: var(--preview-text-color-default); --preview-footer-text-color-discrete: var(--preview-text-color-discrete); --preview-footer-text-color-link: var(--preview-text-color-link); --preview-footer-text-color-link-hover: CanvasText; --preview-footer-background-color: var(--preview-tertiary-surface); --preview-footer-border-color: var(--preview-tertiary-surface); --preview-menu-background-color: transparent; --preview-messagebox-details-border: var(--preview-subtle-border); --preview-messagebox-details-background: var(--preview-secondary-surface); --preview-messagebox-info-border: var(--preview-info-color); --preview-messagebox-info-background: var(--preview-info-background); --preview-messagebox-warning-border: var(--preview-warning-color); --preview-messagebox-warning-background: var(--preview-warning-background); --preview-messagebox-danger-border: var(--preview-error-color); --preview-messagebox-danger-background: var(--preview-error-background); --preview-motd-text-color: var(--preview-text-color-discrete); --preview-motd-info-accent-color: var(--preview-info-color); --preview-motd-info-background-color: var(--preview-info-background); --preview-motd-link-color: var(--preview-text-color-discrete); --preview-motd-hover-color: var(--preview-text-color-default); --preview-outline-heading-heading-color: #5f6165; --preview-outline-list-border-color: #ddddde; --preview-outline-active-border-color: #116a3e; --preview-outline-hover-background-color: #ddddde; --preview-tags-optional-background-color: transparent; --preview-tags-optional-border-color: var(--preview-border-color); --preview-tags-optional-text-color: var(--preview-text-color-discrete); --preview-tags-deprecated-background-color: var(--preview-error-background); --preview-tags-deprecated-border-color: var(--preview-error-color); --preview-tags-deprecated-text-color: var(--preview-error-text-color); --preview-topnav-background-color: transparent; --preview-topnav-link-color-default: var(--preview-text-color-default); --preview-topnav-link-color-hover: var(--preview-text-color-link-hover); --preview-topnav-link-color-highlight: var(--preview-text-color-link-hover); --preview-topnav-border-color-hover: #afcfb5; --preview-topnav-border-color-highlight: #116a3e; --preview-search-text-color: inherit; --preview-search-background-color: var(--preview-background-color); --preview-search-border-color: #000; --preview-search-button-color-hover: #f4f4f4; --preview-version-text-color: var(--preview-text-color-discrete); --preview-version-link-color: var(--preview-text-color-discrete); --preview-version-hover-color: var(--preview-text-color-default); --preview-version-background-color: var(--preview-background-color); --preview-version-border-color: #000; --preview-cookie-background-color: #f5f6fa; --preview-cookie-border-color: #4a52b6; --preview-code-background-color: #f4f4f4; --preview-code-border-color: #ddddde; --preview-code-optional-background-color: #e5e5e5; --preview-navigation-active-background: #ddd; --preview-navigation-highlight-color: #116a3e; --preview-navigation-hover-color: #ddd; --preview-tab-hover-border: var(--preview-tab-hover-border-color); --preview-tab-border-color: var(--preview-tab-active-border-color)">
+        <div class="theme-variables" style="--preview-background-color: Canvas; --preview-subtle-surface: color-mix(in srgb, Canvas 98%, CanvasText); --preview-secondary-surface: color-mix(in srgb, Canvas 96%, CanvasText); --preview-tertiary-surface: color-mix(in srgb, Canvas 92%, CanvasText); --preview-subtle-border: color-mix(in srgb, var(--preview-secondary-surface) 92%, CanvasText); --preview-border-color: color-mix(in srgb, Canvas 84%, CanvasText); --preview-subtle-overlay: color-mix(in srgb, CanvasText 8%, transparent); --preview-text-color-default: CanvasText; --preview-text-color-discrete: color-mix(in srgb, CanvasText 64%, Canvas); --preview-text-color-link: LinkText; --preview-text-color-link-hover: var(--preview-text-color-default); --preview-info-color: AccentColor; --preview-info-background: var(--preview-subtle-surface); --preview-warning-base-color: #ffbe10; --preview-warning-color: light-dark(var(--preview-warning-base-color), color-mix(in srgb, var(--preview-warning-base-color) 75%, Canvas)); --preview-warning-background: var(--preview-subtle-surface); --preview-error-base-color: #e53935; --preview-error-color: light-dark(var(--preview-error-base-color), color-mix(in srgb, var(--preview-error-base-color) 90%, CanvasText)); --preview-error-text-color: light-dark(color-mix(in srgb, var(--preview-error-base-color) 80%, CanvasText), color-mix(in srgb, var(--preview-error-base-color) 75%, CanvasText)); --preview-error-background: var(--preview-subtle-surface); --preview-success-base-color: #008d57; --preview-success-color: light-dark(var(--preview-success-base-color), color-mix(in srgb, var(--preview-success-base-color) 75%, CanvasText)); --preview-selection-background-color: SelectedItem; --preview-selection-text-color: SelectedItemText; --preview-badge-component-color: var(--preview-text-color-default); --preview-badge-component-background: var(--preview-tertiary-surface); --preview-badge-component-border: var(--preview-tertiary-surface); --preview-badge-status-background: transparent; --preview-contextmenu-background-color: var(--preview-background-color); --preview-contextmenu-border-color: var(--preview-subtle-border); --preview-contextmenu-highlight-color: var(--preview-selection-background-color); --preview-contextmenu-link-color-default: var(--preview-text-color-default); --preview-contextmenu-link-color-hover: var(--preview-text-color-default); --preview-contextmenu-link-background-hover: var(--preview-navigation-hover-color); --preview-header-text-color-default: var(--preview-text-color-default); --preview-header-text-color-discrete: var(--preview-text-color-discrete); --preview-header-background-color: transparent; --preview-header-border-color: var(--preview-border-color); --preview-header-button-hover-background-color: var(--preview-secondary-surface); --preview-header-brand-text-color: var(--preview-header-text-color-default); --preview-footer-text-color-default: var(--preview-text-color-default); --preview-footer-text-color-discrete: var(--preview-text-color-discrete); --preview-footer-text-color-link: var(--preview-text-color-link); --preview-footer-text-color-link-hover: CanvasText; --preview-footer-background-color: var(--preview-tertiary-surface); --preview-footer-border-color: var(--preview-tertiary-surface); --preview-menu-background-color: var(--preview-background-color); --preview-mobile-navigation-background-color: var(--preview-menu-background-color); --preview-mobile-navigation-text-color: initial; --preview-mobile-navigation-selected-background-color: initial; --preview-mobile-navigation-selected-text-color: var(--preview-navigation-active-text-color); --preview-mobile-navigation-selected-border-color: var(--preview-mobile-navigation-selected-background-color); --preview-messagebox-details-border: var(--preview-subtle-border); --preview-messagebox-details-background: var(--preview-secondary-surface); --preview-messagebox-info-border: var(--preview-info-color); --preview-messagebox-info-background: var(--preview-info-background); --preview-messagebox-warning-border: var(--preview-warning-color); --preview-messagebox-warning-background: var(--preview-warning-background); --preview-messagebox-danger-border: var(--preview-error-color); --preview-messagebox-danger-background: var(--preview-error-background); --preview-motd-text-color: var(--preview-text-color-discrete); --preview-motd-info-accent-color: var(--preview-info-color); --preview-motd-info-background-color: var(--preview-info-background); --preview-motd-link-color: var(--preview-text-color-discrete); --preview-motd-hover-color: var(--preview-text-color-default); --preview-outline-heading-color: var(--preview-text-color-discrete); --preview-outline-list-border-color: var(--preview-subtle-border); --preview-outline-active-border-color: var(--preview-navigation-highlight-color); --preview-outline-hover-background-color: var(--preview-navigation-hover-color); --preview-tags-optional-background-color: transparent; --preview-tags-optional-border-color: var(--preview-border-color); --preview-tags-optional-text-color: var(--preview-text-color-discrete); --preview-tags-deprecated-background-color: var(--preview-error-background); --preview-tags-deprecated-border-color: var(--preview-error-color); --preview-tags-deprecated-text-color: var(--preview-error-text-color); --preview-topnav-background-color: transparent; --preview-topnav-link-color-default: var(--preview-text-color-default); --preview-topnav-link-color-hover: CanvasText; --preview-topnav-link-color-highlight: var(--preview-text-color-link-hover); --preview-topnav-border-color-hover: var(--preview-navigation-hover-color); --preview-topnav-border-color-highlight: var(--preview-navigation-highlight-color); --preview-modal-background-color: var(--preview-background-color); --preview-modal-text-color: var(--preview-text-color-default); --preview-modal-border-color: var(--preview-border-color); --preview-modal-backdrop-color: color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent); --preview-search-text-color: var(--preview-modal-text-color); --preview-search-background-color: var(--preview-modal-background-color); --preview-search-border-color: var(--preview-modal-border-color); --preview-search-kbd-border-color: var(--preview-border-color); --preview-search-button-color-hover: var(--preview-header-button-hover-background-color); --preview-version-text-color: var(--preview-modal-text-color); --preview-version-link-color: var(--preview-text-color-discrete); --preview-version-hover-color: var(--preview-text-color-default); --preview-version-background-color: var(--preview-modal-background-color); --preview-version-border-color: var(--preview-modal-border-color); --preview-cookie-background-color: var(--preview-secondary-surface); --preview-cookie-border-color: var(--preview-subtle-border); --preview-cookie-button-background-color: initial; --preview-cookie-button-text-color: initial; --preview-cookie-button-border-color: initial; --preview-cookie-button-hover-background-color: initial; --preview-code-background-color: #f4f4f4; --preview-code-border-color: #ddddde; --preview-code-optional-background-color: #e5e5e5; --preview-navigation-active-background: var(--preview-selection-background-color); --preview-navigation-active-text-color: var(--preview-selection-text-color); --preview-navigation-active-hover-background: transparent; --preview-navigation-highlight-color: var(--preview-navigation-active-background); --preview-navigation-hover-color: var(--preview-tertiary-surface); --preview-tab-list-border-color: var(--preview-subtle-border); --preview-tab-hover-border-color: var(--preview-navigation-hover-color); --preview-tab-active-border-color: var(--preview-navigation-highlight-color); --preview-tab-hover-border: var(--preview-tab-hover-border-color); --preview-tab-border-color: var(--preview-tab-active-border-color)">
 <h2 id="global" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#global">Global</a></h2><p class="docs-paragraph">Global styling, e.g. default values.</p>
 <table class="table">
 <thead>
@@ -1727,6 +1720,11 @@
 <td class="table__column table__column--text"><code>--docs-border-color</code></td>
 <td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, Canvas 84%, CanvasText)">Standard border</code></td>
 <td class="table__column table__column--text">Standard border color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-subtle-overlay</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, CanvasText 8%, transparent)">Subtle overlay</code></td>
+<td class="table__column table__column--text">Translucent highlight for loading placeholders.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-text-color-default</code></td>
@@ -1896,17 +1894,17 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ffffff">#ffffff</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
 <td class="table__column table__column--text">Context menu background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-border)">--docs-subtle-border</code></td>
 <td class="table__column table__column--text">Context menu border color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-highlight-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #e7f0e9">#e7f0e9</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-selection-background-color)">--docs-selection-background-color</code></td>
 <td class="table__column table__column--text">Context menu highlight color</td>
 </tr>
 <tr class="table__row">
@@ -1921,7 +1919,7 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-contextmenu-link-background-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-hover-color)">--docs-navigation-hover-color</code></td>
 <td class="table__column table__column--text">Context menu link hover background color</td>
 </tr>
 </tbody>
@@ -2045,13 +2043,18 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-text-color-default</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #1b1e23">#1b1e23</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
 <td class="table__column table__column--text">Default text color in the page header.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-text-color-discrete</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #5f6165">#5f6165</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Secondary text color in the page header.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-header-controls-font-size</code></td>
+<td class="table__column table__column--text"><code>--docs-font-size</code></td>
+<td class="table__column table__column--text">Font size for navigation and tools in the page header.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-background-color</code></td>
@@ -2060,8 +2063,28 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-header-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-border-color)">--docs-border-color</code></td>
 <td class="table__column table__column--text">Border color for page header.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-header-button-hover-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-secondary-surface)">--docs-secondary-surface</code></td>
+<td class="table__column table__column--text">Default hover background for buttons in the page header.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-header-brand-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-header-text-color-default)">--docs-header-text-color-default</code></td>
+<td class="table__column table__column--text">Color of the site name next to the logo.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-header-brand-font-size</code></td>
+<td class="table__column table__column--text"><code>1.375rem</code></td>
+<td class="table__column table__column--text">Font size of the site name next to the logo.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-header-brand-font-weight</code></td>
+<td class="table__column table__column--text"><code>600</code></td>
+<td class="table__column table__column--text">Font weight of the site name in the page header.</td>
 </tr>
 </tbody>
 </table>
@@ -2136,13 +2159,50 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-menu-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
 <td class="table__column table__column--text">Background color for sidebar.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-menu-width-expanded</code></td>
 <td class="table__column table__column--text"><code>230px</code></td>
 <td class="table__column table__column--text">Width of sidebar in desktop resolution.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mobile_navigation" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#mobile_navigation">Mobile-navigation</a></h2><p class="docs-paragraph">Colors for the open mobile navigation.</p>
+<table class="table">
+<thead>
+<tr class="table__row">
+<th class="table__column table__column--text" scope="col">Variable</th>
+<th class="table__column table__column--text" scope="col">Default value</th>
+<th class="table__column table__column--text" scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-mobile-navigation-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-menu-background-color)">--docs-menu-background-color</code></td>
+<td class="table__column table__column--text">Menu background color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-mobile-navigation-text-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Menu text and icon color.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-mobile-navigation-selected-background-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Background color for the current page. Defaults to the top navigation highlight background, then the active navigation background.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-mobile-navigation-selected-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-active-text-color)">--docs-navigation-active-text-color</code></td>
+<td class="table__column table__column--text">Text color for the current page.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-mobile-navigation-selected-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-mobile-navigation-selected-background-color)">--docs-mobile-navigation-selected-background-color</code></td>
+<td class="table__column table__column--text">Border color for the current page.</td>
 </tr>
 </tbody>
 </table>
@@ -2246,23 +2306,23 @@
 </thead>
 <tbody>
 <tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-outline-heading-heading-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #5f6165">#5f6165</code></td>
+<td class="table__column table__column--text"><code>--docs-outline-heading-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
 <td class="table__column table__column--text">Header color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-list-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-border)">--docs-subtle-border</code></td>
 <td class="table__column table__column--text">Outline border color in small device mode</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-active-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-highlight-color)">--docs-navigation-highlight-color</code></td>
 <td class="table__column table__column--text">Border color for the current active item</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-outline-hover-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddddde">#ddddde</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-hover-color)">--docs-navigation-hover-color</code></td>
 <td class="table__column table__column--text">Background color during hover</td>
 </tr>
 </tbody>
@@ -2331,7 +2391,7 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-link-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-link-hover)">--docs-text-color-link-hover</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: CanvasText">CanvasText</code></td>
 <td class="table__column table__column--text">Link hover color</td>
 </tr>
 <tr class="table__row">
@@ -2341,13 +2401,45 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-border-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #afcfb5">#afcfb5</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-hover-color)">--docs-navigation-hover-color</code></td>
 <td class="table__column table__column--text">Border hover color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-topnav-border-color-highlight</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-highlight-color)">--docs-navigation-highlight-color</code></td>
 <td class="table__column table__column--text">Border highlight color</td>
+</tr>
+</tbody>
+</table>
+<h2 id="modal" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#modal">Modal</a></h2><p class="docs-paragraph">Style for modal dialogs</p>
+<table class="table">
+<thead>
+<tr class="table__row">
+<th class="table__column table__column--text" scope="col">Variable</th>
+<th class="table__column table__column--text" scope="col">Default value</th>
+<th class="table__column table__column--text" scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-modal-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
+<td class="table__column table__column--text">Background color for modal dialogs.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-modal-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-default)">--docs-text-color-default</code></td>
+<td class="table__column table__column--text">Text color for modal dialogs.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-modal-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-border-color)">--docs-border-color</code></td>
+<td class="table__column table__column--text">Outer border color for modal dialogs.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-modal-backdrop-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent)">Modal backdrop</code></td>
+<td class="table__column table__column--text">Color of the overlay behind modal dialogs</td>
 </tr>
 </tbody>
 </table>
@@ -2363,22 +2455,27 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-text-color</code></td>
-<td class="table__column table__column--text"><code>inherit</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-text-color)">--docs-modal-text-color</code></td>
 <td class="table__column table__column--text">Text color in the search dialog.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-background-color)">--docs-modal-background-color</code></td>
 <td class="table__column table__column--text">Background color for search dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #000">#000</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-border-color)">--docs-modal-border-color</code></td>
 <td class="table__column table__column--text">Border color for search dialog</td>
 </tr>
 <tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-search-kbd-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-border-color)">--docs-border-color</code></td>
+<td class="table__column table__column--text">Border color for keyboard shortcut labels.</td>
+</tr>
+<tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-search-button-color-hover</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #f4f4f4">#f4f4f4</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-header-button-hover-background-color)">--docs-header-button-hover-background-color</code></td>
 <td class="table__column table__column--text">Button hover in top navigation</td>
 </tr>
 </tbody>
@@ -2395,8 +2492,8 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-text-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-text-color-discrete)">--docs-text-color-discrete</code></td>
-<td class="table__column table__column--text">Unused by the version dialog, which uses <code>--docs-text-color-default</code>.</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-text-color)">--docs-modal-text-color</code></td>
+<td class="table__column table__column--text">Text color for version dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-link-color</code></td>
@@ -2410,12 +2507,12 @@
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-background-color)">--docs-background-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-background-color)">--docs-modal-background-color</code></td>
 <td class="table__column table__column--text">Background color for version dialog</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-version-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #000">#000</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-modal-border-color)">--docs-modal-border-color</code></td>
 <td class="table__column table__column--text">Border color for version dialog</td>
 </tr>
 </tbody>
@@ -2432,13 +2529,33 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-cookie-background-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #f5f6fa">#f5f6fa</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-secondary-surface)">--docs-secondary-surface</code></td>
 <td class="table__column table__column--text">Background color</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-cookie-border-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #4a52b6">#4a52b6</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-border)">--docs-subtle-border</code></td>
 <td class="table__column table__column--text">Border color</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-cookie-button-background-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Optional background color for both cookie button variants.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-cookie-button-text-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Optional text color for both cookie button variants.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-cookie-button-border-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Optional border color for both cookie button variants.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-cookie-button-hover-background-color</code></td>
+<td class="table__column table__column--text"><code>initial</code></td>
+<td class="table__column table__column--text">Optional background for hovered and pressed cookie buttons. Defaults to a mix of the button background and text.</td>
 </tr>
 </tbody>
 </table>
@@ -2469,7 +2586,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="navigation" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#navigation">Navigation</a></h2><p class="docs-paragraph">Style related to navigation</p>
+<h2 id="navigation" class="docs-heading docs-heading--h2"><a class="header-anchor" href="#navigation">Navigation</a></h2><p class="docs-paragraph">Style related to sidebar navigation.</p>
 <table class="table">
 <thead>
 <tr class="table__row">
@@ -2481,18 +2598,28 @@
 <tbody>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-active-background</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddd">#ddd</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-selection-background-color)">--docs-selection-background-color</code></td>
 <td class="table__column table__column--text">Link active background color</td>
 </tr>
 <tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-navigation-active-text-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-selection-text-color)">--docs-selection-text-color</code></td>
+<td class="table__column table__column--text">Text color for the current page.</td>
+</tr>
+<tr class="table__row">
+<td class="table__column table__column--text"><code>--docs-navigation-active-hover-background</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: transparent">transparent</code></td>
+<td class="table__column table__column--text">Link background when hovering over the current page.</td>
+</tr>
+<tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-highlight-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #116a3e">#116a3e</code></td>
-<td class="table__column table__column--text">Link highlight color</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-active-background)">--docs-navigation-active-background</code></td>
+<td class="table__column table__column--text">Shared highlight color for selected navigation items.</td>
 </tr>
 <tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-navigation-hover-color</code></td>
-<td class="table__column table__column--text"><code class="preview-color" style="--current-value: #ddd">#ddd</code></td>
-<td class="table__column table__column--text">Link hover color</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-tertiary-surface)">--docs-tertiary-surface</code></td>
+<td class="table__column table__column--text">Shared hover color for navigation backgrounds and borders.</td>
 </tr>
 </tbody>
 </table>
@@ -2507,14 +2634,19 @@
 </thead>
 <tbody>
 <tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-tab-hover-border</code></td>
-<td class="table__column table__column--text"><code>--docs-tab-hover-border-color</code></td>
-<td class="table__column table__column--text">Tab hover color</td>
+<td class="table__column table__column--text"><code>--docs-tab-list-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-subtle-border)">--docs-subtle-border</code></td>
+<td class="table__column table__column--text">Border beneath the tab list.</td>
 </tr>
 <tr class="table__row">
-<td class="table__column table__column--text"><code>--docs-tab-border-color</code></td>
+<td class="table__column table__column--text"><code>--docs-tab-hover-border-color</code></td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-hover-color)">--docs-navigation-hover-color</code></td>
+<td class="table__column table__column--text">Bottom border on tab hover and background of the More button when hovered or pressed.</td>
+</tr>
+<tr class="table__row">
 <td class="table__column table__column--text"><code>--docs-tab-active-border-color</code></td>
-<td class="table__column table__column--text">Tab active color</td>
+<td class="table__column table__column--text"><code class="preview-color" style="--current-value: var(--preview-navigation-highlight-color)">--docs-navigation-highlight-color</code></td>
+<td class="table__column table__column--text">Border beneath the selected tab.</td>
 </tr>
 </tbody>
 </table>
@@ -2612,7 +2744,7 @@
             />
         </symbol>
     </svg>
-</div><dialog class="docs-modal" id="search-dialog">
+</div><dialog class="docs-modal" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="docs-modal__header">
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
@@ -2645,9 +2777,9 @@
         <a class="docs-search-result__link"></a>
     </li>
 </template>
-<dialog class="docs-modal" id="version-dialog">
+<dialog class="docs-modal" id="version-dialog" aria-labelledby="version-modal-title">
     <div class="docs-modal__header">
-        <h1 class="docs-modal__title">Select version</h1>
+        <h1 class="docs-modal__title" id="version-modal-title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
             <docs-icon name="close" aria-hidden="true"></docs-icon>
@@ -2681,16 +2813,16 @@
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../assets/processors_selectable-version_select-version-99311c.js"
+            src="../assets/processors_selectable-version_select-version-c2b553.js"
             type="module"
             crossorigin
-            integrity="sha384-l3oqp8PyDxwDi22OYvENGEq2nfDMk85FbkdNCLeTVE6TW/5+ioTEdoEFe00jqR/n"
+            integrity="sha384-qxCnw1Pz1E47+PFgTUbFYbFSMJqT3A+8XaFE3qqHxiWYsWW6O0iQ267s2PIvtCra"
             
         ></script><script
-            src="../assets/runtime-20c132.js"
+            src="../assets/runtime-7f834b.js"
             type="module"
             crossorigin
-            integrity="sha384-AZlCbldZtqye2PD0M4MFxiHTlaPuPKd22q5p1OrW3oEQZVdKV5x2cEGl/4+XYG4e"
+            integrity="sha384-X8eHIMd1WPAZm0TXCjQNUUnHmcg060v1eP3urP14UD2BVAjYVPPixsv4fxgaZGvu"
             
         ></script>
     </body>
