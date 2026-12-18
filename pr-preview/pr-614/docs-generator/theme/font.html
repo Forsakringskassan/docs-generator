@@ -6,9 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Font - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../assets/docs-12d542.css"
+            href="../assets/docs-4e0f81.css"
             crossorigin
-            integrity="sha384-+lIgQS86p8qsQrFCB30AY7U9f6BdMQd7hi1NHi2dWwm+yHEzfQaZPEp7ylU3ehyI"
+            integrity="sha384-j+QAHpJi/UMul5NZ7sqigNg888gCD9BiLo2vzAnEkBhXux36Ig6ASWFKqPe2UWnI"
             
         />
 
@@ -1565,9 +1565,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">feature/enable-system-theme</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/118789310372064aee9089ccfac863abc6e5fc49">1187893</a>)<br />
+        <span class="version-text-block">feature/enable-system-theme</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/f25fee7ffe2766550a1a383a106453c543d62251">f25fee7</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/614">PR 614</a><br />
-       <span class="version-text-block">2026-12-18 08:24</span>
+       <span class="version-text-block">2026-12-18 08:53</span>
     </span>
 </div>
 </div>
@@ -1644,35 +1644,25 @@
                     </div>
                     
 
-                    <div id="docs-content"><p class="docs-paragraph">The generated site includes <a href="https://rsms.me/inter/">Inter</a> for text and <a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a> for code by default.
-The two options are independent and both default to <code>true</code>.</p>
-<ul>
-<li>Set <code>bundleDefaultFont: false</code> to omit Inter. Text falls back to the browser's sans-serif font.</li>
-<li>Set <code>bundleDefaultCodeFont: false</code> to omit JetBrains Mono. Code falls back to Consolas, Liberation Mono, Menlo, Courier or the browser's monospace font.</li>
-</ul>
-<p class="docs-paragraph">The options control font files copied by the generator and font declarations in stylesheets built with <code>compileStyle</code>.
-The package's <code>style.css</code> and <code>site.css</code> exports include both font declarations when served directly.</p>
-<p class="docs-paragraph">Load your own fonts in your stylesheet and set the variables for the fonts you want to replace:</p>
+                    <div id="docs-content"><p class="docs-paragraph">By default the <a href="https://rsms.me/inter/">Inter</a> font is included in the generated site.</p>
+<p class="docs-paragraph">If you need to customize the font you can set the CSS variables:</p>
 
                 <div
-                    id="example-f16220"
+                    id="example-709ec7"
                     class="code-preview code-preview--default"
                     
                     
                     data-language="css"
                 >
                     
-                    <pre class="code-preview__markup"><code class="hljs lang-css" tabindex="0"><span class="hljs-selector-pseudo">:root</span> {
-    <span class="hljs-attr">--docs-font-family</span>: AwesomeFont, sans-serif;
-    <span class="hljs-attr">--docs-heading-font-family</span>: <span class="hljs-built_in">var</span>(--docs-font-family);
-    <span class="hljs-attr">--docs-code-font-family</span>: <span class="hljs-string">&quot;Awesome Code&quot;</span>, monospace;
-}
+                    <pre class="code-preview__markup"><code class="hljs lang-css" tabindex="0"><span class="hljs-attr">--docs-font-family</span>: AwesomeFont;
+<span class="hljs-attr">--docs-heading-font-family</span>: AwesomeFont;
 </code></pre>
                 </div>
-            <p class="docs-paragraph">To omit both bundled fonts, set both options to <code>false</code>:</p>
+            <p class="docs-paragraph">To disable bundling the font set the <code>bundleDefaultFont</code> to <code>false</code>:</p>
 
                 <div
-                    id="example-38958e"
+                    id="example-290301"
                     class="code-preview code-preview--default"
                     
                     
@@ -1682,7 +1672,6 @@ The package's <code>style.css</code> and <code>site.css</code> exports include b
                     <pre class="code-preview__markup"><code class="hljs lang-diff" tabindex="0"> const docs = new Generator(import.meta.dirname, {
      site: { name: &quot;Awesome Site&quot;, lang: &quot;en&quot; },
 <span class="hljs-addition">+    bundleDefaultFont: false,</span>
-<span class="hljs-addition">+    bundleDefaultCodeFont: false,</span>
      setupPath: &quot;src/setup.ts&quot;,
  });
 </code></pre>
