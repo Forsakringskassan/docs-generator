@@ -6,16 +6,9 @@
         <meta http-equiv="X-UA-Compatible" content="ie=edge" />
         <title>Footer - FK Documentation generator</title><link
             rel="stylesheet"
-            href="../../assets/docs-144ae5.css"
+            href="../../assets/docs-10f579.css"
             crossorigin
-            integrity="sha384-dUYoRJjTR1neA6iTBeUrYpJfF3LLZnsyeQYlDzn0J+ouedyGLxNpWI/AxfuftXOd"
-            
-        />
-        <link
-            rel="stylesheet"
-            href="../../assets/fkui-3acf8a.css"
-            crossorigin
-            integrity="sha384-3X0t4KYQtMWc2hCpVCYm3U1dNec4Tdp3lliD3mUpwZ2DbATk35ZzDpA3HKEM9k39"
+            integrity="sha384-VhCVYuq7hSgfKYt3HEq/3Qtbs4eoPEKIcfIKtSojIJUywVoShO1k4vknF+patbro"
             
         />
 
@@ -23,11 +16,11 @@
             {
   "imports": {
     "vue": "../../assets/vendor-vue-ce33b8.js",
-    "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js"
+    "@forsakringskassan/docs-live-example": "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js"
   },
   "integrity": {
     "../../assets/vendor-vue-ce33b8.js": "sha384-q9gvCdbPgPfo+DdF8eHBWuWhJtzOGanCIGiCCMiFiZrxJ+SRspCEEUe+BLE6shMV",
-    "../../assets/vendor-forsakringskassan-docs-live-example-d0c8f0.js": "sha384-SkHDehcXuHtBlPPxUjUCI97t1IEqTnr5DWbmKL8k2w1osy9RTyaqiNVF4AW/CJ3p"
+    "../../assets/vendor-forsakringskassan-docs-live-example-d391c7.js": "sha384-MfzR7GmAa8COtMfwuUDNQrYDq+bXgIozA1E341gQO+pzz9fKaO9kESfH7m9EKjYA"
   }
 }
         </script><script
@@ -38,10 +31,10 @@
             
         ></script><link
     rel="preload"
-    href="../../search-data-8c030c.json"
+    href="../../search-data-0a3043.json"
     as="fetch"
     crossorigin
-    integrity="sha384-RXvKwE5fKk1ihrppNRG5aRDCG1v9ohXShtPtTdJcOFOJeM76fZ06zCTm8C5c1CFq"
+    integrity="sha384-uxXUtSN66Ckir4FVwPVdsgWLvcm9IEayxOgF2CgBc3F1D+stiFTvyHfDovjr6Cln"
     id="search-data"
 />
 
@@ -53,14 +46,10 @@
     <p>Do you also accept cookies for web analytics?</p>
 
     <div class="cookie-warning__button-group">
-        <button id="consent-all-button" class="cookie-warning__button cookie-warning__button--primary" type="button">
+        <button id="consent-all-button" class="cookie-button" type="button">
             Yes, I accept all cookies
         </button>
-        <button
-            id="consent-functional-button"
-            class="cookie-warning__button cookie-warning__button--secondary"
-            type="button"
-        >
+        <button id="consent-functional-button" class="cookie-button" type="button">
             No, I only accept necessary cookies
         </button>
     </div>
@@ -1415,6 +1404,8 @@
                
                 
                     
+                
+                    
                         
                     
                 
@@ -1431,6 +1422,19 @@
 
             
 <ul class="docs-mobile-nav__list">
+
+<li class="link ">
+        <a
+            href="../../configuration/cli.html"
+            
+            
+            
+            data-path="configuration/cli.html"
+            
+        >
+            Command line interface
+        </a>
+    </li>
 
 <li class="link ">
         <a
@@ -1561,9 +1565,9 @@
 </div>
 <div class="toolbar__item">
     <span class="version">
-        <span class="version-text-block">buggfix/multiple-messages</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/b6caf4078ec2dcd9e3af4b60a0ac40e86ca754c9">b6caf40</a>)<br />
+        <span class="version-text-block">buggfix/multiple-messages</span>  (<a href="https://github.com/Forsakringskassan/docs-generator/commits/e67c9277923961e50d8b5a1499ad2ee350457a92">e67c927</a>)<br />
         <a href="https://github.com/Forsakringskassan/docs-generator/pull/623">PR 623</a><br />
-       <span class="version-text-block">2026-12-11 06:20</span>
+       <span class="version-text-block">2026-12-18 15:24</span>
     </span>
 </div>
 </div>
@@ -1861,7 +1865,7 @@
             />
         </symbol>
     </svg>
-</div><dialog class="docs-modal" id="search-dialog">
+</div><dialog class="docs-modal" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="docs-modal__header">
         <h1 class="docs-modal__title" id="search-dialog-title">Search</h1>
         <button type="button" class="docs-modal__close">
@@ -1894,9 +1898,9 @@
         <a class="docs-search-result__link"></a>
     </li>
 </template>
-<dialog class="docs-modal" id="version-dialog">
+<dialog class="docs-modal" id="version-dialog" aria-labelledby="version-modal-title">
     <div class="docs-modal__header">
-        <h1 class="docs-modal__title">Select version</h1>
+        <h1 class="docs-modal__title" id="version-modal-title">Select version</h1>
         <button type="button" class="docs-modal__close">
             <span>Close</span>
             <docs-icon name="close" aria-hidden="true"></docs-icon>
@@ -1930,16 +1934,16 @@
             integrity="sha384-zAoLcKQxzwmKl8WDuv2SdmMjcqkFzdJo6p4UsXF27ONwO6eGqJD0F2C0Aipv2cAC"
             
         ></script><script
-            src="../../assets/processors_selectable-version_select-version-79dc58.js"
+            src="../../assets/processors_selectable-version_select-version-951d56.js"
             type="module"
             crossorigin
-            integrity="sha384-Y0ee+VvzqOnvy3aRNjJnX2bIpO2KAw+/VSK8paJ378hkMcbTCYQe7SL7g4zQBshB"
+            integrity="sha384-+f0X8BF9zYvF2Knfy7/Ct3wi1A3gphijjMZhw+JalB+KpG8A8WeYrYcn5pfc+Kqy"
             
         ></script><script
-            src="../../assets/runtime-20c132.js"
+            src="../../assets/runtime-7f834b.js"
             type="module"
             crossorigin
-            integrity="sha384-AZlCbldZtqye2PD0M4MFxiHTlaPuPKd22q5p1OrW3oEQZVdKV5x2cEGl/4+XYG4e"
+            integrity="sha384-X8eHIMd1WPAZm0TXCjQNUUnHmcg060v1eP3urP14UD2BVAjYVPPixsv4fxgaZGvu"
             
         ></script>
     </body>
