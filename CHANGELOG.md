@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [3.32.3](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.2...v3.32.3) (2026-12-18)
+
+### Bug Fixes
+
+* **deps:** update dependency @fontsource-variable/inter to v5.3.2 ([ee5707c](https://github.com/Forsakringskassan/docs-generator/commit/ee5707c2a8c9d93a4011c99c8ec8541e3cdd9b76))
+* **deps:** update dependency i18next to v27.2.12 ([5fab162](https://github.com/Forsakringskassan/docs-generator/commit/5fab16218dd64411304f311352703ea3214e81f0))
+
 ## [3.32.2](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.1...v3.32.2) (2026-12-17)
 
 ### Bug Fixes
