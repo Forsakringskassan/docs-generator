@@ -24,6 +24,10 @@
             font-weight: bold;
             border-color: var(--docs-navigation-highlight-color);
             background: var(--docs-navigation-active-background);
+
+            > a {
+                color: var(--docs-navigation-active-text-color, var(--docs-text-color-default));
+            }
         }
 
         &.link a {
@@ -40,6 +44,12 @@
                     background: var(--docs-navigation-hover-color);
                     border-color: var(--docs-navigation-highlight-color);
                 }
+            }
+        }
+
+        @media (hover: hover) {
+            &.link.active > a:hover {
+                background: var(--docs-navigation-active-hover-background, var(--docs-navigation-hover-color));
             }
         }
     }

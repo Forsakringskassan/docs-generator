@@ -6,7 +6,7 @@
     max-height: 80vh;
     background: var(--docs-version-background-color);
     border: 1px solid var(--docs-version-border-color);
-    color: var(--docs-text-color-default);
+    color: var(--docs-version-text-color);
 }
 
 .docs-selectable-version {
@@ -33,27 +33,14 @@
     }
 
     &__item {
-        display: flex;
-        border: 2px solid #8d8e91;
-        background: #fff;
-
-        &:not(:last-child) {
-            border-bottom: none;
-        }
-
-        @media (hover: hover) {
-            &:hover {
-                background: #e5e5f5;
-                cursor: pointer;
-            }
-        }
+        @include modal.list-item;
     }
 
     &__link {
         width: 100%;
         padding: 0.2rem;
         text-decoration: none;
-        color: var(--docs-text-color-default);
+        color: inherit;
 
         &:focus-visible {
             @include focus-indicator;

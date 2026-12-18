@@ -41,6 +41,13 @@ export default {
                 value: "color-mix(in srgb, Canvas 84%, CanvasText)",
             },
 
+            "subtle-overlay": {
+                description: "Translucent highlight for loading placeholders.",
+                type: "color",
+                mixName: "Subtle overlay",
+                value: "color-mix(in srgb, CanvasText 8%, transparent)",
+            },
+
             // Text and links
             "text-color-default": {
                 description: "Default text color for regular text.",
@@ -199,17 +206,17 @@ export default {
             "background-color": {
                 description: "Context menu background color",
                 type: "color",
-                value: "#ffffff",
+                value: "var(--docs-background-color)",
             },
             "border-color": {
                 description: "Context menu border color",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-subtle-border)",
             },
             "highlight-color": {
                 description: "Context menu highlight color",
                 type: "color",
-                value: "#e7f0e9",
+                value: "var(--docs-selection-background-color)",
             },
             "link-color-default": {
                 description: "Context menu link default color",
@@ -224,7 +231,7 @@ export default {
             "link-background-hover": {
                 description: "Context menu link hover background color",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-navigation-hover-color)",
             },
         },
     },
@@ -311,12 +318,18 @@ export default {
             "text-color-default": {
                 description: "Default text color in the page header.",
                 type: "color",
-                value: "#1b1e23",
+                value: "var(--docs-text-color-default)",
             },
             "text-color-discrete": {
                 description: "Secondary text color in the page header.",
                 type: "color",
-                value: "#5f6165",
+                value: "var(--docs-text-color-discrete)",
+            },
+            "controls-font-size": {
+                description:
+                    "Font size for navigation and tools in the page header.",
+                type: "length",
+                value: "var(--docs-font-size)",
             },
             "background-color": {
                 type: "color",
@@ -325,8 +338,27 @@ export default {
             },
             "border-color": {
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-border-color)",
                 description: "Border color for page header.",
+            },
+            "button-hover-background-color": {
+                description:
+                    "Default hover background for buttons in the page header.",
+                type: "color",
+                value: "var(--docs-secondary-surface)",
+            },
+            "brand-text-color": {
+                description: "Color of the site name next to the logo.",
+                type: "color",
+                value: "var(--docs-header-text-color-default)",
+            },
+            "brand-font-size": {
+                description: "Font size of the site name next to the logo.",
+                value: "1.375rem",
+            },
+            "brand-font-weight": {
+                description: "Font weight of the site name in the page header.",
+                value: "600",
             },
         },
     },
@@ -384,12 +416,44 @@ export default {
         variables: {
             "background-color": {
                 type: "color",
-                value: "transparent",
+                value: "var(--docs-background-color)",
                 description: "Background color for sidebar.",
             },
             "width-expanded": {
                 description: "Width of sidebar in desktop resolution.",
                 value: "230px",
+            },
+        },
+    },
+
+    "mobile-navigation": {
+        description: "Colors for the open mobile navigation.",
+        variables: {
+            "background-color": {
+                description: "Menu background color.",
+                type: "color",
+                value: "var(--docs-menu-background-color)",
+            },
+            "text-color": {
+                description: "Menu text and icon color.",
+                type: "color",
+                value: "initial",
+            },
+            "selected-background-color": {
+                description:
+                    "Background color for the current page. Defaults to the top navigation highlight background, then the active navigation background.",
+                type: "color",
+                value: "initial",
+            },
+            "selected-text-color": {
+                description: "Text color for the current page.",
+                type: "color",
+                value: "var(--docs-navigation-active-text-color)",
+            },
+            "selected-border-color": {
+                description: "Border color for the current page.",
+                type: "color",
+                value: "var(--docs-mobile-navigation-selected-background-color)",
             },
         },
     },
@@ -474,25 +538,25 @@ export default {
     outline: {
         description: "Style related to outline",
         variables: {
-            "heading-heading-color": {
+            "heading-color": {
                 description: "Header color",
                 type: "color",
-                value: "#5f6165",
+                value: "var(--docs-text-color-discrete)",
             },
             "list-border-color": {
                 description: "Outline border color in small device mode",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-subtle-border)",
             },
             "active-border-color": {
                 description: "Border color for the current active item",
                 type: "color",
-                value: "#116a3e",
+                value: "var(--docs-navigation-highlight-color)",
             },
             "hover-background-color": {
                 description: "Background color during hover",
                 type: "color",
-                value: "#ddddde",
+                value: "var(--docs-navigation-hover-color)",
             },
         },
     },
@@ -549,7 +613,7 @@ export default {
             "link-color-hover": {
                 description: "Link hover color",
                 type: "color",
-                value: "var(--docs-text-color-link-hover)",
+                value: "CanvasText",
             },
             "link-color-highlight": {
                 description: "Link highlight color",
@@ -559,12 +623,39 @@ export default {
             "border-color-hover": {
                 description: "Border hover color",
                 type: "color",
-                value: "#afcfb5",
+                value: "var(--docs-navigation-hover-color)",
             },
             "border-color-highlight": {
                 description: "Border highlight color",
                 type: "color",
-                value: "#116a3e",
+                value: "var(--docs-navigation-highlight-color)",
+            },
+        },
+    },
+
+    modal: {
+        description: "Style for modal dialogs",
+        variables: {
+            "background-color": {
+                description: "Background color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-background-color)",
+            },
+            "text-color": {
+                description: "Text color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-text-color-default)",
+            },
+            "border-color": {
+                description: "Outer border color for modal dialogs.",
+                type: "color",
+                value: "var(--docs-border-color)",
+            },
+            "backdrop-color": {
+                description: "Color of the overlay behind modal dialogs",
+                type: "color",
+                mixName: "Modal backdrop",
+                value: "color-mix(in srgb, light-dark(CanvasText, Canvas) 75%, transparent)",
             },
         },
     },
@@ -575,22 +666,27 @@ export default {
             "text-color": {
                 description: "Text color in the search dialog.",
                 type: "color",
-                value: "inherit",
+                value: "var(--docs-modal-text-color)",
             },
             "background-color": {
                 description: "Background color for search dialog",
                 type: "color",
-                value: "var(--docs-background-color)",
+                value: "var(--docs-modal-background-color)",
             },
             "border-color": {
                 description: "Border color for search dialog",
                 type: "color",
-                value: "#000",
+                value: "var(--docs-modal-border-color)",
+            },
+            "kbd-border-color": {
+                description: "Border color for keyboard shortcut labels.",
+                type: "color",
+                value: "var(--docs-border-color)",
             },
             "button-color-hover": {
                 description: "Button hover in top navigation",
                 type: "color",
-                value: "#f4f4f4",
+                value: "var(--docs-header-button-hover-background-color)",
             },
         },
     },
@@ -599,10 +695,9 @@ export default {
         description: "Version processor",
         variables: {
             "text-color": {
-                description:
-                    "Unused by the version dialog, which uses `--docs-text-color-default`.",
+                description: "Text color for version dialog",
                 type: "color",
-                value: "var(--docs-text-color-discrete)",
+                value: "var(--docs-modal-text-color)",
             },
             "link-color": {
                 description: "Link color",
@@ -617,12 +712,12 @@ export default {
             "background-color": {
                 description: "Background color for version dialog",
                 type: "color",
-                value: "var(--docs-background-color)",
+                value: "var(--docs-modal-background-color)",
             },
             "border-color": {
                 description: "Border color for version dialog",
                 type: "color",
-                value: "#000",
+                value: "var(--docs-modal-border-color)",
             },
         },
     },
@@ -633,12 +728,36 @@ export default {
             "background-color": {
                 description: "Background color",
                 type: "color",
-                value: "#f5f6fa",
+                value: "var(--docs-secondary-surface)",
             },
             "border-color": {
                 description: "Border color",
                 type: "color",
-                value: "#4a52b6",
+                value: "var(--docs-subtle-border)",
+            },
+            "button-background-color": {
+                description:
+                    "Optional background color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-text-color": {
+                description:
+                    "Optional text color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-border-color": {
+                description:
+                    "Optional border color for both cookie button variants.",
+                type: "color",
+                value: "initial",
+            },
+            "button-hover-background-color": {
+                description:
+                    "Optional background for hovered and pressed cookie buttons. Defaults to a mix of the button background and text.",
+                type: "color",
+                value: "initial",
             },
         },
     },
@@ -665,22 +784,35 @@ export default {
     },
 
     navigation: {
-        description: "Style related to navigation",
+        description: "Style related to sidebar navigation.",
         variables: {
             "active-background": {
                 description: "Link active background color",
                 type: "color",
-                value: "#ddd",
+                value: "var(--docs-selection-background-color)",
+            },
+            "active-text-color": {
+                description: "Text color for the current page.",
+                type: "color",
+                value: "var(--docs-selection-text-color)",
+            },
+            "active-hover-background": {
+                description:
+                    "Link background when hovering over the current page.",
+                type: "color",
+                value: "transparent",
             },
             "highlight-color": {
-                description: "Link highlight color",
+                description:
+                    "Shared highlight color for selected navigation items.",
                 type: "color",
-                value: "#116a3e",
+                value: "var(--docs-navigation-active-background)",
             },
             "hover-color": {
-                description: "Link hover color",
+                description:
+                    "Shared hover color for navigation backgrounds and borders.",
                 type: "color",
-                value: "#ddd",
+                value: "var(--docs-tertiary-surface)",
             },
         },
     },
@@ -688,13 +820,31 @@ export default {
     tab: {
         description: "Style related to tabs",
         variables: {
+            "list-border-color": {
+                description: "Border beneath the tab list.",
+                type: "color",
+                value: "var(--docs-subtle-border)",
+            },
+            "hover-border-color": {
+                description:
+                    "Bottom border on tab hover and background of the More button when hovered or pressed.",
+                type: "color",
+                value: "var(--docs-navigation-hover-color)",
+            },
+            "active-border-color": {
+                description: "Border beneath the selected tab.",
+                type: "color",
+                value: "var(--docs-navigation-highlight-color)",
+            },
             "hover-border": {
                 description: "Tab hover color",
+                documented: false,
                 type: "color",
                 value: "var(--docs-tab-hover-border-color)",
             },
             "border-color": {
                 description: "Tab active color",
+                documented: false,
                 type: "color",
                 value: "var(--docs-tab-active-border-color)",
             },
