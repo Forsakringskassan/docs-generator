@@ -390,14 +390,17 @@ export async function render(
     njk.addExtension("BlockContainer", {
         tags: ["container"],
         parse(parser, nodes) {
-            /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call -- upstream api is untyped */
             const tok = parser.nextToken();
             const args = parser.parseSignature(null, true);
-            parser.advanceAfterBlockEnd(tok.value);
+            if (typeof tok?.value === "string") {
+                parser.advanceAfterBlockEnd(tok.value);
+            }
+            /* @ts-expect-error -- the type isn't implied correctly so the run property isn't recognized */
             return new nodes.CallExtensionAsync(this, "run", args, []);
-            /* eslint-enable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call */
         },
+        /* @ts-expect-error -- the type isn't implied correctly so the run property isn't recognized */
         async run(
+            this: void,
             { ctx }: { ctx: Record<string, unknown> },
             container: string,
             callback: (
@@ -423,7 +426,7 @@ export async function render(
             const markup = content.join("");
             callback(null, new nunjucks.runtime.SafeString(markup));
         },
-    } as nunjucks.Extension);
+    });
 
     await mkdir;
 
