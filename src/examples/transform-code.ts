@@ -119,6 +119,38 @@ function stripEslintComments(code: string): string {
     return code.replaceAll(matchLine, "").replaceAll(matchEmbedded, "");
 }
 
+function stripStylelintComments(code: string): string {
+    /* complete directive name, i.e. not followed by more characters of a
+     * longer word such as "stylelint-disabled" */
+    const directive = String.raw`stylelint-(?:disable(?:-line|-next-line)?|enable)(?![\w-])`;
+
+    /* block comment (with any trailing whitespace) or line comment (which
+     * runs to the end of the line), with any amount of whitespace (including
+     * none) after the comment opener */
+    const comment = String.raw`(?:\/\*[\t ]*${directive}(?:[^*]|\*(?!\/))*\*\/[\t ]*|\/\/[\t ]*${directive}.*)`;
+
+    /* a stylelint comment occupying the whole line */
+    const matchLine = new RegExp(String.raw`^[\t ]*${comment}$`);
+
+    /* a stylelint comment at the end of a line after other content */
+    const matchTrailing = new RegExp(String.raw`(?<=\S)[\t ]*${comment}$`);
+
+    /* each line is matched separately (without its line ending) so comments
+     * never span multiple lines and the original line endings are preserved,
+     * comments in other positions are left as-is */
+    return code
+        .split(/(?<=\n)/)
+        .map((line) => {
+            const eol = /\r?\n$/.exec(line)?.[0] ?? "";
+            const content = line.slice(0, line.length - eol.length);
+            if (matchLine.test(content)) {
+                return "";
+            }
+            return `${content.replace(matchTrailing, "")}${eol}`;
+        })
+        .join("");
+}
+
 function stripHtmlValidateComments(code: string): string {
     /* matches an html-validate comment occupying the whole line (entire line
      * including newline is removed) */
@@ -170,8 +202,11 @@ const transformations: Record<string, Array<(code: string) => string>> = {
         cutSnippets,
         stripEslintComments,
         stripHtmlValidateComments,
+        stripStylelintComments,
         maybeDedent,
     ],
+    css: [stripStylelintComments],
+    scss: [stripStylelintComments],
     javascript: [cutSnippets, stripEslintComments, maybeDedent],
     typescript: [cutSnippets, stripEslintComments, maybeDedent],
 };
