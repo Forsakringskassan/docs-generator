@@ -194,7 +194,7 @@ my-file.html
 ### `background`
 
 Rendered examples use a checkered background by default.
-The background follows the user's light or dark color-scheme preference.
+The background follows the site's color scheme. To let the base theme follow the user's system preference, set `color-scheme: light dark` on `:root` in your site stylesheet.
 This applies to both regular examples and imports tagged with `live-example`.
 
 #### Checkered background
@@ -208,7 +208,7 @@ Omit `background` to use the default background:
 #### Solid background
 
 Use `background=solid` to use a solid background instead.
-It follows the same light or dark color-scheme preference as the checkered background:
+It follows the same color scheme as the checkered background:
 
 ````md
 ```html background=solid
