@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { isDocumentPage } from "../document";
+import { exampleDependenciesState } from "../examples/example-dependencies-state";
 import { type Manifest, manifestPageFromDocument } from "../manifest";
 import { type Processor } from "../processor";
 import { haveOutput } from "../utils";
@@ -93,12 +94,19 @@ export function manifestProcessor(
     const { markdown, json, verify } = options;
     return {
         name: "manifestProcessor",
-        before: "render",
-        after: ["file-reader-processor", "redirect-processor"],
+        /* runs after rendering as the files needed by each example are found
+         * when the examples are compiled */
+        after: [
+            "file-reader-processor",
+            "redirect-processor",
+            "nunjucks-renderer",
+        ],
         async handler(context) {
+            const dependencies =
+                context.getState(exampleDependenciesState) ?? undefined;
             const docs = context.docs.filter(isDocumentPage).filter(haveOutput);
             const pages = docs.map((doc) =>
-                manifestPageFromDocument(context, doc),
+                manifestPageFromDocument(context, doc, dependencies),
             );
             pages.sort((a, b) => {
                 return a.path.localeCompare(b.path);
