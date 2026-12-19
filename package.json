@@ -138,7 +138,7 @@
     "@forsakringskassan/docs-live-example": "3.0.5",
     "@forsakringskassan/eslint-config": "15.15.1",
     "@forsakringskassan/eslint-config-cli": "15.15.0",
-    "@forsakringskassan/eslint-config-cypress": "15.15.0",
+    "@forsakringskassan/eslint-config-cypress": "15.15.2",
     "@forsakringskassan/eslint-config-typescript": "15.15.0",
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.15.0",
     "@forsakringskassan/eslint-config-vitest": "15.15.0",
