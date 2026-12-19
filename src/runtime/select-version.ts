@@ -58,6 +58,7 @@ async function fetchVersions(): Promise<VersionResponse> {
 }
 
 const getVersions = memoize(fetchVersions);
+let isVersionWarningShown = false;
 
 async function initVersionProcessor(): Promise<void> {
     const dialog = document.querySelector<HTMLDialogElement>("#version-dialog");
@@ -66,8 +67,9 @@ async function initVersionProcessor(): Promise<void> {
 
     const { latest } = await getVersions();
 
-    if (motd.enabled && latest !== current) {
+    if (motd.enabled && latest !== current && !isVersionWarningShown) {
         motd.showMessage({ message });
+        isVersionWarningShown = true;
     }
 
     if (!dialog || !dialogCloseButton || !form) {
