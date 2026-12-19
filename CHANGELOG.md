@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## [3.33.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.3...v3.33.0) (2026-12-19)
+
+### Features
+
+* prepare docs-generator for dark mode (refs SFKUI-7257) ([53b5004](https://github.com/Forsakringskassan/docs-generator/commit/53b500441a851dcd86a06c105b45a7d0dd6d4cd6))
+* strip stylelint comments from css and scss examples ([20470c6](https://github.com/Forsakringskassan/docs-generator/commit/20470c631a925c2d1b7096f5ff796ad7c9c85cc8))
+
+### Bug Fixes
+
+* **deps:** update dependency highlight.js to v11.13.0 ([7c95784](https://github.com/Forsakringskassan/docs-generator/commit/7c9578479a67e742faaa1ceb7392142eb2419a28))
+* **deps:** update dependency i18next to v27.2.13 ([d8dd366](https://github.com/Forsakringskassan/docs-generator/commit/d8dd366eba0043bcd803aef14590d940cee155c6))
+* **deps:** update dependency markdown-it to v15.1.0 ([d0cf511](https://github.com/Forsakringskassan/docs-generator/commit/d0cf5119d8ba81c40ee7a042ac1d50f1baeca27f))
+* modernize the monospace font stack for code ([8b767cb](https://github.com/Forsakringskassan/docs-generator/commit/8b767cbaa768ee9445013ec4e4c839d86c8bf5ff))
+* refine styling and interactions in docs-generator (refs SFKUI-7257) ([c3403b0](https://github.com/Forsakringskassan/docs-generator/commit/c3403b05bca7757f1855f65ddee4a43997f8fbda))
+
 ## [3.32.3](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.2...v3.32.3) (2026-12-18)
 
 ### Bug Fixes
