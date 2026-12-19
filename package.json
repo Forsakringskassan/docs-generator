@@ -143,7 +143,7 @@
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.15.0",
     "@forsakringskassan/eslint-config-vitest": "15.15.0",
     "@forsakringskassan/eslint-config-vue": "15.15.0",
-    "@forsakringskassan/prettier-config": "3.7.17",
+    "@forsakringskassan/prettier-config": "3.7.18",
     "@forsakringskassan/sass-module-importer": "3.0.0",
     "@forsakringskassan/stylelint-config": "3.6.1",
     "@forsakringskassan/vitest-config": "5.2.0",
