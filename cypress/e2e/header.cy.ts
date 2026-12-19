@@ -23,6 +23,24 @@ describe("Full screen", () => {
         cy.setCookie("doc-hide-cookie-warning", "");
     });
 
+    it("shows desktop navigation without the main and search scripts", () => {
+        cy.viewport(1440, 720);
+        const emptyScript = {
+            body: "",
+            headers: { "content-type": "application/javascript" },
+        };
+        cy.intercept("**/assets/runtime-*.js", emptyScript).as("runtime");
+        cy.intercept("**/assets/processors_search_search-*.js", emptyScript).as(
+            "search",
+        );
+        cy.visit("/");
+        cy.wait(["@runtime", "@search"]);
+        cy.get("#docs-topnav a.docs-topnav__anchor")
+            .first()
+            .should("be.visible");
+        cy.get("#docs-search button").should("be.disabled");
+    });
+
     it("Ensures the left and right columns stay on the same row (no wrap)", () => {
         setViewPort(1725, 720);
 
@@ -67,6 +85,11 @@ describe("mobile size", () => {
         cy.get(".docs-page-header__right .docs-mobile-nav").should(
             "be.visible",
         );
+
+        cy.get(".docs-mobile-nav-label").click();
+        cy.get("#nav-container").should("be.visible");
+        cy.get(".docs-mobile-nav__close").click();
+        cy.get("#nav-container").should("not.be.visible");
 
         getHeaderRects().then(({ leftRect, rightRect }) => {
             //Subtract -2 for safety margin to prevent test failure from minor browser rounding errors.
