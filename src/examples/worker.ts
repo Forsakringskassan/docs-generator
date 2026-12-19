@@ -73,6 +73,14 @@ function virtualEntryPoint(task: ExampleCompileTask): string {
     return `virtual:${task.sourceFile}:${task.outputFile}`;
 }
 
+function isNodeModule(filePath: string): boolean {
+    const normalized = filePath.replaceAll("\\", "/");
+    return (
+        normalized.includes("/node_modules/") ||
+        normalized.startsWith("node_modules/")
+    );
+}
+
 async function compileExample(
     options: CompileOptions,
     task: ExampleCompileTask,
@@ -98,8 +106,15 @@ async function compileExample(
         },
         plugins: [virtualEntryPlugin(virtualEntries), VuePlugin()],
     });
-    const inputs = new Set(Object.keys(metafile.inputs).filter(existsSync));
-    inputs.add(task.sourceFile);
+
+    const inputs = new Set(
+        Object.keys(metafile.inputs)
+            .filter((filePath) => !isNodeModule(filePath))
+            .filter(existsSync)
+            .map((filePath) => filePath.replaceAll("\\", "/")),
+    );
+    inputs.add(task.sourceFile.replaceAll("\\", "/"));
+
     return { ...task, inputs };
 }
 
@@ -117,7 +132,6 @@ if (port) {
     let runner = true;
     port.on("message", async (message: CompileMessage) => {
         const { tasks } = message;
-
         /* push task on queue but don't execute it yet */
         queue.push(async () => {
             const results = await compileExampleMultiple(message, tasks);
