@@ -99,6 +99,168 @@ it("should remove html-validate comments", () => {
     `);
 });
 
+it("should remove stylelint /* .. */ comments", () => {
+    expect.assertions(2);
+    const source = dedent`
+        /* stylelint-disable foo -- bar */
+        .foo {
+            /* regular comment */
+            color: red; /* stylelint-disable-line foo -- bar */
+            /* stylelint-disable-next-line foo -- matches *.scss */
+            background: blue;
+        }
+        /* stylelint-enable foo */
+    `;
+    const expected = dedent`
+        .foo {
+            /* regular comment */
+            color: red;
+            background: blue;
+        }
+    `;
+    /* the last line is removed but the newline before it is retained */
+    expect(transformCode(source, "css")).toBe(`${expected}\n`);
+    expect(transformCode(source, "scss")).toBe(`${expected}\n`);
+});
+
+it("should remove stylelint /* .. */ comments without or with extra whitespace", () => {
+    expect.assertions(2);
+    const source = dedent`
+        /*stylelint-disable foo */
+        .foo {
+            color: red; /*   stylelint-disable-line foo */
+            /*stylelint-disable-next-line foo*/
+            background: blue;
+        }
+        /*   stylelint-enable foo */
+    `;
+    const expected = dedent`
+        .foo {
+            color: red;
+            background: blue;
+        }
+    `;
+    expect(transformCode(source, "css")).toBe(`${expected}\n`);
+    expect(transformCode(source, "scss")).toBe(`${expected}\n`);
+});
+
+it("should keep stylelint comments in other positions", () => {
+    expect.assertions(1);
+    const source = dedent`
+        .foo {
+            margin: 0 /* stylelint-disable-line foo */ 1px;
+            /* stylelint-disable-line foo */ color: red;
+        }
+    `;
+    expect(transformCode(source, "css")).toBe(source);
+});
+
+it("should keep stylelint comments without or with extra whitespace in other positions", () => {
+    expect.assertions(1);
+    const source = dedent`
+        .foo {
+            margin: 0 /*stylelint-disable-line foo*/ 1px;
+            /*   stylelint-disable-line foo */ color: red;
+        }
+    `;
+    expect(transformCode(source, "css")).toBe(source);
+});
+
+it("should remove stylelint // comments", () => {
+    expect.assertions(1);
+    const source = dedent`
+        // stylelint-disable foo -- bar
+        .foo {
+            // regular comment
+            color: red; // stylelint-disable-line foo -- bar
+            // stylelint-disable-next-line foo
+            background: blue;
+        }
+        // stylelint-enable foo
+    `;
+    expect(transformCode(source, "scss")).toMatchInlineSnapshot(`
+        .foo {
+            // regular comment
+            color: red;
+            background: blue;
+        }
+    `);
+});
+
+it("should remove stylelint // comments without or with extra whitespace", () => {
+    expect.assertions(1);
+    const source = dedent`
+        //stylelint-disable foo
+        .foo {
+            color: red; //   stylelint-disable-line foo
+            //stylelint-disable-next-line foo
+            background: blue;
+        }
+        //   stylelint-enable foo
+    `;
+    expect(transformCode(source, "scss")).toMatchInlineSnapshot(`
+        .foo {
+            color: red;
+            background: blue;
+        }
+    `);
+});
+
+it("should remove stylelint comments with CRLF line endings", () => {
+    expect.assertions(2);
+    const source = [
+        "/* stylelint-disable foo */",
+        ".foo {",
+        "    color: red; /* stylelint-disable-line foo */",
+        "    // stylelint-disable-next-line foo",
+        "    background: blue; // stylelint-disable-line foo",
+        "}",
+        "/* stylelint-enable foo */",
+    ].join("\r\n");
+    const expected = [
+        ".foo {",
+        "    color: red;",
+        "    background: blue;",
+        "}",
+        "",
+    ].join("\r\n");
+    expect(transformCode(source, "css")).toBe(expected);
+    expect(transformCode(source, "scss")).toBe(expected);
+});
+
+it("should keep comments with words starting with stylelint directive names", () => {
+    expect.assertions(2);
+    const source = dedent`
+        /* stylelint-disabled rules are listed below */
+        .foo {
+            color: red; /* stylelint-enabled */
+            // stylelint-disable-lines foo
+            background: blue; // stylelint-disable-foo
+        }
+    `;
+    expect(transformCode(source, "css")).toBe(source);
+    expect(transformCode(source, "scss")).toBe(source);
+});
+
+it("should keep unterminated and multiline stylelint block comments", () => {
+    expect.assertions(2);
+    const unterminated = dedent`
+        /* stylelint-disable foo
+        .foo {
+            color: red; /* stylelint-disable-line foo
+        }
+    `;
+    const multiline = dedent`
+        /* stylelint-disable foo
+         * -- bar */
+        .foo {
+            color: red;
+        }
+    `;
+    expect(transformCode(unterminated, "css")).toBe(unterminated);
+    expect(transformCode(multiline, "css")).toBe(multiline);
+});
+
 it("should cut above marker (js, block comment)", () => {
     expect.assertions(1);
     const source = dedent`
