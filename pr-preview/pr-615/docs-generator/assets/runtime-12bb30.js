@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// ../../dist/runtime-internal.mjs
+// dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -315831,7 +315831,7 @@ function setupOverflow(tablistWrapper, tabList) {
   leftButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "left");
   });
-  tablistWrapper.insertBefore(leftButton, tablistWrapper.firstChild);
+  tablistWrapper.prepend(leftButton);
   const rightButton = createOverflowArrowButton("right");
   rightButton.addEventListener("click", () => {
     scrollWithOverflowButton(tabList, "right");
