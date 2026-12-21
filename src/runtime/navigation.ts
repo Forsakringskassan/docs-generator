@@ -1,4 +1,3 @@
-import mermaid from "mermaid";
 import { closeNested } from "./close-all-details";
 import { tableOfContents, toggleTableOfContents } from "./table-of-contents";
 
@@ -225,9 +224,6 @@ function replaceContentOnClick(
             heading.setAttribute("tabindex", "-1");
             heading.focus();
         }
-
-        /* rerender mermaid diagrams */
-        mermaid.contentLoaded();
 
         /* hide sidebar on content switch */
         toggle.checked = false;
