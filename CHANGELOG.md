@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [3.34.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.33.0...v3.34.0) (2026-12-21)
+
+### Features
+
+* enable dark mode on the docs-generator site (refs SFKUI-7257) ([7312171](https://github.com/Forsakringskassan/docs-generator/commit/73121714dfcfd2b482e371a256ec18e1cc715bfe))
+
+### Bug Fixes
+
+* **deps:** update dependency @microsoft/api-extractor-model to v7.33.19 ([c072753](https://github.com/Forsakringskassan/docs-generator/commit/c0727534be89fd12ecbb3c579c8d73f002ef4ed9))
+* show the header menu before the main script loads ([3ca025c](https://github.com/Forsakringskassan/docs-generator/commit/3ca025c3d7f92e30ae78a06c4e7ebfb5adafccf9))
+
 ## [3.33.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.32.3...v3.33.0) (2026-12-19)
 
 ### Features
