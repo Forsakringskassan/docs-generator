@@ -9353,10 +9353,11 @@ kbd {
   outline: var(--docs-focus-outline, revert);
 }
 
-.loading .docs-page-header {
-  visibility: hidden;
+@media (width >= 640px) {
+  .loading .docs-page-header {
+    visibility: hidden;
+  }
 }
-
 header .docs-page-header {
   display: flex;
   flex-wrap: wrap;
@@ -9483,6 +9484,7 @@ header .docs-page-header__logo > a {
     width: auto;
     flex-grow: 1;
     flex-basis: 100%;
+    justify-content: space-between;
   }
 }
 .docs-mobile-nav {

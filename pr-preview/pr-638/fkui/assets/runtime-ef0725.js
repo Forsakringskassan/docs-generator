@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x6) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x6 + '" is not supported');
 });
 
-// dist/runtime-internal.mjs
+// node_modules/@forsakringskassan/docs-generator/dist/runtime-internal.mjs
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -23632,11 +23632,11 @@ var init_chunk_QDWOWVBQ = __esm({
       return str2.split("#br#");
     }, "getRows");
     setupDompurifyHooksIfNotSetup = /* @__PURE__ */ (() => {
-      let setup2 = false;
+      let setup = false;
       return () => {
-        if (!setup2) {
+        if (!setup) {
           setupDompurifyHooks();
-          setup2 = true;
+          setup = true;
         }
       };
     })();
@@ -315540,23 +315540,6 @@ function closeNested(event3) {
   }
   forceReflow(parentList);
 }
-function initCloseDetailMenu() {
-  const mobileNav = document.querySelector(
-    ".docs-mobile-nav-wrapper"
-  );
-  if (!mobileNav) {
-    return;
-  }
-  mobileNav.addEventListener(
-    "toggle",
-    ({ target }) => {
-      closeNested(target);
-    },
-    {
-      capture: true
-    }
-  );
-}
 var style3 = getComputedStyle(document.documentElement);
 var BREAKPOINT_SMALL = style3.getPropertyValue("--docs-breakpoint-sm");
 var BREAKPOINT_MEDIUM = style3.getPropertyValue("--docs-breakpoint-md");
@@ -315843,124 +315826,6 @@ if (banner) {
     }
   });
 }
-function parsePx(value3, defaultValue) {
-  const parsed = Number(value3.replace("px", ""));
-  if (Number.isNaN(parsed)) {
-    return defaultValue;
-  }
-  return parsed;
-}
-function getContentWidth(header2) {
-  const style4 = window.getComputedStyle(header2);
-  const headerPaddingLeft = parsePx(style4.paddingLeft, 0);
-  const headerPaddingRight = parsePx(style4.paddingRight, 0);
-  const { width: width3 } = header2.getBoundingClientRect();
-  return width3 - (headerPaddingLeft + headerPaddingRight);
-}
-function getTopnavMaxWidht(right3) {
-  const rightSlot = right3.querySelector(".docs-page-header__right-slot");
-  const rightSlotWidth = rightSlot ? rightSlot.getBoundingClientRect().width : 0;
-  const rightWidth = right3.getBoundingClientRect().width;
-  const rightStyle = getComputedStyle(right3);
-  const rightGap = parsePx(rightStyle.gap, 0);
-  return rightWidth - rightSlotWidth - rightGap;
-}
-function getMenuItemsWidth(items) {
-  if (items.length === 0) {
-    return 0;
-  }
-  const totalItemsWidth = items.reduce(
-    (total, item) => total + item.scrollWidth,
-    0
-  );
-  const parent4 = items[0].parentElement;
-  let totalGapWidth = 0;
-  if (parent4) {
-    const parentStyle = getComputedStyle(parent4);
-    const itemGap = parsePx(parentStyle.columnGap || parentStyle.gap, 0);
-    totalGapWidth = itemGap * (items.length - 1);
-  }
-  return totalItemsWidth + totalGapWidth;
-}
-function setMenuItemVisibility(items, visible) {
-  const visibility = visible ? "visible" : "hidden";
-  for (const item of items) {
-    item.style.visibility = visibility;
-  }
-}
-function checkLayout(nav) {
-  const header2 = document.querySelector(
-    "header .docs-page-header"
-  );
-  const left3 = document.querySelector(".docs-page-header__left");
-  const right3 = document.querySelector(
-    ".docs-page-header__right"
-  );
-  const menuItems = Array.from(
-    nav.querySelectorAll(".docs-topnav__item")
-  );
-  header2.classList.remove("is-multi-row", "is-single-row");
-  document.body.classList.remove("is-mobile");
-  setMenuItemVisibility(menuItems, true);
-  const leftWidth = left3.getBoundingClientRect().width;
-  const rightWidth = right3.getBoundingClientRect().width;
-  const headerWidth = getContentWidth(header2);
-  const headerStyle = getComputedStyle(header2);
-  const headerGap = parsePx(headerStyle.gap, 0);
-  const totalNeeded = leftWidth + headerGap + rightWidth;
-  const headerFit = totalNeeded <= headerWidth;
-  header2.classList.toggle("is-multi-row", !headerFit);
-  header2.classList.toggle("is-single-row", headerFit);
-  if (headerFit) {
-    return;
-  }
-  const topnavMaxWidth = getTopnavMaxWidht(right3);
-  const topnavWidth = getMenuItemsWidth(menuItems);
-  const topnavFit = topnavWidth < topnavMaxWidth;
-  document.body.classList.toggle("is-mobile", !topnavFit);
-  setMenuItemVisibility(menuItems, topnavFit);
-}
-function headerLayoutDetector(nav) {
-  const resizeObserver = new ResizeObserver(() => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout(nav2);
-    }
-  });
-  document.documentElement.classList.remove("loading");
-  resizeObserver.observe(document.body);
-  window.addEventListener("docs:navigation", () => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout(nav2);
-    }
-  });
-  checkLayout(nav);
-}
-function getElementsRefs() {
-  const nav = document.querySelector("#docs-topnav");
-  if (!nav) {
-    return;
-  }
-  return {
-    nav
-  };
-}
-function setup() {
-  const refs = getElementsRefs();
-  if (!refs) {
-    return;
-  }
-  return refs;
-}
-onContentReady(() => {
-  const newRefs = setup();
-  if (!newRefs) {
-    return;
-  }
-  headerLayoutDetector(newRefs.nav);
-  initCloseDetailMenu();
-});
 function setupOverflow(tablistWrapper, tabList) {
   const leftButton = createOverflowArrowButton("left");
   leftButton.addEventListener("click", () => {
@@ -316215,41 +316080,45 @@ export {
 };
 /*! Bundled license information:
 
-dompurify/dist/purify.es.mjs:
-  (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
-  (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
-
-lodash-es/lodash.js:
-  (**
-   * @license
-   * Lodash (Custom Build) <https://lodash.com/>
-   * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
-   * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
-   * Released under MIT license <https://lodash.com/license>
-   * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
-   * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
-   *)
-
-cytoscape/dist/cytoscape.esm.mjs:
-  (*!
-  Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
-  Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
-  Licensed under The MIT License (http://opensource.org/licenses/MIT)
-  *)
-  (*!
-  Event object based on jQuery events, MIT license
+@forsakringskassan/docs-generator/dist/runtime-internal.mjs:
+  (*! Bundled license information:
   
-  https://jquery.org/license/
-  https://tldrlegal.com/license/mit-license
-  https://github.com/jquery/jquery/blob/master/src/event.js
+  dompurify/dist/purify.es.mjs:
+    (*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE *)
+    (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
+  
+  lodash-es/lodash.js:
+    (**
+     * @license
+     * Lodash (Custom Build) <https://lodash.com/>
+     * Build: `lodash modularize exports="es" --repo lodash/lodash#4.18.1 -o ./`
+     * Copyright OpenJS Foundation and other contributors <https://openjsf.org/>
+     * Released under MIT license <https://lodash.com/license>
+     * Based on Underscore.js 1.8.3 <http://underscorejs.org/LICENSE>
+     * Copyright Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors
+     *)
+  
+  cytoscape/dist/cytoscape.esm.mjs:
+    (*!
+    Embeddable Minimum Strictly-Compliant Promises/A+ 1.1.1 Thenable
+    Copyright (c) 2013-2014 Ralf S. Engelschall (http://engelschall.com)
+    Licensed under The MIT License (http://opensource.org/licenses/MIT)
+    *)
+    (*!
+    Event object based on jQuery events, MIT license
+    
+    https://jquery.org/license/
+    https://tldrlegal.com/license/mit-license
+    https://github.com/jquery/jquery/blob/master/src/event.js
+    *)
+    (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
+     * https://github.com/gre/bezier-easing *)
+    (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
+  
+  mermaid/dist/mermaid.core.mjs:
+    (*! Check if previously processed *)
+    (*!
+     * Wait for document loaded before starting the execution
+     *)
   *)
-  (*! Bezier curve function generator. Copyright 2014-2026 Gaetan Renaudeau. MIT License: http://en.wikipedia.org/wiki/MIT_License
-   * https://github.com/gre/bezier-easing *)
-  (*! Runge-Kutta spring physics function generator. Adapted from Framer.js, copyright Koen Bok. MIT License: http://en.wikipedia.org/wiki/MIT_License *)
-
-mermaid/dist/mermaid.core.mjs:
-  (*! Check if previously processed *)
-  (*!
-   * Wait for document loaded before starting the execution
-   *)
 */
