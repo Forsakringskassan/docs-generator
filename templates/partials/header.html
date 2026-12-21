@@ -1,8 +1,12 @@
 <div class="docs-page-header__root">
     <div class="docs-page-header">
-        <div class="docs-page-header__left">
+        <div class="docs-page-header__brand">
+            <div class="docs-page-header__left">
+                <!-- prettier-ignore -->
+                {% container "header:left" %}
+            </div>
             <!-- prettier-ignore -->
-            {% container "header:left" %}
+            {% container "header:right" %}
         </div>
         <div class="docs-page-header__right">
             {%- include "partials/mobile-nav.html" %} {%- include "partials/topnav.html" %}

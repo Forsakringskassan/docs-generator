@@ -55,7 +55,7 @@ const docs = new Generator(import.meta.dirname, {
             verify: isCI,
         }),
         searchProcessor(),
-        versionProcessor(pkg, "toolbar", {
+        versionProcessor(pkg, "header:right", {
             scm: !isRelease()
                 ? {
                       commitUrlFormat: "{{ repository }}/commits/{{ hash }}",

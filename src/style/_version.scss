@@ -28,3 +28,16 @@
         }
     }
 }
+
+.docs-page-header__brand .version {
+    margin: 0;
+    padding-block: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    &,
+    a {
+        text-wrap: wrap;
+    }
+}
