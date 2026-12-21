@@ -22,8 +22,9 @@
     grid-area: sidenav;
 
     @media (width < #{bp.$breakpoint-sm}) {
-        display: none;
+        position: static;
     }
+
     @media (width < #{bp.$breakpoint-md}) {
         .is-mobile & {
             display: none;

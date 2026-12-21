@@ -1,9 +1,5 @@
-@use "breakpoints" as bp;
-
 .docs-mobile-nav {
-    width: auto;
-    flex-grow: 0;
-    display: inline;
+    display: none;
 
     .is-mobile & {
         display: inline;
@@ -83,11 +79,5 @@
             color: var(--docs-header-text-color-default);
             font-size: 16px;
         }
-    }
-}
-
-@media (width >= #{bp.$breakpoint-sm}) {
-    .docs-mobile-nav {
-        display: none;
     }
 }
