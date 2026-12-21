@@ -77692,8 +77692,8 @@ var init_labels8 = __esm({
     };
   }
 });
-function widenForLabels(groups2, nodes, setup2) {
-  const between = tagsByPair(setup2, nodes);
+function widenForLabels(groups2, nodes, setup) {
+  const between = tagsByPair(setup, nodes);
   for (const g of groups2) {
     const row3 = g.nodes;
     for (let i = 0; i + 1 < row3.length; i++) {
@@ -77717,7 +77717,7 @@ function gapFor(tags, room) {
   const across6 = stagger ? widest(0) + widest(1) + C4_METRICS.tagClear : both;
   return across6 + 2 * tagEndClear();
 }
-function tagsByPair(setup2, nodes) {
+function tagsByPair(setup, nodes) {
   const first = firstByAlias(nodes);
   const out = /* @__PURE__ */ new Map();
   const mapOf = (p) => {
@@ -77735,13 +77735,13 @@ function tagsByPair(setup2, nodes) {
     mapOf(q).set(p, list);
     return list;
   };
-  const base2 = tagStepOf(setup2);
-  setup2.model.relations.forEach((rel2, index) => {
+  const base2 = tagStepOf(setup);
+  setup.model.relations.forEach((rel2, index) => {
     const a = first.get(rel2.from);
     const b = first.get(rel2.to);
     if (!a || !b || a === b)
       return;
-    const measured3 = measureLabel2(setup2, rel2, index, C4_METRICS.narrow);
+    const measured3 = measureLabel2(setup, rel2, index, C4_METRICS.narrow);
     listOf(a, b).push({ w: measured3?.lw ?? 0, step: stepFor(base2, measured3) });
   });
   return out;
@@ -77822,14 +77822,14 @@ function setupOf(ctx) {
   };
 }
 function layoutC4(model, ctx) {
-  const setup2 = setupOf(ctx);
-  const { units, config, fonts: fonts2, measure: measure2 } = setup2;
-  const nodes = model.elements.map((element2, index) => elementNode(element2, index, setup2, setup2.room));
-  const order = groupsOf2(model, nodes, setup2.warn);
+  const setup = setupOf(ctx);
+  const { units, config, fonts: fonts2, measure: measure2 } = setup;
+  const nodes = model.elements.map((element2, index) => elementNode(element2, index, setup, setup.room));
+  const order = groupsOf2(model, nodes, setup.warn);
   const spacing = gridSpacing(model, config);
   const labelRoom3 = classicLabelRoom(ctx.units);
   if (!units)
-    widenForLabels(order, nodes, { ...setup2, model, labelRoom: labelRoom3, tags: true });
+    widenForLabels(order, nodes, { ...setup, model, labelRoom: labelRoom3, tags: true });
   placeGrid2(order, spacing, (g, contentW) => header(g, contentW, { config, fonts: fonts2, measure: measure2 }));
   const { endOf: endOf2, shapes, frames } = outlinesOf(nodes, order, units !== void 0);
   const relations2 = routeAll({
@@ -77845,7 +77845,7 @@ function layoutC4(model, ctx) {
     labelRoom: labelRoom3,
     tags: units === void 0
   });
-  const title = measure2(model.title, { family: setup2.family, size: C4_METRICS.titleFontSize, weight: FONT_WEIGHT4.normal }, Infinity);
+  const title = measure2(model.title, { family: setup.family, size: C4_METRICS.titleFontSize, weight: FONT_WEIGHT4.normal }, Infinity);
   const cell6 = units ? { cell: units.pxPerUnit } : {};
   return assemble({ nodes, order, relations: relations2, ...title ? { title } : {}, config, ...cell6 });
 }
@@ -156764,23 +156764,6 @@ function closeNested(event) {
   }
   forceReflow(parentList);
 }
-function initCloseDetailMenu() {
-  const mobileNav = document.querySelector(
-    ".docs-mobile-nav-wrapper"
-  );
-  if (!mobileNav) {
-    return;
-  }
-  mobileNav.addEventListener(
-    "toggle",
-    ({ target }) => {
-      closeNested(target);
-    },
-    {
-      capture: true
-    }
-  );
-}
 var style = getComputedStyle(document.documentElement);
 var BREAKPOINT_SMALL = style.getPropertyValue("--docs-breakpoint-sm");
 var BREAKPOINT_MEDIUM = style.getPropertyValue("--docs-breakpoint-md");
@@ -157067,124 +157050,6 @@ if (banner) {
     }
   });
 }
-function parsePx(value2, defaultValue) {
-  const parsed2 = Number(value2.replace("px", ""));
-  if (Number.isNaN(parsed2)) {
-    return defaultValue;
-  }
-  return parsed2;
-}
-function getContentWidth(header3) {
-  const style2 = window.getComputedStyle(header3);
-  const headerPaddingLeft = parsePx(style2.paddingLeft, 0);
-  const headerPaddingRight = parsePx(style2.paddingRight, 0);
-  const { width } = header3.getBoundingClientRect();
-  return width - (headerPaddingLeft + headerPaddingRight);
-}
-function getTopnavMaxWidht(right) {
-  const rightSlot = right.querySelector(".docs-page-header__right-slot");
-  const rightSlotWidth = rightSlot ? rightSlot.getBoundingClientRect().width : 0;
-  const rightWidth = right.getBoundingClientRect().width;
-  const rightStyle = getComputedStyle(right);
-  const rightGap = parsePx(rightStyle.gap, 0);
-  return rightWidth - rightSlotWidth - rightGap;
-}
-function getMenuItemsWidth(items) {
-  if (items.length === 0) {
-    return 0;
-  }
-  const totalItemsWidth = items.reduce(
-    (total, item) => total + item.scrollWidth,
-    0
-  );
-  const parent = items[0].parentElement;
-  let totalGapWidth = 0;
-  if (parent) {
-    const parentStyle = getComputedStyle(parent);
-    const itemGap = parsePx(parentStyle.columnGap || parentStyle.gap, 0);
-    totalGapWidth = itemGap * (items.length - 1);
-  }
-  return totalItemsWidth + totalGapWidth;
-}
-function setMenuItemVisibility(items, visible2) {
-  const visibility = visible2 ? "visible" : "hidden";
-  for (const item of items) {
-    item.style.visibility = visibility;
-  }
-}
-function checkLayout2(nav) {
-  const header3 = document.querySelector(
-    "header .docs-page-header"
-  );
-  const left = document.querySelector(".docs-page-header__left");
-  const right = document.querySelector(
-    ".docs-page-header__right"
-  );
-  const menuItems = Array.from(
-    nav.querySelectorAll(".docs-topnav__item")
-  );
-  header3.classList.remove("is-multi-row", "is-single-row");
-  document.body.classList.remove("is-mobile");
-  setMenuItemVisibility(menuItems, true);
-  const leftWidth = left.getBoundingClientRect().width;
-  const rightWidth = right.getBoundingClientRect().width;
-  const headerWidth = getContentWidth(header3);
-  const headerStyle = getComputedStyle(header3);
-  const headerGap = parsePx(headerStyle.gap, 0);
-  const totalNeeded = leftWidth + headerGap + rightWidth;
-  const headerFit = totalNeeded <= headerWidth;
-  header3.classList.toggle("is-multi-row", !headerFit);
-  header3.classList.toggle("is-single-row", headerFit);
-  if (headerFit) {
-    return;
-  }
-  const topnavMaxWidth = getTopnavMaxWidht(right);
-  const topnavWidth = getMenuItemsWidth(menuItems);
-  const topnavFit = topnavWidth < topnavMaxWidth;
-  document.body.classList.toggle("is-mobile", !topnavFit);
-  setMenuItemVisibility(menuItems, topnavFit);
-}
-function headerLayoutDetector(nav) {
-  const resizeObserver = new ResizeObserver(() => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout2(nav2);
-    }
-  });
-  document.documentElement.classList.remove("loading");
-  resizeObserver.observe(document.body);
-  window.addEventListener("docs:navigation", () => {
-    const nav2 = document.querySelector("#docs-topnav");
-    if (nav2) {
-      checkLayout2(nav2);
-    }
-  });
-  checkLayout2(nav);
-}
-function getElementsRefs() {
-  const nav = document.querySelector("#docs-topnav");
-  if (!nav) {
-    return;
-  }
-  return {
-    nav
-  };
-}
-function setup() {
-  const refs2 = getElementsRefs();
-  if (!refs2) {
-    return;
-  }
-  return refs2;
-}
-onContentReady(() => {
-  const newRefs = setup();
-  if (!newRefs) {
-    return;
-  }
-  headerLayoutDetector(newRefs.nav);
-  initCloseDetailMenu();
-});
 function setupOverflow(tablistWrapper, tabList) {
   const leftButton = createOverflowArrowButton("left");
   leftButton.addEventListener("click", () => {
