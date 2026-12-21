@@ -150,6 +150,9 @@ export function headerLayoutDetector(): void {
     updateLayout();
     document.documentElement.classList.remove("loading");
     void document.fonts.ready.then(updateLayout);
-    new ResizeObserver(updateLayout).observe(document.body);
+    // Changing the header layout can resize the observed body.
+    new ResizeObserver(() => {
+        requestAnimationFrame(updateLayout);
+    }).observe(document.body);
     window.addEventListener("docs:navigation", updateLayout);
 }
