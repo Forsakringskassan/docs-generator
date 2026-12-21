@@ -2584,10 +2584,10 @@ function hueSources(lightSlot8, primary = "primaryColor", secondary = "secondary
     ...HUE_STEPS.map((h) => h === 210 && lightSlot8 ? `lightenHsl(adjustHue(${primary}, ${h}), 100%)` : `adjustHue(${primary}, ${h})`)
   ];
 }
-function darkenedScale(sources, step2, inverse = (c) => `invert(${c})`) {
+function darkenedScale(sources2, step2, inverse = (c) => `invert(${c})`) {
   return {
-    cScale: sources.map((c) => `darkenHsl(${c}, ${step2}%)`),
-    cScaleInv: sources.map((c, i) => inverse(`darkenHsl(ifSet(cScale${i}, ${c}), ${step2}%)`))
+    cScale: sources2.map((c) => `darkenHsl(${c}, ${step2}%)`),
+    cScaleInv: sources2.map((c, i) => inverse(`darkenHsl(ifSet(cScale${i}, ${c}), ${step2}%)`))
   };
 }
 function baseScalesFor(darkMode) {
@@ -2619,10 +2619,10 @@ var init_base_scales = __esm({
       t,
       ...[-30, -60, -90, 60, 120].map((h) => `adjustHue(${p}, ${h})`)
     ];
-    gitPalettes = (sources, step2 = "darkenHsl", label12 = "scaleLabelColor") => ({
-      git: sources.map((c) => `${step2}(${c}, 25%)`),
-      gitInv: sources.map((c, i) => `invert(${step2}(ifSet(git${i}, ${c}), 25%))`),
-      gitBranchLabel: sources.map(() => label12)
+    gitPalettes = (sources2, step2 = "darkenHsl", label12 = "scaleLabelColor") => ({
+      git: sources2.map((c) => `${step2}(${c}, 25%)`),
+      gitInv: sources2.map((c, i) => `invert(${step2}(ifSet(git${i}, ${c}), 25%))`),
+      gitBranchLabel: sources2.map(() => label12)
     });
   }
 });
@@ -6378,11 +6378,11 @@ function resolveText(site, frontMatter, directives = [], options = {}) {
   const warn = options.warn ?? ignore;
   const looks = lookStripper(warn, site.lookWarned);
   const text7 = {};
-  const sources = [
+  const sources2 = [
     [frontMatter, "frontMatter"],
     ...directives.map((d2) => [d2, "directive"])
   ];
-  for (const [input, source] of sources) {
+  for (const [input, source] of sources2) {
     if (!isObject(input)) {
       continue;
     }
@@ -11424,10 +11424,10 @@ function walks(deps) {
   }
   function textLevel(h, options, hostSources = h.a.sources) {
     return drawAll(h, (b, inner3, id) => {
-      const sources = [...hostSources, ...inner3.a.sources.slice(1)];
-      const deeper = textLevel(inner3, options, sources);
+      const sources2 = [...hostSources, ...inner3.a.sources.slice(1)];
+      const deeper = textLevel(inner3, options, sources2);
       const body = { ...b, text: bodyOf(b).text };
-      const { warnings: warnings5, ...diagram } = deps.drawText(body, h.s, options, { ...inner3.a, sources }, id, deeper);
+      const { warnings: warnings5, ...diagram } = deps.drawText(body, h.s, options, { ...inner3.a, sources: sources2 }, id, deeper);
       return { diagram, warnings: warnings5 };
     });
   }
@@ -17391,10 +17391,10 @@ function hopStyle(config, layers, section) {
     return false;
   return v2 === "gap" ? "gap" : "arc";
 }
-function lineHops({ prepared: { config }, sources, plugin }) {
+function lineHops({ prepared: { config }, sources: sources2, plugin }) {
   const name = String(config.layout);
   const section = plugin.layoutKind === "graph" ? (plugin.layoutEngine?.aliases?.[name] ?? name).split(".")[0] : void 0;
-  const style2 = hopStyle(config, sources, section);
+  const style2 = hopStyle(config, sources2, section);
   return style2 ? (w) => hopWriter(w, style2) : void 0;
 }
 var VALUES;
@@ -33181,10 +33181,10 @@ __export(ascii_exports, {
   blockStandIn: () => blockStandIn,
   drawAscii: () => drawAscii
 });
-function authoredDiagramOption({ plugin, prepared: { config }, sources, secure }) {
+function authoredDiagramOption({ plugin, prepared: { config }, sources: sources2, secure }) {
   const section = plugin.configSection ?? plugin.id;
   const resolved3 = config[section];
-  const layers = secure.has(section) ? sources.slice(0, 1) : sources;
+  const layers = secure.has(section) ? sources2.slice(0, 1) : sources2;
   return (key2) => isPlain(resolved3) && Object.hasOwn(resolved3, key2) && layers.some((layer) => {
     const own4 = layer?.[section];
     return isPlain(own4) && Object.hasOwn(own4, key2) && own4[key2] === resolved3[key2];
@@ -47490,11 +47490,11 @@ function warningsOf(model, view, ctx, styleOf2) {
     link: ["Click"],
     accessibility: ["AccTitle", "AccDescr"]
   });
-  const sources = styled3 ? styleSources(ctx.ast, "append") : void 0;
+  const sources2 = styled3 ? styleSources(ctx.ast, "append") : void 0;
   for (const node of model.classes) {
     const checked3 = styleOf2(node);
-    if (sources) {
-      for (const id of sources(node.ast, node.id, node.classes, checked3))
+    if (sources2) {
+      for (const id of sources2(node.ast, node.id, node.classes, checked3))
         dropped2.add("style", id);
     } else if (node.styles.length || node.classes.some((c) => c !== "default")) {
       dropped2.add("style", node.ast);
@@ -55520,15 +55520,15 @@ function ascii16(model, incoming2, ctx) {
   return drawJson(json2, drawing, glyphSetOf(ctx.config), ctx);
 }
 function partialStyles(model, boxes2, ast) {
-  const sources = styleSources(ast, "append");
+  const sources2 = styleSources(ast, "append");
   const classes3 = new Map(model.styled.map((s) => [s.ast, s.classes]));
   const ids = [];
   for (const box3 of boxes2) {
     if (box3.style)
-      ids.push(...sources(box3.id, box3.id, ["default", ...classes3.get(box3.id) ?? []], box3.style));
+      ids.push(...sources2(box3.id, box3.id, ["default", ...classes3.get(box3.id) ?? []], box3.style));
     for (const { row: row3, style: style2 } of box3.rows) {
       if (style2)
-        ids.push(...sources(row3.ast, row3.ast, classes3.get(row3.ast) ?? [], style2));
+        ids.push(...sources2(row3.ast, row3.ast, classes3.get(row3.ast) ?? [], style2));
     }
   }
   return ids;
@@ -68102,7 +68102,7 @@ function collectStyles3(model, ast, styledOutput, add5) {
       if (styled(item.style))
         add5("style", item.id);
     };
-  const sources = styleSources(ast, "replace");
+  const sources2 = styleSources(ast, "replace");
   const elements = new Map([
     ...model.actors,
     ...model.useCases,
@@ -68113,7 +68113,7 @@ function collectStyles3(model, ast, styledOutput, add5) {
   return (item, edge2) => {
     const element2 = elements.get(item.id);
     const classes3 = ["default", ...element2?.classes ?? []];
-    for (const id of sources(item.id, element2?.id ?? item.id, classes3, item.style, edge2))
+    for (const id of sources2(item.id, element2?.id ?? item.id, classes3, item.style, edge2))
       add5("style", id);
   };
 }
@@ -77256,10 +77256,10 @@ function fieldText(item, field3, value2) {
 }
 function readText(t, read3) {
   const parts2 = "line" in t ? t.line : [t];
-  const sources = parts2.map((p) => typeof p === "string" ? p : read3(p));
-  const markdown = sources.some((s) => typeof s !== "string" && s.markup === "markdown");
+  const sources2 = parts2.map((p) => typeof p === "string" ? p : read3(p));
+  const markdown = sources2.some((s) => typeof s !== "string" && s.markup === "markdown");
   let text7 = "";
-  for (const s of sources) {
+  for (const s of sources2) {
     if (typeof s === "string")
       text7 += markdown ? escaped2(s) : s;
     else
@@ -112135,7 +112135,7 @@ function layoutPacket(model, ctx) {
   const strokeWidth = ctx.theme.number("packetBlockStrokeWidth");
   const inline2 = ctx.inline ? { inline: ctx.inline } : {};
   const measure2 = (source, f) => layoutLabel(source.text, f, Infinity, ctx.measurer, { ...source, ...inline2 });
-  const sources = model.fields.map((f) => packetLabelSource(f, ctx));
+  const sources2 = model.fields.map((f) => packetLabelSource(f, ctx));
   const { ascent, descent } = ctx.measurer.metrics(fonts2.byte);
   const fitted3 = (source, width2) => {
     let f = fonts2.label;
@@ -112211,7 +112211,7 @@ function layoutPacket(model, ctx) {
   let grown7 = 0;
   const rows4 = model.rows.map((pieces3, r2) => {
     const y = r2 * pitch + pY + grown7;
-    const labels4 = pieces3.map((p) => fitted3(sources[p.field], widthOf3(p)));
+    const labels4 = pieces3.map((p) => fitted3(sources2[p.field], widthOf3(p)));
     const height3 = labels4.reduce((h, l) => Math.max(h, l.text.height), rowHeight2);
     grown7 += height3 - rowHeight2;
     const placed9 = pieces3.map((p, i) => piece(p, y, height3, labels4[i]));
@@ -120705,8 +120705,8 @@ function relations(frames, laneOf) {
         if (!astOf2.has(id))
           astOf2.set(id, f.sourceAstIds[k] ?? relationId(id, f.id));
       }
-      const sources = [...astOf2.keys()].map((id) => firstOf2.get(id)).filter((k) => k !== void 0 && k <= target).sort((a, b) => a - b);
-      for (const source2 of sources) {
+      const sources2 = [...astOf2.keys()].map((id) => firstOf2.get(id)).filter((k) => k !== void 0 && k <= target).sort((a, b) => a - b);
+      for (const source2 of sources2) {
         const astId = astOf2.get(frames[source2]?.id ?? "") ?? "";
         out.push({ source: source2, target, inferred: false, id: astId, astId });
       }
@@ -132101,12 +132101,12 @@ function layoutVenn(model, ctx) {
     warn: ctx.warn ?? ignoreWarning11,
     ...inline2
   };
-  const sources = /* @__PURE__ */ new Map();
+  const sources2 = /* @__PURE__ */ new Map();
   const measure2 = (text7, labelFont2, maxWidth, markdown = false) => {
     const written3 = markdown ? text7.slice(1, -1) : text7;
     const key2 = `${markdown ? "m" : "p"}${written3}`;
-    const source = sources.get(key2) ?? readLabel(written3, { markdown }, reading);
-    sources.set(key2, source);
+    const source = sources2.get(key2) ?? readLabel(written3, { markdown }, reading);
+    sources2.set(key2, source);
     return layoutLabel(source.text, labelFont2, maxWidth, ctx.measurer, {
       ...inline2,
       ...source,
@@ -155152,7 +155152,7 @@ var Analyser = class {
     const warnings5 = [];
     const warn = (w) => void warnings5.push(toWarning(w, this.registry.fragments()));
     warnOf(text7, pre.diagnostics, warn);
-    const { config, sources, secure } = this.layers(pre, snap3, plugin, detected, warn, host);
+    const { config, sources: sources2, secure } = this.layers(pre, snap3, plugin, detected, warn, host);
     const t = stageStart();
     const claims = this.claims();
     const ctx = claims.length > 0 ? { config, preprocessed: pre, limits: snap3.limits, claims } : { config, preprocessed: pre, limits: snap3.limits };
@@ -155173,7 +155173,7 @@ var Analyser = class {
       prepared: { diagramType: detected.type, config, parse: parse4, warnings: warnings5 },
       source: text7,
       title: pre.frontMatter?.title,
-      sources,
+      sources: sources2,
       secure,
       dataAst,
       full: () => fullParse(plugin, text7, ctx)
@@ -156716,27 +156716,70 @@ function createMermaid2() {
 var mermaid = createMermaid2();
 var { render, prepare: prepare6, renderSync, preload: preload2, parse: parse3, initialize, run: run5, mount, contentLoaded, detectType, supportsFormat, registerPlugins, registerExternalDiagrams, registerLayoutLoaders, registerIconPacks, setParseErrorHandler, init, getRegisteredDiagramsMetadata } = mermaid;
 var dist_default = mermaid;
-dist_default.initialize({
-  startOnLoad: true,
-  themeVariables: {
-    git0: "#116a3e",
-    git1: "#88b49f",
-    git2: "#88b49f",
-    git3: "#88b49f",
-    git4: "#88b49f",
-    git5: "#88b49f",
-    git6: "#88b49f",
-    git7: "#88b49f",
-    gitBranchLabel0: "#ffffff",
-    gitBranchLabel1: "#ffffff",
-    gitBranchLabel2: "#ffffff",
-    gitBranchLabel3: "#ffffff",
-    gitBranchLabel4: "#ffffff",
-    gitBranchLabel5: "#ffffff",
-    gitBranchLabel6: "#ffffff",
-    gitBranchLabel7: "#ffffff",
-    commitLabelFontSize: "16px"
+function onContentReady(callback) {
+  const { readyState } = document;
+  if (readyState === "complete" || readyState === "interactive") {
+    queueMicrotask(callback);
+  } else {
+    document.addEventListener("DOMContentLoaded", callback);
   }
+}
+var darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+var sources = /* @__PURE__ */ new WeakMap();
+var rendering = Promise.resolve();
+var activeDarkMode;
+function isDarkMode() {
+  const colorSchemes = new Set(
+    getComputedStyle(document.documentElement).colorScheme.split(" ")
+  );
+  return colorSchemes.has("dark") && (!colorSchemes.has("light") || darkPreference.matches);
+}
+async function renderAfter(previous) {
+  await previous;
+  const darkMode = isDarkMode();
+  const themeChanged = darkMode !== activeDarkMode;
+  if (themeChanged) {
+    const theme41 = darkMode ? "redux-dark-color" : "redux-color";
+    dist_default.initialize({
+      startOnLoad: false,
+      theme: darkMode ? "dark" : "default",
+      darkMode,
+      block: { theme: theme41 },
+      flowchart: { theme: theme41 },
+      gitGraph: { theme: theme41 },
+      themeVariables: {
+        dropShadow: "none",
+        ...darkMode && { useGradient: false },
+        commitLabelFontSize: "16px"
+      }
+    });
+    activeDarkMode = darkMode;
+  }
+  const nodes = [];
+  for (const diagram of document.querySelectorAll(".mermaid")) {
+    if (diagram.dataset.processed) {
+      const source = sources.get(diagram);
+      if (!themeChanged || source === void 0) {
+        continue;
+      }
+      diagram.innerHTML = source;
+      delete diagram.dataset.processed;
+    }
+    sources.set(diagram, diagram.innerHTML);
+    nodes.push(diagram);
+  }
+  if (nodes.length > 0) {
+    await dist_default.run({ nodes, suppressErrors: true });
+  }
+}
+function renderDiagrams() {
+  rendering = renderAfter(rendering);
+}
+onContentReady(renderDiagrams);
+window.addEventListener("docs:navigation", renderDiagrams);
+darkPreference.addEventListener("change", renderDiagrams);
+new MutationObserver(renderDiagrams).observe(document.documentElement, {
+  attributes: true
 });
 function forceReflow(element2) {
   element2.style.display = "none";
@@ -156768,14 +156811,6 @@ var style = getComputedStyle(document.documentElement);
 var BREAKPOINT_SMALL = style.getPropertyValue("--docs-breakpoint-sm");
 var BREAKPOINT_MEDIUM = style.getPropertyValue("--docs-breakpoint-md");
 var BREAKPOINT_LARGE = style.getPropertyValue("--docs-breakpoint-lg");
-function onContentReady(callback) {
-  const { readyState } = document;
-  if (readyState === "complete" || readyState === "interactive") {
-    queueMicrotask(callback);
-  } else {
-    document.addEventListener("DOMContentLoaded", callback);
-  }
-}
 function tableOfContents(toc, headings2) {
   function visibilityChange(entries) {
     for (const { target, isIntersecting } of entries) {
@@ -156954,7 +156989,6 @@ function replaceContentOnClick(toggle2, link2) {
       heading.setAttribute("tabindex", "-1");
       heading.focus();
     }
-    dist_default.contentLoaded();
     toggle2.checked = false;
   });
 }
