@@ -26,6 +26,43 @@ export type AttributeValue = string | number | boolean | null | {
 // @internal
 export const availableProcessors: ProcessorHandler[];
 
+// @public
+interface Cache_2 {
+    // @internal
+    flush(filter?: CacheFlushFilter): Promise<void>;
+    get<K extends CacheKey>(resource: string, key: K, options?: CacheGetOptions): Promise<CacheValue<K> | undefined>;
+    getDependencies(resource: string, options?: DependencyLookupOptions): Promise<string[]>;
+    getDependents(resource: string, options?: DependencyLookupOptions): Promise<string[]>;
+    getOrInsert<K extends CacheKey>(resource: string, key: K, value: CacheValue<K>, options?: CacheGetOptions): Promise<CacheValue<K>>;
+    getOrInsertComputed<K extends CacheKey>(resource: string, key: K, compute: () => CacheValue<K> | Promise<CacheValue<K>>, options?: CacheGetOptions): Promise<CacheValue<K>>;
+    set<K extends CacheKey>(resource: string, key: K, value: CacheValue<K>): Promise<void>;
+    // @internal
+    setFingerprint(resource: string, fingerprint: string): Promise<void>;
+}
+export { Cache_2 as Cache }
+
+// @internal (undocumented)
+export interface CacheFlushFilter {
+    key?: CacheKey;
+    resource?: string;
+}
+
+// @public
+export interface CacheGetOptions {
+    deep?: boolean;
+}
+
+// @public
+export type CacheKey = keyof CacheProperties;
+
+// @public
+export interface CacheProperties {
+    dependencies: string[];
+}
+
+// @public
+export type CacheValue<K extends CacheKey> = Serializable<CacheProperties[K]>;
+
 // @public (undocumented)
 export interface CompileOptions {
     appendTo: "none" | "head" | "body";
@@ -44,6 +81,11 @@ export function cookieProcessor(options?: ProcessorOptions): Processor;
 
 // @public
 export function defineSources(sources: SourceFiles[]): SourceFiles[];
+
+// @public
+export interface DependencyLookupOptions {
+    recursive?: boolean;
+}
 
 // @public (undocumented)
 type Document_2 = DocumentPage | DocumentPartial;
@@ -171,6 +213,9 @@ export type FileReaderFactory<T extends Document_2 = Document_2> = (options: Fil
 // @public
 export interface FileReaderOptions {
 }
+
+// @public
+export function fileResource(filePath: string): string;
 
 // @public
 export function frontMatterFileReader(filePath: string, basePath?: string): Promise<DocumentPage[]>;
@@ -540,6 +585,11 @@ export interface SelectableVersionProcessorOptions extends ProcessorOptions {
     // (undocumented)
     readonly message?: string;
 }
+
+// @public
+export type Serializable<T> = T extends string | number | boolean | null ? T : T extends (...args: never[]) => unknown ? never : T extends object ? {
+    [K in keyof T]: Serializable<T[K]>;
+} : never;
 
 // @public
 export interface SetupOptions {
