@@ -1,4 +1,5 @@
 import { type i18n } from "i18next";
+import { type CompileResult } from "../examples";
 import { type LinkResolver } from "../link-resolver";
 import {
     type TemplateBlockData,
@@ -30,4 +31,7 @@ export interface RenderOptions {
     };
 
     addResource(this: void, dst: string, src: string): void;
+
+    /** called with the results of all compiled examples in a document */
+    addCompiledExamples(this: void, results: CompileResult[]): void;
 }
