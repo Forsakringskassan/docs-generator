@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import path from "node:path";
 import { parentPort } from "node:worker_threads";
 import { version } from "vue";
 import { type Plugin, build as esbuild } from "esbuild";
@@ -73,6 +74,14 @@ function virtualEntryPoint(task: ExampleCompileTask): string {
     return `virtual:${task.sourceFile}:${task.outputFile}`;
 }
 
+function isNodeModule(filePath: string): boolean {
+    const normalized = filePath.replaceAll("\\", "/");
+    return (
+        normalized.includes("/node_modules/") ||
+        normalized.startsWith("node_modules/")
+    );
+}
+
 async function compileExample(
     options: CompileOptions,
     task: ExampleCompileTask,
@@ -98,8 +107,16 @@ async function compileExample(
         },
         plugins: [virtualEntryPlugin(virtualEntries), VuePlugin()],
     });
-    const inputs = new Set(Object.keys(metafile.inputs).filter(existsSync));
-    inputs.add(task.sourceFile);
+
+    const inputs = new Set(
+        Object.keys(metafile.inputs)
+            .filter((filePath) => !isNodeModule(filePath))
+            .map((filePath) => path.resolve(process.cwd(), filePath))
+            // Filter out virtual entries (e.g. from esbuild) that do not exist on disk.
+            .filter(existsSync),
+    );
+    inputs.add(path.resolve(process.cwd(), task.sourceFile));
+
     return { ...task, inputs };
 }
 
@@ -117,7 +134,6 @@ if (port) {
     let runner = true;
     port.on("message", async (message: CompileMessage) => {
         const { tasks } = message;
-
         /* push task on queue but don't execute it yet */
         queue.push(async () => {
             const results = await compileExampleMultiple(message, tasks);
