@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## [3.34.1](https://github.com/Forsakringskassan/docs-generator/compare/v3.34.0...v3.34.1) (2026-12-25)
+
+### Bug Fixes
+
+* avoid ResizeObserver loops when resizing the header ([01d78f1](https://github.com/Forsakringskassan/docs-generator/commit/01d78f180ea228f7fac966ff04f201b5d88780b1))
+* **deps:** update dependency @microsoft/api-extractor-model to v7.33.20 ([afef0e4](https://github.com/Forsakringskassan/docs-generator/commit/afef0e4abc9e7a0852949fa2f6b00e348dab9d90))
+* **deps:** update dependency i18next to v27.2.15 ([3dcae50](https://github.com/Forsakringskassan/docs-generator/commit/3dcae50813044463850018391b3d18df373f374b))
+* **deps:** update dependency i18next to v27.2.16 ([cf10b83](https://github.com/Forsakringskassan/docs-generator/commit/cf10b83b8d65b2abc92539994a284a8f247b7ba6))
+* **deps:** update dependency markdown-it to v15.1.1 ([725b9a1](https://github.com/Forsakringskassan/docs-generator/commit/725b9a19ba295bff77f619d5d08d27d0cb672ec0))
+* **deps:** update dependency markdown-it to v15.2.0 ([8740b6b](https://github.com/Forsakringskassan/docs-generator/commit/8740b6b06ea11091df407bc72765c807a4ad332d))
+
 ## [3.34.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.33.0...v3.34.0) (2026-12-21)
 
 ### Features
