@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [3.35.0](https://github.com/Forsakringskassan/docs-generator/compare/v3.34.1...v3.35.0) (2027-01-01)
+
+### Features
+
+* **deps:** update dependency diff to v10 ([3fb43fc](https://github.com/Forsakringskassan/docs-generator/commit/3fb43fc38dd1b10be7471015296ef12f5c10fa7a))
+
+### Bug Fixes
+
+* **deps:** update dependency i18next to v27.2.17 ([3887e89](https://github.com/Forsakringskassan/docs-generator/commit/3887e898db92b11c4ac9cc81b0276747e946942e))
+* **deps:** update dependency markdown-it to v15.2.1 ([11a61d9](https://github.com/Forsakringskassan/docs-generator/commit/11a61d92822641d94624d15efe92678c7651e1f5))
+* **deps:** update dependency markdown-it to v15.2.2 ([7a26dde](https://github.com/Forsakringskassan/docs-generator/commit/7a26dde86e318460ecb1fea2c7ea9030ca4ab4db))
+* **deps:** update dependency markdown-it-deflist to v4.0.1 ([c0266bc](https://github.com/Forsakringskassan/docs-generator/commit/c0266bc80e201a18169d17e7425e4146fa6c2d79))
+* **deps:** update dependency nunjucks to v3.2.5 ([a99561a](https://github.com/Forsakringskassan/docs-generator/commit/a99561a57346e642b83c8063e902fb0865264b73))
+* **deps:** update dependency synckit to v0.12.4 ([a66d833](https://github.com/Forsakringskassan/docs-generator/commit/a66d8337e452364b0562a181305d339c8dd3a925))
+* **deps:** update dependency synckit to v0.12.5 ([266379f](https://github.com/Forsakringskassan/docs-generator/commit/266379f1f296f636c3ad4424a38e1d9d9eb71179))
+* **deps:** update dependency synckit to v0.12.6 ([58f809a](https://github.com/Forsakringskassan/docs-generator/commit/58f809a0a1b61ebbe4331e78ee7ec39686e22df5))
+
 ## [3.34.1](https://github.com/Forsakringskassan/docs-generator/compare/v3.34.0...v3.34.1) (2026-12-25)
 
 ### Bug Fixes
