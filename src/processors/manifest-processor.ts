@@ -93,8 +93,11 @@ export function manifestProcessor(
     const { markdown, json, verify } = options;
     return {
         name: "manifestProcessor",
-        before: "render",
-        after: ["file-reader-processor", "redirect-processor"],
+        after: [
+            "nunjucks-renderer",
+            "file-reader-processor",
+            "redirect-processor",
+        ],
         async handler(context) {
             const docs = context.docs.filter(isDocumentPage).filter(haveOutput);
             const pages = docs.map((doc) =>

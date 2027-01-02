@@ -9,6 +9,11 @@ export interface Manifest {
         title: string;
         redirect: null | string;
         outline: Array<{ heading: string; anchor: string }>;
+        /**
+         * List of source files and dependencies used to generate this page
+         * (relative to working directory).
+         */
+        inputs: string[];
         examples: Array<{
             name?: string;
             /** Path to imported example file (relative to project root) or `null` if example is inline */

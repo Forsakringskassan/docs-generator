@@ -1,3 +1,4 @@
+import path from "node:path";
 import cliProgress from "cli-progress";
 import { type DocumentPage, isDocumentPage } from "../document";
 import { type Processor } from "../processor";
@@ -18,7 +19,7 @@ const progressbar = new cliProgress.SingleBar({
 export function nunjucksProcessor(
     options: Omit<
         RenderOptions,
-        "templateBlocks" | "templateData" | "addResource"
+        "templateBlocks" | "templateData" | "addResource" | "addDependencies"
     >,
 ): Processor {
     return {
@@ -28,6 +29,11 @@ export function nunjucksProcessor(
             function renderDocument(doc: DocumentPage): Promise<string | null> {
                 return render(doc, context.docs, {
                     ...options,
+                    setupPath: options.setupPath
+                        ? path
+                              .resolve(process.cwd(), options.setupPath)
+                              .replaceAll("\\", "/")
+                        : null,
                     exampleFileMatcher: context.exampleFileMatcher,
                     nav: {
                         topnav: context.topnav,
@@ -39,6 +45,9 @@ export function nunjucksProcessor(
                     linkResolvers: options.linkResolvers,
                     addResource(dst, src) {
                         context.addResource(dst, src);
+                    },
+                    addDependencies(doc, files) {
+                        context.addDependencies(doc, files);
                     },
                 });
             }
