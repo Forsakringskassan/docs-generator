@@ -244,6 +244,7 @@ describe("extractExamples()", () => {
         vol.fromJSON({
             "/project/src/shared.vue": "shared",
             "/project/src/other.vue": "other",
+            "/project/src/dependency.ts": "dependency",
         });
     });
 
@@ -260,6 +261,7 @@ describe("extractExamples()", () => {
             outline: [],
             examples: srcs.map((src) => ({
                 src,
+                files: src ? [src] : [],
                 selector: "",
                 language: "vue",
                 tags: [],
@@ -291,6 +293,32 @@ describe("extractExamples()", () => {
         await expect(
             fs.promises.readFile("/project/dist/files/src/other.vue", "utf8"),
         ).resolves.toBe("other");
+    });
+
+    it("should copy all files needed by an example", async () => {
+        expect.assertions(2);
+        const page = createPage([]);
+        page.examples.push({
+            src: "/project/src/shared.vue",
+            files: ["/project/src/shared.vue", "/project/src/dependency.ts"],
+            selector: "",
+            language: "vue",
+            tags: [],
+        });
+
+        await extractExamples([page], {
+            outputFolder: "/project/dist",
+        });
+
+        await expect(
+            fs.promises.readFile("/project/dist/files/src/shared.vue", "utf8"),
+        ).resolves.toBe("shared");
+        await expect(
+            fs.promises.readFile(
+                "/project/dist/files/src/dependency.ts",
+                "utf8",
+            ),
+        ).resolves.toBe("dependency");
     });
 });
 

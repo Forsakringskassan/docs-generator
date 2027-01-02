@@ -122,7 +122,7 @@ function commonPath(a: string, b: string): string {
  * source files.
  */
 function getExampleSources(example: ManifestExample): string[] {
-    return example.src ? [example.src] : [];
+    return example.files;
 }
 
 function getDestination(src: string, outputFolder: string): string {
