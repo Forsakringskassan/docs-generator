@@ -4,6 +4,7 @@
 
 ```
 changelog.html
+configuration/cache.html
 configuration/cli.html
 configuration/file-readers.html
 configuration/index.html
